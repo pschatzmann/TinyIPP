@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['groups_0',['groups',['../structIPPMessage.html#a30ae94a8fdf9f7aa2ec452624f039aac',1,'IPPMessage']]]
+  ['groups_0',['groups',['../structIPPMessageT.html#a2d68e391bbfe1369ed3e6e75906f7fbc',1,'IPPMessageT']]]
 ];

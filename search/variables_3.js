@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['data_0',['data',['../classIPPValue.html#a99d418e9e3b35bbec11d894fed2653fd',1,'IPPValue']]],
-  ['documentname_1',['documentName',['../structIPPJob.html#ae4948b82d4d53e9f759d5309698737e1',1,'IPPJob']]]
+  ['data_0',['data',['../classIPPValueT.html#a9f50e7d74a7f34abf579bb969b98e79f',1,'IPPValueT']]],
+  ['documentname_1',['documentName',['../structIPPJobT.html#a713e7291af04a495d843b9beab324c2e',1,'IPPJobT']]]
 ];

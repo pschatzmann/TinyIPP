@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['mode_0',['Mode',['../classIPPMonochrome.html#a556ede89912cd96f3718a035a96805a1',1,'IPPMonochrome']]]
+  ['mode_0',['Mode',['../classIPPMonochromeT.html#a19936ed065f8958ac9875b7e1142757a',1,'IPPMonochromeT']]]
 ];

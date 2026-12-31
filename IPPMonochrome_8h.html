@@ -75,7 +75,8 @@ $(function() {
 </div><!-- top -->
 <div class="header">
   <div class="summary">
-<a href="#nested-classes">Classes</a>  </div>
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#typedef-members">Typedefs</a>  </div>
   <div class="headertitle"><div class="title">IPPMonochrome.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
@@ -83,26 +84,37 @@ $(function() {
 <p>Converts pages to black and white, optionally with a smaller size.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;functional&gt;</code><br />
-<code>#include &lt;vector&gt;</code><br />
 <code>#include &quot;<a class="el" href="IPPRasterReader_8h_source.html">IPPRasterReader.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for IPPMonochrome.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="IPPMonochrome_8h__incl.png" border="0" usemap="#asrc_2TinyIPP_2IPPMonochrome_8h" alt=""/></div>
 <map name="asrc_2TinyIPP_2IPPMonochrome_8h" id="asrc_2TinyIPP_2IPPMonochrome_8h">
-<area shape="rect" title="Converts pages to black and white, optionally with a smaller size." alt="" coords="20,5,234,33"/>
-<area shape="rect" title=" " alt="" coords="5,157,92,184"/>
-<area shape="poly" title=" " alt="" coords="123,34,65,144,60,141,118,33"/>
-<area shape="rect" title=" " alt="" coords="116,157,178,184"/>
-<area shape="poly" title=" " alt="" coords="131,32,146,142,141,141,127,35"/>
-<area shape="rect" href="IPPRasterReader_8h.html" title="Streaming decoder for PWG raster (image/pwg&#45;raster) and URF (image/urf)" alt="" coords="165,81,305,109"/>
-<area shape="poly" title=" " alt="" coords="147,31,206,71,201,73,146,36"/>
-<area shape="poly" title=" " alt="" coords="203,112,96,153,95,148,201,107"/>
-<area shape="poly" title=" " alt="" coords="222,108,176,149,173,144,217,110"/>
-<area shape="rect" title=" " alt="" coords="203,157,286,184"/>
-<area shape="poly" title=" " alt="" coords="239,107,243,143,239,140,235,111"/>
-<area shape="rect" title=" " alt="" coords="311,157,381,184"/>
-<area shape="poly" title=" " alt="" coords="256,107,317,148,311,148,254,112"/>
+<area shape="rect" title="Converts pages to black and white, optionally with a smaller size." alt="" coords="5,5,219,33"/>
+<area shape="rect" title=" " alt="" coords="16,157,102,184"/>
+<area shape="poly" title=" " alt="" coords="104,36,86,82,68,142,63,141,82,80,106,31"/>
+<area shape="rect" href="IPPRasterReader_8h.html" title="Streaming decoder for PWG raster (image/pwg&#45;raster) and URF (image/urf)" alt="" coords="96,81,237,109"/>
+<area shape="poly" title=" " alt="" coords="122,31,150,68,145,69,122,36"/>
+<area shape="poly" title=" " alt="" coords="146,111,92,150,89,146,149,107"/>
+<area shape="rect" title=" " alt="" coords="70,232,154,260"/>
+<area shape="poly" title=" " alt="" coords="165,108,124,219,120,216,159,110"/>
+<area shape="rect" title=" " alt="" coords="176,157,246,184"/>
+<area shape="poly" title=" " alt="" coords="175,107,198,143,192,143,174,112"/>
+<area shape="rect" href="IPPAllocator_8h.html" title="Allocator which uses the PSRAM if it is available." alt="" coords="323,157,432,184"/>
+<area shape="poly" title=" " alt="" coords="205,107,328,150,323,152,204,112"/>
+<area shape="poly" title=" " alt="" coords="332,186,169,232,168,227,328,183"/>
+<area shape="rect" title=" " alt="" coords="178,232,251,260"/>
+<area shape="poly" title=" " alt="" coords="351,184,258,228,256,223,346,185"/>
+<area shape="rect" title=" " alt="" coords="276,232,346,260"/>
+<area shape="poly" title=" " alt="" coords="368,184,334,223,331,219,363,186"/>
+<area shape="rect" title=" " alt="" coords="369,232,439,260"/>
+<area shape="poly" title=" " alt="" coords="384,183,397,219,392,217,381,187"/>
+<area shape="rect" title=" " alt="" coords="463,232,540,260"/>
+<area shape="poly" title=" " alt="" coords="400,182,469,224,464,224,399,187"/>
+<area shape="rect" title=" " alt="" coords="564,232,612,260"/>
+<area shape="poly" title=" " alt="" coords="416,182,552,231,546,231,415,188"/>
+<area shape="rect" title=" " alt="" coords="637,232,699,260"/>
+<area shape="poly" title=" " alt="" coords="433,182,624,232,619,232,432,187"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
@@ -120,13 +132,33 @@ This graph shows which files directly or indirectly include this file:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIPPMonochrome.html">IPPMonochrome</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts the lines of an <a class="el" href="classIPPRasterReader.html" title="Decodes pages line by line. The format is detected automatically, and only one line is kept in memory...">IPPRasterReader</a> for devices which can only print black dots, e.g. thermal printers or e-paper.  <a href="classIPPMonochrome.html#details">More...</a><br /></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIPPMonochromeT.html">IPPMonochromeT&lt; Allocator &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts the lines of an IPPRasterReader for devices which can only print black dots, e.g. thermal printers or e-paper.  <a href="classIPPMonochromeT.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:a0f840078b31fe8ef3ba0dae400b24359" id="r_a0f840078b31fe8ef3ba0dae400b24359"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="IPPMonochrome_8h.html#a0f840078b31fe8ef3ba0dae400b24359">IPPMonochrome</a> = <a class="el" href="classIPPMonochromeT.html">IPPMonochromeT</a>&lt;&gt;</td></tr>
+<tr class="separator:a0f840078b31fe8ef3ba0dae400b24359"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Converts pages to black and white, optionally with a smaller size. </p>
-</div></div><!-- contents -->
+</div><h2 class="groupheader">Typedef Documentation</h2>
+<a id="a0f840078b31fe8ef3ba0dae400b24359" name="a0f840078b31fe8ef3ba0dae400b24359"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f840078b31fe8ef3ba0dae400b24359">&#9670;&#160;</a></span>IPPMonochrome</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="IPPMonochrome_8h.html#a0f840078b31fe8ef3ba0dae400b24359">IPPMonochrome</a> =  <a class="el" href="classIPPMonochromeT.html">IPPMonochromeT</a>&lt;&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+</div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
 Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8

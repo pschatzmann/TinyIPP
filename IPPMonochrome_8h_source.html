@@ -86,189 +86,192 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;functional&gt;</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;<a class="code" href="IPPRasterReader_8h.html">IPPRasterReader.h</a>&quot;</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
-<div class="foldopen" id="foldopen00020" data-start="{" data-end="};">
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="classIPPMonochrome.html">   20</a></span><span class="keyword">class </span><a class="code hl_class" href="classIPPMonochrome.html">IPPMonochrome</a> {</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="classIPPMonochrome.html#a3a226b6a243cef89b0647ea8101286d6">   22</a></span>  <span class="keyword">using </span><a class="code hl_typedef" href="classIPPMonochrome.html#a3a226b6a243cef89b0647ea8101286d6">LineCallback</a> =</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>      std::function&lt;bool(uint32_t y, <span class="keyword">const</span> uint8_t* bits, <span class="keywordtype">size_t</span> bytes)&gt;;</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
-<div class="foldopen" id="foldopen00025" data-start="{" data-end="};">
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="classIPPMonochrome.html#a556ede89912cd96f3718a035a96805a1">   25</a></span>  <span class="keyword">enum class</span> <a class="code hl_enumeration" href="classIPPMonochrome.html#a556ede89912cd96f3718a035a96805a1">Mode</a> : uint8_t {</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <a class="code hl_enumvalue" href="classIPPMonochrome.html#a556ede89912cd96f3718a035a96805a1a1e123a5694d32f7b1d06db41a432224b">Dither</a>,     </div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <a class="code hl_enumvalue" href="classIPPMonochrome.html#a556ede89912cd96f3718a035a96805a1a2a63f555989152ba866b43a1faacd680">Threshold</a>,  </div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>  };</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="IPPRasterReader_8h.html">IPPRasterReader.h</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="keyword">template</span> &lt;<span class="keyword">class</span> Allocator = IPPAllocatorPSRAM&lt;&gt;&gt;</div>
+<div class="foldopen" id="foldopen00022" data-start="{" data-end="};">
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="classIPPMonochromeT.html">   22</a></span><span class="keyword">class </span><a class="code hl_class" href="classIPPMonochromeT.html">IPPMonochromeT</a> {</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="classIPPMonochromeT.html#af2991811cbf5cd662b459c0afe0fbbc6">   24</a></span>  <span class="keyword">using </span><a class="code hl_typedef" href="classIPPMonochromeT.html#af2991811cbf5cd662b459c0afe0fbbc6">LineCallback</a> =</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>      std::function&lt;bool(uint32_t y, <span class="keyword">const</span> uint8_t* bits, <span class="keywordtype">size_t</span> bytes)&gt;;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
+<div class="foldopen" id="foldopen00027" data-start="{" data-end="};">
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="classIPPMonochromeT.html#a19936ed065f8958ac9875b7e1142757a">   27</a></span>  <span class="keyword">enum class</span> <a class="code hl_enumeration" href="classIPPMonochromeT.html#a19936ed065f8958ac9875b7e1142757a">Mode</a> : uint8_t {</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <a class="code hl_enumvalue" href="classIPPMonochromeT.html#a19936ed065f8958ac9875b7e1142757aa1e123a5694d32f7b1d06db41a432224b">Dither</a>,     </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <a class="code hl_enumvalue" href="classIPPMonochromeT.html#a19936ed065f8958ac9875b7e1142757aa2a63f555989152ba866b43a1faacd680">Threshold</a>,  </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>  };</div>
 </div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
-<div class="foldopen" id="foldopen00035" data-start="{" data-end="}">
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="classIPPMonochrome.html#a4668fa9b16f9baa001609e505622ad25">   35</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classIPPMonochrome.html#a4668fa9b16f9baa001609e505622ad25">setWidth</a>(uint32_t dots, <span class="keywordtype">bool</span> enlarge = <span class="keyword">false</span>) {</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    deviceWidth_ = dots;</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    enlarge_ = enlarge;</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>  }</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="foldopen" id="foldopen00037" data-start="{" data-end="}">
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="classIPPMonochromeT.html#a35a9ce6760dfafde77e20d3258bd5cec">   37</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classIPPMonochromeT.html#a35a9ce6760dfafde77e20d3258bd5cec">setWidth</a>(uint32_t dots, <span class="keywordtype">bool</span> enlarge = <span class="keyword">false</span>) {</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    deviceWidth_ = dots;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    enlarge_ = enlarge;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>  }</div>
 </div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="classIPPMonochrome.html#a48b6df41d1283fe74cdf91c4aa232fbf">   39</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classIPPMonochrome.html#a48b6df41d1283fe74cdf91c4aa232fbf">setMode</a>(<a class="code hl_enumeration" href="classIPPMonochrome.html#a556ede89912cd96f3718a035a96805a1">Mode</a> mode) { mode_ = mode; }</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="classIPPMonochrome.html#a3501c2afe30fb6c312ddb89ca51dc845">   41</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classIPPMonochrome.html#a3501c2afe30fb6c312ddb89ca51dc845">setThreshold</a>(uint8_t threshold) { threshold_ = threshold; }</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="classIPPMonochrome.html#a3a3b8c2a8646a05bc9479bd3f15591d2">   43</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classIPPMonochrome.html#a3a3b8c2a8646a05bc9479bd3f15591d2">onLine</a>(<a class="code hl_typedef" href="classIPPMonochrome.html#a3a226b6a243cef89b0647ea8101286d6">LineCallback</a> callback) { onLine_ = callback; }</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
-<div class="foldopen" id="foldopen00046" data-start="{" data-end="}">
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="classIPPMonochrome.html#af225733f77763d3762b0f83fb8f891d5">   46</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classIPPMonochrome.html#af225733f77763d3762b0f83fb8f891d5">begin</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structIPPRasterPage.html">IPPRasterPage</a>&amp; page) {</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    page_ = page;</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    width_ = page.<a class="code hl_variable" href="structIPPRasterPage.html#ac2ad539b3a0a7fb7e56dc688fdf712f3">width</a>;</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keywordflow">if</span> (deviceWidth_ &gt; 0 &amp;&amp; (enlarge_ || page.<a class="code hl_variable" href="structIPPRasterPage.html#ac2ad539b3a0a7fb7e56dc688fdf712f3">width</a> &gt; deviceWidth_))</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>      width_ = deviceWidth_;</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keywordflow">if</span> (width_ == 0 || width_ &gt; maxWidth || page.<a class="code hl_variable" href="structIPPRasterPage.html#ada0cf32c8bd83fb76fb841c3cbdf4211">height</a> &gt; maxHeight) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="comment">// consider that the resolution might be different in both directions</span></div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    uint64_t numerator = <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(page.<a class="code hl_variable" href="structIPPRasterPage.html#ada0cf32c8bd83fb76fb841c3cbdf4211">height</a>) * width_;</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    uint64_t denominator = page.<a class="code hl_variable" href="structIPPRasterPage.html#ac2ad539b3a0a7fb7e56dc688fdf712f3">width</a>;</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keywordflow">if</span> (page.<a class="code hl_variable" href="structIPPRasterPage.html#a6bea898a15b392b4d00128c6270d0f4d">xDpi</a> != page.<a class="code hl_variable" href="structIPPRasterPage.html#a47ab352b00dd0f4c2c3fc273b5c00381">yDpi</a> &amp;&amp; page.<a class="code hl_variable" href="structIPPRasterPage.html#a6bea898a15b392b4d00128c6270d0f4d">xDpi</a> &gt; 0 &amp;&amp; page.<a class="code hl_variable" href="structIPPRasterPage.html#a47ab352b00dd0f4c2c3fc273b5c00381">yDpi</a> &gt; 0 &amp;&amp;</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        page.<a class="code hl_variable" href="structIPPRasterPage.html#a6bea898a15b392b4d00128c6270d0f4d">xDpi</a> &lt;= maxDpi &amp;&amp; page.<a class="code hl_variable" href="structIPPRasterPage.html#a47ab352b00dd0f4c2c3fc273b5c00381">yDpi</a> &lt;= maxDpi) {</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>      numerator *= page.<a class="code hl_variable" href="structIPPRasterPage.html#a6bea898a15b392b4d00128c6270d0f4d">xDpi</a>;</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>      denominator *= page.<a class="code hl_variable" href="structIPPRasterPage.html#a47ab352b00dd0f4c2c3fc273b5c00381">yDpi</a>;</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    }</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    uint64_t <a class="code hl_function" href="classIPPMonochrome.html#ab198637f85538d09cba614049714f0f5">height</a> = (numerator + denominator / 2) / denominator;</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="classIPPMonochrome.html#ab198637f85538d09cba614049714f0f5">height</a> == 0) <a class="code hl_function" href="classIPPMonochrome.html#ab198637f85538d09cba614049714f0f5">height</a> = 1;</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="classIPPMonochrome.html#ab198637f85538d09cba614049714f0f5">height</a> &gt; maxHeight) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    height_ = <span class="keyword">static_cast&lt;</span>uint32_t<span class="keyword">&gt;</span>(<a class="code hl_function" href="classIPPMonochrome.html#ab198637f85538d09cba614049714f0f5">height</a>);</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    sums_.assign(width_, 0);</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    errors_.assign(width_ + 2, 0);</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    nextErrors_.assign(width_ + 2, 0);</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    bits_.assign((width_ + 7) / 8, 0);</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    y_ = 0;</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    source_ = 0;</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    lines_ = 0;</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>  }</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="classIPPMonochromeT.html#a060351dcc21543032eacdfa723970de8">   41</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classIPPMonochromeT.html#a060351dcc21543032eacdfa723970de8">setMode</a>(<a class="code hl_enumeration" href="classIPPMonochromeT.html#a19936ed065f8958ac9875b7e1142757a">Mode</a> mode) { mode_ = mode; }</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="classIPPMonochromeT.html#a98f7c830f49c6b85d2c8c5348c99bc94">   43</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classIPPMonochromeT.html#a98f7c830f49c6b85d2c8c5348c99bc94">setThreshold</a>(uint8_t threshold) { threshold_ = threshold; }</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="classIPPMonochromeT.html#aa155eb6a2f7ccfa83ed54d618bb829fc">   45</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classIPPMonochromeT.html#aa155eb6a2f7ccfa83ed54d618bb829fc">onLine</a>(<a class="code hl_typedef" href="classIPPMonochromeT.html#af2991811cbf5cd662b459c0afe0fbbc6">LineCallback</a> callback) { onLine_ = callback; }</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="foldopen" id="foldopen00048" data-start="{" data-end="}">
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="classIPPMonochromeT.html#a2e5a23aea8b7e1667f578ee94d58a715">   48</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classIPPMonochromeT.html#a2e5a23aea8b7e1667f578ee94d58a715">begin</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structIPPRasterPage.html">IPPRasterPage</a>&amp; page) {</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    page_ = page;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    width_ = page.<a class="code hl_variable" href="structIPPRasterPage.html#ac2ad539b3a0a7fb7e56dc688fdf712f3">width</a>;</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keywordflow">if</span> (deviceWidth_ &gt; 0 &amp;&amp; (enlarge_ || page.<a class="code hl_variable" href="structIPPRasterPage.html#ac2ad539b3a0a7fb7e56dc688fdf712f3">width</a> &gt; deviceWidth_))</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>      width_ = deviceWidth_;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keywordflow">if</span> (width_ == 0 || width_ &gt; maxWidth || page.<a class="code hl_variable" href="structIPPRasterPage.html#ada0cf32c8bd83fb76fb841c3cbdf4211">height</a> &gt; maxHeight) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="comment">// consider that the resolution might be different in both directions</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    uint64_t numerator = <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(page.<a class="code hl_variable" href="structIPPRasterPage.html#ada0cf32c8bd83fb76fb841c3cbdf4211">height</a>) * width_;</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    uint64_t denominator = page.<a class="code hl_variable" href="structIPPRasterPage.html#ac2ad539b3a0a7fb7e56dc688fdf712f3">width</a>;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keywordflow">if</span> (page.<a class="code hl_variable" href="structIPPRasterPage.html#a6bea898a15b392b4d00128c6270d0f4d">xDpi</a> != page.<a class="code hl_variable" href="structIPPRasterPage.html#a47ab352b00dd0f4c2c3fc273b5c00381">yDpi</a> &amp;&amp; page.<a class="code hl_variable" href="structIPPRasterPage.html#a6bea898a15b392b4d00128c6270d0f4d">xDpi</a> &gt; 0 &amp;&amp; page.<a class="code hl_variable" href="structIPPRasterPage.html#a47ab352b00dd0f4c2c3fc273b5c00381">yDpi</a> &gt; 0 &amp;&amp;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        page.<a class="code hl_variable" href="structIPPRasterPage.html#a6bea898a15b392b4d00128c6270d0f4d">xDpi</a> &lt;= maxDpi &amp;&amp; page.<a class="code hl_variable" href="structIPPRasterPage.html#a47ab352b00dd0f4c2c3fc273b5c00381">yDpi</a> &lt;= maxDpi) {</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>      numerator *= page.<a class="code hl_variable" href="structIPPRasterPage.html#a6bea898a15b392b4d00128c6270d0f4d">xDpi</a>;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>      denominator *= page.<a class="code hl_variable" href="structIPPRasterPage.html#a47ab352b00dd0f4c2c3fc273b5c00381">yDpi</a>;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    }</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    uint64_t <a class="code hl_function" href="classIPPMonochromeT.html#ac94caea6782e33ed6d839f928b7dac47">height</a> = (numerator + denominator / 2) / denominator;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="classIPPMonochromeT.html#ac94caea6782e33ed6d839f928b7dac47">height</a> == 0) <a class="code hl_function" href="classIPPMonochromeT.html#ac94caea6782e33ed6d839f928b7dac47">height</a> = 1;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="classIPPMonochromeT.html#ac94caea6782e33ed6d839f928b7dac47">height</a> &gt; maxHeight) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    height_ = <span class="keyword">static_cast&lt;</span>uint32_t<span class="keyword">&gt;</span>(<a class="code hl_function" href="classIPPMonochromeT.html#ac94caea6782e33ed6d839f928b7dac47">height</a>);</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    sums_.assign(width_, 0);</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    errors_.assign(width_ + 2, 0);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    nextErrors_.assign(width_ + 2, 0);</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    bits_.assign((width_ + 7) / 8, 0);</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    y_ = 0;</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    source_ = 0;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    lines_ = 0;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>  }</div>
 </div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
-<div class="foldopen" id="foldopen00077" data-start="{" data-end="}">
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="classIPPMonochrome.html#a121ae1026ee2224bfd0957e5a57cbb08">   77</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classIPPMonochrome.html#a121ae1026ee2224bfd0957e5a57cbb08">write</a>(<span class="keyword">const</span> uint8_t* line) {</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keywordflow">for</span> (uint32_t x = 0; x &lt; width_; x++) {</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>      uint32_t <a class="code hl_function" href="classIPPMonochrome.html#aebf4b88e567e9906247656ddd7806d1f">end</a> = sourceEnd(x, page_.<a class="code hl_variable" href="structIPPRasterPage.html#ac2ad539b3a0a7fb7e56dc688fdf712f3">width</a>, width_);</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>      <span class="keywordflow">for</span> (uint32_t j = sourceStart(x, page_.<a class="code hl_variable" href="structIPPRasterPage.html#ac2ad539b3a0a7fb7e56dc688fdf712f3">width</a>, width_); j &lt; <a class="code hl_function" href="classIPPMonochrome.html#aebf4b88e567e9906247656ddd7806d1f">end</a>; j++)</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        sums_[x] += page_.<a class="code hl_function" href="structIPPRasterPage.html#acbaff9bce0d03a829ad6072ccce24db6">gray</a>(line, j);</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    }</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    lines_++;</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="keywordflow">return</span> emitLines();</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>  }</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+<div class="foldopen" id="foldopen00079" data-start="{" data-end="}">
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="classIPPMonochromeT.html#a53e13443caffae3fdc90e74c920aa909">   79</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classIPPMonochromeT.html#a53e13443caffae3fdc90e74c920aa909">write</a>(<span class="keyword">const</span> uint8_t* line) {</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <span class="keywordflow">for</span> (uint32_t x = 0; x &lt; width_; x++) {</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>      uint32_t <a class="code hl_function" href="classIPPMonochromeT.html#afe5c90bdb1f5b936ae716b5ada3407be">end</a> = sourceEnd(x, page_.<a class="code hl_variable" href="structIPPRasterPage.html#ac2ad539b3a0a7fb7e56dc688fdf712f3">width</a>, width_);</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>      <span class="keywordflow">for</span> (uint32_t j = sourceStart(x, page_.<a class="code hl_variable" href="structIPPRasterPage.html#ac2ad539b3a0a7fb7e56dc688fdf712f3">width</a>, width_); j &lt; <a class="code hl_function" href="classIPPMonochromeT.html#afe5c90bdb1f5b936ae716b5ada3407be">end</a>; j++)</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        sums_[x] += page_.<a class="code hl_function" href="structIPPRasterPage.html#acbaff9bce0d03a829ad6072ccce24db6">gray</a>(line, j);</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    }</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    lines_++;</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <span class="keywordflow">return</span> emitLines();</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>  }</div>
 </div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
-<div class="foldopen" id="foldopen00088" data-start="{" data-end="}">
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="classIPPMonochrome.html#aebf4b88e567e9906247656ddd7806d1f">   88</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classIPPMonochrome.html#aebf4b88e567e9906247656ddd7806d1f">end</a>() {</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    std::vector&lt;uint32_t&gt;().swap(sums_);</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    std::vector&lt;int16_t&gt;().swap(errors_);</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    std::vector&lt;int16_t&gt;().swap(nextErrors_);</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    std::vector&lt;uint8_t&gt;().swap(bits_);</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>  }</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
+<div class="foldopen" id="foldopen00090" data-start="{" data-end="}">
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="classIPPMonochromeT.html#afe5c90bdb1f5b936ae716b5ada3407be">   90</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classIPPMonochromeT.html#afe5c90bdb1f5b936ae716b5ada3407be">end</a>() {</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <a class="code hl_typedef" href="IPPAllocator_8h.html#a18ac5c1d4583898d73fe6c1733a97554">IPPVector&lt;uint32_t, Allocator&gt;</a>().swap(sums_);</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <a class="code hl_typedef" href="IPPAllocator_8h.html#a18ac5c1d4583898d73fe6c1733a97554">IPPVector&lt;int16_t, Allocator&gt;</a>().swap(errors_);</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <a class="code hl_typedef" href="IPPAllocator_8h.html#a18ac5c1d4583898d73fe6c1733a97554">IPPVector&lt;int16_t, Allocator&gt;</a>().swap(nextErrors_);</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <a class="code hl_typedef" href="IPPAllocator_8h.html#a18ac5c1d4583898d73fe6c1733a97554">IPPVector&lt;uint8_t, Allocator&gt;</a>().swap(bits_);</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>  }</div>
 </div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno"><a class="line" href="classIPPMonochrome.html#ada6c41f83277f44c01db0493d3a16464">   96</a></span>  uint32_t <a class="code hl_function" href="classIPPMonochrome.html#ada6c41f83277f44c01db0493d3a16464">width</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> width_; }</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno"><a class="line" href="classIPPMonochrome.html#ab198637f85538d09cba614049714f0f5">   97</a></span>  uint32_t <a class="code hl_function" href="classIPPMonochrome.html#ab198637f85538d09cba614049714f0f5">height</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> height_; }</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span> </div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> <span class="keyword">private</span>:</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t maxWidth = 65535;</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t maxHeight = 1000000;</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t maxDpi = 10000;</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>  uint32_t deviceWidth_ = 0;</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>  <span class="keywordtype">bool</span> enlarge_ = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>  <a class="code hl_enumeration" href="classIPPMonochrome.html#a556ede89912cd96f3718a035a96805a1">Mode</a> mode_ = <a class="code hl_enumvalue" href="classIPPMonochrome.html#a556ede89912cd96f3718a035a96805a1a1e123a5694d32f7b1d06db41a432224b">Mode::Dither</a>;</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>  uint8_t threshold_ = 128;</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>  <a class="code hl_typedef" href="classIPPMonochrome.html#a3a226b6a243cef89b0647ea8101286d6">LineCallback</a> onLine_;</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>  <a class="code hl_struct" href="structIPPRasterPage.html">IPPRasterPage</a> page_;</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>  uint32_t width_ = 0;</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>  uint32_t height_ = 0;</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>  uint32_t y_ = 0;       <span class="comment">// next output line</span></div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>  uint32_t source_ = 0;  <span class="comment">// number of processed input lines</span></div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>  uint32_t lines_ = 0;   <span class="comment">// number of input lines in sums_</span></div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>  std::vector&lt;uint32_t&gt; sums_;</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>  std::vector&lt;int16_t&gt; errors_;</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>  std::vector&lt;int16_t&gt; nextErrors_;</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>  std::vector&lt;uint8_t&gt; bits_;</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>  <span class="keyword">static</span> uint32_t sourceStart(uint32_t pos, uint32_t from, uint32_t to) {</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>uint32_t<span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(pos) * from / to);</div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>  }</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span> </div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>  <span class="keyword">static</span> uint32_t sourceEnd(uint32_t pos, uint32_t from, uint32_t to) {</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    uint32_t <a class="code hl_function" href="classIPPMonochrome.html#aebf4b88e567e9906247656ddd7806d1f">end</a> = sourceStart(pos + 1, from, to);</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    uint32_t start = sourceStart(pos, from, to);</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="classIPPMonochrome.html#aebf4b88e567e9906247656ddd7806d1f">end</a> &gt; start ? <a class="code hl_function" href="classIPPMonochrome.html#aebf4b88e567e9906247656ddd7806d1f">end</a> : start + 1;</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>  }</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span> </div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>  <span class="keywordtype">bool</span> emitLines() {</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    source_++;</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    <span class="keywordtype">bool</span> isUsed = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <span class="keywordflow">while</span> (y_ &lt; height_ &amp;&amp; sourceEnd(y_, page_.<a class="code hl_variable" href="structIPPRasterPage.html#ada0cf32c8bd83fb76fb841c3cbdf4211">height</a>, height_) &lt;= source_) {</div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>      convertLine();</div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>      isUsed = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>      <span class="keywordflow">if</span> (onLine_ &amp;&amp; !onLine_(y_, bits_.data(), bits_.size())) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>      y_++;</div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    }</div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    <span class="keywordflow">if</span> (isUsed) {</div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>      sums_.assign(width_, 0);</div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>      lines_ = 0;</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    }</div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>  }</div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span> </div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>  <span class="keywordtype">void</span> convertLine() {</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    bits_.assign(bits_.size(), 0);</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    <span class="keywordflow">for</span> (uint32_t x = 0; x &lt; width_; x++) {</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>      uint32_t count = sourceEnd(x, page_.<a class="code hl_variable" href="structIPPRasterPage.html#ac2ad539b3a0a7fb7e56dc688fdf712f3">width</a>, width_) -</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>                       sourceStart(x, page_.<a class="code hl_variable" href="structIPPRasterPage.html#ac2ad539b3a0a7fb7e56dc688fdf712f3">width</a>, width_);</div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>      int32_t value = <span class="keyword">static_cast&lt;</span>int32_t<span class="keyword">&gt;</span>(sums_[x] / (count * lines_));</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>      <span class="comment">// the errors are stored with an offset of 1 and multiplied by 16</span></div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>      <span class="keywordflow">if</span> (mode_ == <a class="code hl_enumvalue" href="classIPPMonochrome.html#a556ede89912cd96f3718a035a96805a1a1e123a5694d32f7b1d06db41a432224b">Mode::Dither</a>) value += errors_[x + 1] / 16;</div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>      <span class="keywordtype">bool</span> isBlack = value &lt; threshold_;</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>      <span class="keywordflow">if</span> (isBlack) bits_[x / 8] |= <span class="keyword">static_cast&lt;</span>uint8_t<span class="keyword">&gt;</span>(0x80 &gt;&gt; (x % 8));</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>      <span class="keywordflow">if</span> (mode_ == <a class="code hl_enumvalue" href="classIPPMonochrome.html#a556ede89912cd96f3718a035a96805a1a1e123a5694d32f7b1d06db41a432224b">Mode::Dither</a>) {</div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>        int32_t error = value - (isBlack ? 0 : 255);</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>        addError(errors_[x + 2], error * 7);</div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>        addError(nextErrors_[x], error * 3);</div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>        addError(nextErrors_[x + 1], error * 5);</div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>        addError(nextErrors_[x + 2], error);</div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>      }</div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    }</div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    <span class="keywordflow">if</span> (mode_ == <a class="code hl_enumvalue" href="classIPPMonochrome.html#a556ede89912cd96f3718a035a96805a1a1e123a5694d32f7b1d06db41a432224b">Mode::Dither</a>) {</div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>      errors_.swap(nextErrors_);</div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>      nextErrors_.assign(nextErrors_.size(), 0);</div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    }</div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>  }</div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span> </div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>  <span class="keyword">static</span> <span class="keywordtype">void</span> addError(int16_t&amp; target, int32_t value) {</div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    int32_t sum = target + value;</div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    <span class="keywordflow">if</span> (sum &gt; 32000) sum = 32000;</div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    <span class="keywordflow">if</span> (sum &lt; -32000) sum = -32000;</div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    target = <span class="keyword">static_cast&lt;</span>int16_t<span class="keyword">&gt;</span>(sum);</div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>  }</div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>};</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="classIPPMonochromeT.html#a61181eed758e2e302383a38398a2462c">   98</a></span>  uint32_t <a class="code hl_function" href="classIPPMonochromeT.html#a61181eed758e2e302383a38398a2462c">width</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> width_; }</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno"><a class="line" href="classIPPMonochromeT.html#ac94caea6782e33ed6d839f928b7dac47">   99</a></span>  uint32_t <a class="code hl_function" href="classIPPMonochromeT.html#ac94caea6782e33ed6d839f928b7dac47">height</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> height_; }</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span> <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t maxWidth = 65535;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t maxHeight = 1000000;</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> uint32_t maxDpi = 10000;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>  uint32_t deviceWidth_ = 0;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>  <span class="keywordtype">bool</span> enlarge_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>  <a class="code hl_enumeration" href="classIPPMonochromeT.html#a19936ed065f8958ac9875b7e1142757a">Mode</a> mode_ = <a class="code hl_enumvalue" href="classIPPMonochromeT.html#a19936ed065f8958ac9875b7e1142757aa1e123a5694d32f7b1d06db41a432224b">Mode::Dither</a>;</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>  uint8_t threshold_ = 128;</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>  <a class="code hl_typedef" href="classIPPMonochromeT.html#af2991811cbf5cd662b459c0afe0fbbc6">LineCallback</a> onLine_;</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>  <a class="code hl_struct" href="structIPPRasterPage.html">IPPRasterPage</a> page_;</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>  uint32_t width_ = 0;</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>  uint32_t height_ = 0;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>  uint32_t y_ = 0;       <span class="comment">// next output line</span></div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>  uint32_t source_ = 0;  <span class="comment">// number of processed input lines</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>  uint32_t lines_ = 0;   <span class="comment">// number of input lines in sums_</span></div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>  <a class="code hl_typedef" href="IPPAllocator_8h.html#a18ac5c1d4583898d73fe6c1733a97554">IPPVector&lt;uint32_t, Allocator&gt;</a> sums_;</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>  <a class="code hl_typedef" href="IPPAllocator_8h.html#a18ac5c1d4583898d73fe6c1733a97554">IPPVector&lt;int16_t, Allocator&gt;</a> errors_;</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>  <a class="code hl_typedef" href="IPPAllocator_8h.html#a18ac5c1d4583898d73fe6c1733a97554">IPPVector&lt;int16_t, Allocator&gt;</a> nextErrors_;</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>  <a class="code hl_typedef" href="IPPAllocator_8h.html#a18ac5c1d4583898d73fe6c1733a97554">IPPVector&lt;uint8_t, Allocator&gt;</a> bits_;</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>  <span class="keyword">static</span> uint32_t sourceStart(uint32_t pos, uint32_t from, uint32_t to) {</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>uint32_t<span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(pos) * from / to);</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>  }</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>  <span class="keyword">static</span> uint32_t sourceEnd(uint32_t pos, uint32_t from, uint32_t to) {</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    uint32_t <a class="code hl_function" href="classIPPMonochromeT.html#afe5c90bdb1f5b936ae716b5ada3407be">end</a> = sourceStart(pos + 1, from, to);</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    uint32_t start = sourceStart(pos, from, to);</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="classIPPMonochromeT.html#afe5c90bdb1f5b936ae716b5ada3407be">end</a> &gt; start ? <a class="code hl_function" href="classIPPMonochromeT.html#afe5c90bdb1f5b936ae716b5ada3407be">end</a> : start + 1;</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>  }</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span> </div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>  <span class="keywordtype">bool</span> emitLines() {</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    source_++;</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    <span class="keywordtype">bool</span> isUsed = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    <span class="keywordflow">while</span> (y_ &lt; height_ &amp;&amp; sourceEnd(y_, page_.<a class="code hl_variable" href="structIPPRasterPage.html#ada0cf32c8bd83fb76fb841c3cbdf4211">height</a>, height_) &lt;= source_) {</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>      convertLine();</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>      isUsed = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>      <span class="keywordflow">if</span> (onLine_ &amp;&amp; !onLine_(y_, bits_.data(), bits_.size())) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>      y_++;</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    }</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    <span class="keywordflow">if</span> (isUsed) {</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>      sums_.assign(width_, 0);</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>      lines_ = 0;</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    }</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>  }</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span> </div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>  <span class="keywordtype">void</span> convertLine() {</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    bits_.assign(bits_.size(), 0);</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    <span class="keywordflow">for</span> (uint32_t x = 0; x &lt; width_; x++) {</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>      uint32_t count = sourceEnd(x, page_.<a class="code hl_variable" href="structIPPRasterPage.html#ac2ad539b3a0a7fb7e56dc688fdf712f3">width</a>, width_) -</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>                       sourceStart(x, page_.<a class="code hl_variable" href="structIPPRasterPage.html#ac2ad539b3a0a7fb7e56dc688fdf712f3">width</a>, width_);</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>      int32_t value = <span class="keyword">static_cast&lt;</span>int32_t<span class="keyword">&gt;</span>(sums_[x] / (count * lines_));</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>      <span class="comment">// the errors are stored with an offset of 1 and multiplied by 16</span></div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>      <span class="keywordflow">if</span> (mode_ == <a class="code hl_enumvalue" href="classIPPMonochromeT.html#a19936ed065f8958ac9875b7e1142757aa1e123a5694d32f7b1d06db41a432224b">Mode::Dither</a>) value += errors_[x + 1] / 16;</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>      <span class="keywordtype">bool</span> isBlack = value &lt; threshold_;</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>      <span class="keywordflow">if</span> (isBlack) bits_[x / 8] |= <span class="keyword">static_cast&lt;</span>uint8_t<span class="keyword">&gt;</span>(0x80 &gt;&gt; (x % 8));</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>      <span class="keywordflow">if</span> (mode_ == <a class="code hl_enumvalue" href="classIPPMonochromeT.html#a19936ed065f8958ac9875b7e1142757aa1e123a5694d32f7b1d06db41a432224b">Mode::Dither</a>) {</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>        int32_t error = value - (isBlack ? 0 : 255);</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>        addError(errors_[x + 2], error * 7);</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>        addError(nextErrors_[x], error * 3);</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>        addError(nextErrors_[x + 1], error * 5);</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>        addError(nextErrors_[x + 2], error);</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>      }</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    }</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    <span class="keywordflow">if</span> (mode_ == <a class="code hl_enumvalue" href="classIPPMonochromeT.html#a19936ed065f8958ac9875b7e1142757aa1e123a5694d32f7b1d06db41a432224b">Mode::Dither</a>) {</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>      errors_.swap(nextErrors_);</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>      nextErrors_.assign(nextErrors_.size(), 0);</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    }</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>  }</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span> </div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>  <span class="keyword">static</span> <span class="keywordtype">void</span> addError(int16_t&amp; target, int32_t value) {</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    int32_t sum = target + value;</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    <span class="keywordflow">if</span> (sum &gt; 32000) sum = 32000;</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    <span class="keywordflow">if</span> (sum &lt; -32000) sum = -32000;</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    target = <span class="keyword">static_cast&lt;</span>int16_t<span class="keyword">&gt;</span>(sum);</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>  }</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>};</div>
 </div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span> </div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno"><a class="line" href="IPPMonochrome_8h.html#a0f840078b31fe8ef3ba0dae400b24359">  183</a></span><span class="keyword">using </span><a class="code hl_class" href="classIPPMonochromeT.html">IPPMonochrome</a> = <a class="code hl_class" href="classIPPMonochromeT.html">IPPMonochromeT&lt;&gt;</a>;</div>
+<div class="ttc" id="aIPPAllocator_8h_html_a18ac5c1d4583898d73fe6c1733a97554"><div class="ttname"><a href="IPPAllocator_8h.html#a18ac5c1d4583898d73fe6c1733a97554">IPPVector</a></div><div class="ttdeci">std::vector&lt; T, typename std::allocator_traits&lt; Allocator &gt;::template rebind_alloc&lt; T &gt; &gt; IPPVector</div><div class="ttdoc">Vector which gets its memory from the (rebound) allocator.</div><div class="ttdef"><b>Definition</b> IPPAllocator.h:24</div></div>
 <div class="ttc" id="aIPPRasterReader_8h_html"><div class="ttname"><a href="IPPRasterReader_8h.html">IPPRasterReader.h</a></div><div class="ttdoc">Streaming decoder for PWG raster (image/pwg-raster) and URF (image/urf)</div></div>
-<div class="ttc" id="aclassIPPMonochrome_html"><div class="ttname"><a href="classIPPMonochrome.html">IPPMonochrome</a></div><div class="ttdoc">Converts the lines of an IPPRasterReader for devices which can only print black dots,...</div><div class="ttdef"><b>Definition</b> IPPMonochrome.h:20</div></div>
-<div class="ttc" id="aclassIPPMonochrome_html_a121ae1026ee2224bfd0957e5a57cbb08"><div class="ttname"><a href="classIPPMonochrome.html#a121ae1026ee2224bfd0957e5a57cbb08">IPPMonochrome::write</a></div><div class="ttdeci">bool write(const uint8_t *line)</div><div class="ttdoc">Processes the next line of the page. Returns false if it was aborted.</div><div class="ttdef"><b>Definition</b> IPPMonochrome.h:77</div></div>
-<div class="ttc" id="aclassIPPMonochrome_html_a3501c2afe30fb6c312ddb89ca51dc845"><div class="ttname"><a href="classIPPMonochrome.html#a3501c2afe30fb6c312ddb89ca51dc845">IPPMonochrome::setThreshold</a></div><div class="ttdeci">void setThreshold(uint8_t threshold)</div><div class="ttdoc">Pixels which are darker are black (0 - 255): higher values print darker.</div><div class="ttdef"><b>Definition</b> IPPMonochrome.h:41</div></div>
-<div class="ttc" id="aclassIPPMonochrome_html_a3a226b6a243cef89b0647ea8101286d6"><div class="ttname"><a href="classIPPMonochrome.html#a3a226b6a243cef89b0647ea8101286d6">IPPMonochrome::LineCallback</a></div><div class="ttdeci">std::function&lt; bool(uint32_t y, const uint8_t *bits, size_t bytes)&gt; LineCallback</div><div class="ttdef"><b>Definition</b> IPPMonochrome.h:23</div></div>
-<div class="ttc" id="aclassIPPMonochrome_html_a3a3b8c2a8646a05bc9479bd3f15591d2"><div class="ttname"><a href="classIPPMonochrome.html#a3a3b8c2a8646a05bc9479bd3f15591d2">IPPMonochrome::onLine</a></div><div class="ttdeci">void onLine(LineCallback callback)</div><div class="ttdoc">Receives the converted lines: return false to abort.</div><div class="ttdef"><b>Definition</b> IPPMonochrome.h:43</div></div>
-<div class="ttc" id="aclassIPPMonochrome_html_a4668fa9b16f9baa001609e505622ad25"><div class="ttname"><a href="classIPPMonochrome.html#a4668fa9b16f9baa001609e505622ad25">IPPMonochrome::setWidth</a></div><div class="ttdeci">void setWidth(uint32_t dots, bool enlarge=false)</div><div class="ttdoc">Defines the width of the device in dots.</div><div class="ttdef"><b>Definition</b> IPPMonochrome.h:35</div></div>
-<div class="ttc" id="aclassIPPMonochrome_html_a48b6df41d1283fe74cdf91c4aa232fbf"><div class="ttname"><a href="classIPPMonochrome.html#a48b6df41d1283fe74cdf91c4aa232fbf">IPPMonochrome::setMode</a></div><div class="ttdeci">void setMode(Mode mode)</div><div class="ttdef"><b>Definition</b> IPPMonochrome.h:39</div></div>
-<div class="ttc" id="aclassIPPMonochrome_html_a556ede89912cd96f3718a035a96805a1"><div class="ttname"><a href="classIPPMonochrome.html#a556ede89912cd96f3718a035a96805a1">IPPMonochrome::Mode</a></div><div class="ttdeci">Mode</div><div class="ttdef"><b>Definition</b> IPPMonochrome.h:25</div></div>
-<div class="ttc" id="aclassIPPMonochrome_html_a556ede89912cd96f3718a035a96805a1a1e123a5694d32f7b1d06db41a432224b"><div class="ttname"><a href="classIPPMonochrome.html#a556ede89912cd96f3718a035a96805a1a1e123a5694d32f7b1d06db41a432224b">IPPMonochrome::Mode::Dither</a></div><div class="ttdeci">@ Dither</div><div class="ttdoc">Floyd-Steinberg: for pictures and gray areas.</div></div>
-<div class="ttc" id="aclassIPPMonochrome_html_a556ede89912cd96f3718a035a96805a1a2a63f555989152ba866b43a1faacd680"><div class="ttname"><a href="classIPPMonochrome.html#a556ede89912cd96f3718a035a96805a1a2a63f555989152ba866b43a1faacd680">IPPMonochrome::Mode::Threshold</a></div><div class="ttdeci">@ Threshold</div><div class="ttdoc">sharp edges: for text and bar codes</div></div>
-<div class="ttc" id="aclassIPPMonochrome_html_ab198637f85538d09cba614049714f0f5"><div class="ttname"><a href="classIPPMonochrome.html#ab198637f85538d09cba614049714f0f5">IPPMonochrome::height</a></div><div class="ttdeci">uint32_t height() const</div><div class="ttdef"><b>Definition</b> IPPMonochrome.h:97</div></div>
-<div class="ttc" id="aclassIPPMonochrome_html_ada6c41f83277f44c01db0493d3a16464"><div class="ttname"><a href="classIPPMonochrome.html#ada6c41f83277f44c01db0493d3a16464">IPPMonochrome::width</a></div><div class="ttdeci">uint32_t width() const</div><div class="ttdoc">Size of the converted page: available after begin()</div><div class="ttdef"><b>Definition</b> IPPMonochrome.h:96</div></div>
-<div class="ttc" id="aclassIPPMonochrome_html_aebf4b88e567e9906247656ddd7806d1f"><div class="ttname"><a href="classIPPMonochrome.html#aebf4b88e567e9906247656ddd7806d1f">IPPMonochrome::end</a></div><div class="ttdeci">void end()</div><div class="ttdoc">Releases the memory.</div><div class="ttdef"><b>Definition</b> IPPMonochrome.h:88</div></div>
-<div class="ttc" id="aclassIPPMonochrome_html_af225733f77763d3762b0f83fb8f891d5"><div class="ttname"><a href="classIPPMonochrome.html#af225733f77763d3762b0f83fb8f891d5">IPPMonochrome::begin</a></div><div class="ttdeci">bool begin(const IPPRasterPage &amp;page)</div><div class="ttdoc">Starts a page. Returns false if the size is not supported.</div><div class="ttdef"><b>Definition</b> IPPMonochrome.h:46</div></div>
-<div class="ttc" id="astructIPPRasterPage_html"><div class="ttname"><a href="structIPPRasterPage.html">IPPRasterPage</a></div><div class="ttdoc">Description of a page.</div><div class="ttdef"><b>Definition</b> IPPRasterReader.h:22</div></div>
-<div class="ttc" id="astructIPPRasterPage_html_a47ab352b00dd0f4c2c3fc273b5c00381"><div class="ttname"><a href="structIPPRasterPage.html#a47ab352b00dd0f4c2c3fc273b5c00381">IPPRasterPage::yDpi</a></div><div class="ttdeci">uint32_t yDpi</div><div class="ttdef"><b>Definition</b> IPPRasterReader.h:28</div></div>
-<div class="ttc" id="astructIPPRasterPage_html_a6bea898a15b392b4d00128c6270d0f4d"><div class="ttname"><a href="structIPPRasterPage.html#a6bea898a15b392b4d00128c6270d0f4d">IPPRasterPage::xDpi</a></div><div class="ttdeci">uint32_t xDpi</div><div class="ttdef"><b>Definition</b> IPPRasterReader.h:27</div></div>
-<div class="ttc" id="astructIPPRasterPage_html_ac2ad539b3a0a7fb7e56dc688fdf712f3"><div class="ttname"><a href="structIPPRasterPage.html#ac2ad539b3a0a7fb7e56dc688fdf712f3">IPPRasterPage::width</a></div><div class="ttdeci">uint32_t width</div><div class="ttdoc">in pixels</div><div class="ttdef"><b>Definition</b> IPPRasterReader.h:25</div></div>
-<div class="ttc" id="astructIPPRasterPage_html_acbaff9bce0d03a829ad6072ccce24db6"><div class="ttname"><a href="structIPPRasterPage.html#acbaff9bce0d03a829ad6072ccce24db6">IPPRasterPage::gray</a></div><div class="ttdeci">uint8_t gray(const uint8_t *line, uint32_t x) const</div><div class="ttdoc">Brightness of a pixel: 0 = black, 255 = white.</div><div class="ttdef"><b>Definition</b> IPPRasterReader.h:34</div></div>
-<div class="ttc" id="astructIPPRasterPage_html_ada0cf32c8bd83fb76fb841c3cbdf4211"><div class="ttname"><a href="structIPPRasterPage.html#ada0cf32c8bd83fb76fb841c3cbdf4211">IPPRasterPage::height</a></div><div class="ttdeci">uint32_t height</div><div class="ttdoc">in pixels</div><div class="ttdef"><b>Definition</b> IPPRasterReader.h:26</div></div>
+<div class="ttc" id="aclassIPPMonochromeT_html"><div class="ttname"><a href="classIPPMonochromeT.html">IPPMonochromeT</a></div><div class="ttdoc">Converts the lines of an IPPRasterReader for devices which can only print black dots,...</div><div class="ttdef"><b>Definition</b> IPPMonochrome.h:22</div></div>
+<div class="ttc" id="aclassIPPMonochromeT_html_a060351dcc21543032eacdfa723970de8"><div class="ttname"><a href="classIPPMonochromeT.html#a060351dcc21543032eacdfa723970de8">IPPMonochromeT::setMode</a></div><div class="ttdeci">void setMode(Mode mode)</div><div class="ttdef"><b>Definition</b> IPPMonochrome.h:41</div></div>
+<div class="ttc" id="aclassIPPMonochromeT_html_a19936ed065f8958ac9875b7e1142757a"><div class="ttname"><a href="classIPPMonochromeT.html#a19936ed065f8958ac9875b7e1142757a">IPPMonochromeT::Mode</a></div><div class="ttdeci">Mode</div><div class="ttdef"><b>Definition</b> IPPMonochrome.h:27</div></div>
+<div class="ttc" id="aclassIPPMonochromeT_html_a19936ed065f8958ac9875b7e1142757aa1e123a5694d32f7b1d06db41a432224b"><div class="ttname"><a href="classIPPMonochromeT.html#a19936ed065f8958ac9875b7e1142757aa1e123a5694d32f7b1d06db41a432224b">IPPMonochromeT::Mode::Dither</a></div><div class="ttdeci">@ Dither</div><div class="ttdoc">Floyd-Steinberg: for pictures and gray areas.</div></div>
+<div class="ttc" id="aclassIPPMonochromeT_html_a19936ed065f8958ac9875b7e1142757aa2a63f555989152ba866b43a1faacd680"><div class="ttname"><a href="classIPPMonochromeT.html#a19936ed065f8958ac9875b7e1142757aa2a63f555989152ba866b43a1faacd680">IPPMonochromeT::Mode::Threshold</a></div><div class="ttdeci">@ Threshold</div><div class="ttdoc">sharp edges: for text and bar codes</div></div>
+<div class="ttc" id="aclassIPPMonochromeT_html_a2e5a23aea8b7e1667f578ee94d58a715"><div class="ttname"><a href="classIPPMonochromeT.html#a2e5a23aea8b7e1667f578ee94d58a715">IPPMonochromeT::begin</a></div><div class="ttdeci">bool begin(const IPPRasterPage &amp;page)</div><div class="ttdoc">Starts a page. Returns false if the size is not supported.</div><div class="ttdef"><b>Definition</b> IPPMonochrome.h:48</div></div>
+<div class="ttc" id="aclassIPPMonochromeT_html_a35a9ce6760dfafde77e20d3258bd5cec"><div class="ttname"><a href="classIPPMonochromeT.html#a35a9ce6760dfafde77e20d3258bd5cec">IPPMonochromeT::setWidth</a></div><div class="ttdeci">void setWidth(uint32_t dots, bool enlarge=false)</div><div class="ttdoc">Defines the width of the device in dots.</div><div class="ttdef"><b>Definition</b> IPPMonochrome.h:37</div></div>
+<div class="ttc" id="aclassIPPMonochromeT_html_a53e13443caffae3fdc90e74c920aa909"><div class="ttname"><a href="classIPPMonochromeT.html#a53e13443caffae3fdc90e74c920aa909">IPPMonochromeT::write</a></div><div class="ttdeci">bool write(const uint8_t *line)</div><div class="ttdoc">Processes the next line of the page. Returns false if it was aborted.</div><div class="ttdef"><b>Definition</b> IPPMonochrome.h:79</div></div>
+<div class="ttc" id="aclassIPPMonochromeT_html_a61181eed758e2e302383a38398a2462c"><div class="ttname"><a href="classIPPMonochromeT.html#a61181eed758e2e302383a38398a2462c">IPPMonochromeT::width</a></div><div class="ttdeci">uint32_t width() const</div><div class="ttdoc">Size of the converted page: available after begin()</div><div class="ttdef"><b>Definition</b> IPPMonochrome.h:98</div></div>
+<div class="ttc" id="aclassIPPMonochromeT_html_a98f7c830f49c6b85d2c8c5348c99bc94"><div class="ttname"><a href="classIPPMonochromeT.html#a98f7c830f49c6b85d2c8c5348c99bc94">IPPMonochromeT::setThreshold</a></div><div class="ttdeci">void setThreshold(uint8_t threshold)</div><div class="ttdoc">Pixels which are darker are black (0 - 255): higher values print darker.</div><div class="ttdef"><b>Definition</b> IPPMonochrome.h:43</div></div>
+<div class="ttc" id="aclassIPPMonochromeT_html_aa155eb6a2f7ccfa83ed54d618bb829fc"><div class="ttname"><a href="classIPPMonochromeT.html#aa155eb6a2f7ccfa83ed54d618bb829fc">IPPMonochromeT::onLine</a></div><div class="ttdeci">void onLine(LineCallback callback)</div><div class="ttdoc">Receives the converted lines: return false to abort.</div><div class="ttdef"><b>Definition</b> IPPMonochrome.h:45</div></div>
+<div class="ttc" id="aclassIPPMonochromeT_html_ac94caea6782e33ed6d839f928b7dac47"><div class="ttname"><a href="classIPPMonochromeT.html#ac94caea6782e33ed6d839f928b7dac47">IPPMonochromeT::height</a></div><div class="ttdeci">uint32_t height() const</div><div class="ttdef"><b>Definition</b> IPPMonochrome.h:99</div></div>
+<div class="ttc" id="aclassIPPMonochromeT_html_af2991811cbf5cd662b459c0afe0fbbc6"><div class="ttname"><a href="classIPPMonochromeT.html#af2991811cbf5cd662b459c0afe0fbbc6">IPPMonochromeT::LineCallback</a></div><div class="ttdeci">std::function&lt; bool(uint32_t y, const uint8_t *bits, size_t bytes)&gt; LineCallback</div><div class="ttdef"><b>Definition</b> IPPMonochrome.h:25</div></div>
+<div class="ttc" id="aclassIPPMonochromeT_html_afe5c90bdb1f5b936ae716b5ada3407be"><div class="ttname"><a href="classIPPMonochromeT.html#afe5c90bdb1f5b936ae716b5ada3407be">IPPMonochromeT::end</a></div><div class="ttdeci">void end()</div><div class="ttdoc">Releases the memory.</div><div class="ttdef"><b>Definition</b> IPPMonochrome.h:90</div></div>
+<div class="ttc" id="astructIPPRasterPage_html"><div class="ttname"><a href="structIPPRasterPage.html">IPPRasterPage</a></div><div class="ttdoc">Description of a page.</div><div class="ttdef"><b>Definition</b> IPPRasterReader.h:23</div></div>
+<div class="ttc" id="astructIPPRasterPage_html_a47ab352b00dd0f4c2c3fc273b5c00381"><div class="ttname"><a href="structIPPRasterPage.html#a47ab352b00dd0f4c2c3fc273b5c00381">IPPRasterPage::yDpi</a></div><div class="ttdeci">uint32_t yDpi</div><div class="ttdef"><b>Definition</b> IPPRasterReader.h:29</div></div>
+<div class="ttc" id="astructIPPRasterPage_html_a6bea898a15b392b4d00128c6270d0f4d"><div class="ttname"><a href="structIPPRasterPage.html#a6bea898a15b392b4d00128c6270d0f4d">IPPRasterPage::xDpi</a></div><div class="ttdeci">uint32_t xDpi</div><div class="ttdef"><b>Definition</b> IPPRasterReader.h:28</div></div>
+<div class="ttc" id="astructIPPRasterPage_html_ac2ad539b3a0a7fb7e56dc688fdf712f3"><div class="ttname"><a href="structIPPRasterPage.html#ac2ad539b3a0a7fb7e56dc688fdf712f3">IPPRasterPage::width</a></div><div class="ttdeci">uint32_t width</div><div class="ttdoc">in pixels</div><div class="ttdef"><b>Definition</b> IPPRasterReader.h:26</div></div>
+<div class="ttc" id="astructIPPRasterPage_html_acbaff9bce0d03a829ad6072ccce24db6"><div class="ttname"><a href="structIPPRasterPage.html#acbaff9bce0d03a829ad6072ccce24db6">IPPRasterPage::gray</a></div><div class="ttdeci">uint8_t gray(const uint8_t *line, uint32_t x) const</div><div class="ttdoc">Brightness of a pixel: 0 = black, 255 = white.</div><div class="ttdef"><b>Definition</b> IPPRasterReader.h:35</div></div>
+<div class="ttc" id="astructIPPRasterPage_html_ada0cf32c8bd83fb76fb841c3cbdf4211"><div class="ttname"><a href="structIPPRasterPage.html#ada0cf32c8bd83fb76fb841c3cbdf4211">IPPRasterPage::height</a></div><div class="ttdeci">uint32_t height</div><div class="ttdoc">in pixels</div><div class="ttdef"><b>Definition</b> IPPRasterReader.h:27</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

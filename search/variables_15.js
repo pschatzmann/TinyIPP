@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['values_0',['values',['../classIPPAttribute.html#a012e1aed154cb9a335420ee6dc009832',1,'IPPAttribute']]],
-  ['versionmajor_1',['versionMajor',['../structIPPMessage.html#a430cf791d1b282fc38b484a1cb9d2662',1,'IPPMessage']]],
-  ['versionminor_2',['versionMinor',['../structIPPMessage.html#aa57f569030be2c29e33b2a17107782ef',1,'IPPMessage']]]
+  ['values_0',['values',['../classIPPAttributeT.html#a23d00fc093e93e14960b20835610194e',1,'IPPAttributeT']]],
+  ['versionmajor_1',['versionMajor',['../structIPPMessageT.html#a8dcc735f791769de1acadb20d50c03c0',1,'IPPMessageT']]],
+  ['versionminor_2',['versionMinor',['../structIPPMessageT.html#afadd5ee0c039eb91044914a7296fefb0',1,'IPPMessageT']]]
 ];

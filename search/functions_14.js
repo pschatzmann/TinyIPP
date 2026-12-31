@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['validatejob_0',['validateJob',['../classIPPClient.html#a24e0869c5e8e8a116d30f85745a41ea2',1,'IPPClient']]],
-  ['value_1',['value',['../classIPPAttribute.html#a99eccc3a4569183e503a45c373dbb4c1',1,'IPPAttribute']]]
+  ['validatejob_0',['validateJob',['../classIPPClientT.html#ae0cd53336932a06a28df4297ae12f47e',1,'IPPClientT']]],
+  ['value_1',['value',['../classIPPAttributeT.html#a1e8848f999d3cd61a894963b526a9748',1,'IPPAttributeT']]]
 ];

@@ -75,7 +75,8 @@ $(function() {
 </div><!-- top -->
 <div class="header">
   <div class="summary">
-<a href="#nested-classes">Classes</a>  </div>
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#typedef-members">Typedefs</a>  </div>
   <div class="headertitle"><div class="title">IPPMessage.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
@@ -85,26 +86,38 @@ $(function() {
 <div class="textblock"><code>#include &lt;Arduino.h&gt;</code><br />
 <code>#include &lt;string.h&gt;</code><br />
 <code>#include &lt;initializer_list&gt;</code><br />
-<code>#include &lt;vector&gt;</code><br />
+<code>#include &quot;<a class="el" href="IPPAllocator_8h_source.html">IPPAllocator.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="IPPTypes_8h_source.html">IPPTypes.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for IPPMessage.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="IPPMessage_8h__incl.png" border="0" usemap="#asrc_2TinyIPP_2IPPMessage_8h" alt=""/></div>
 <map name="asrc_2TinyIPP_2IPPMessage_8h" id="asrc_2TinyIPP_2IPPMessage_8h">
-<area shape="rect" title="Values, attributes and messages of IPP." alt="" coords="168,5,355,33"/>
-<area shape="rect" title=" " alt="" coords="5,81,89,109"/>
-<area shape="poly" title=" " alt="" coords="222,36,101,78,99,73,224,31"/>
-<area shape="rect" title=" " alt="" coords="113,81,184,109"/>
-<area shape="poly" title=" " alt="" coords="244,32,182,75,180,70,239,35"/>
-<area shape="rect" title=" " alt="" coords="207,81,316,109"/>
-<area shape="poly" title=" " alt="" coords="263,31,264,67,259,64,260,36"/>
-<area shape="rect" title=" " alt="" coords="340,81,402,109"/>
-<area shape="poly" title=" " alt="" coords="282,31,342,72,336,72,281,36"/>
-<area shape="rect" href="IPPTypes_8h.html" title="Constants of the Internet Printing Protocol (RFC 8010, RFC 8011, PWG 5100.x)" alt="" coords="426,81,516,109"/>
-<area shape="poly" title=" " alt="" coords="299,31,422,75,417,76,299,36"/>
-<area shape="rect" title=" " alt="" coords="436,157,506,184"/>
-<area shape="poly" title=" " alt="" coords="473,107,473,143,469,139,469,111"/>
+<area shape="rect" title="Values, attributes and messages of IPP." alt="" coords="179,5,366,33"/>
+<area shape="rect" title=" " alt="" coords="5,157,89,184"/>
+<area shape="poly" title=" " alt="" coords="188,35,139,54,115,67,93,83,71,111,57,143,52,141,66,109,89,79,112,62,137,49,192,32"/>
+<area shape="rect" title=" " alt="" coords="350,81,421,109"/>
+<area shape="poly" title=" " alt="" coords="293,31,356,72,350,73,292,36"/>
+<area shape="rect" title=" " alt="" coords="444,81,554,109"/>
+<area shape="poly" title=" " alt="" coords="313,31,447,75,442,77,313,36"/>
+<area shape="rect" href="IPPAllocator_8h.html" title="Allocator which uses the PSRAM if it is available." alt="" coords="218,81,327,109"/>
+<area shape="poly" title=" " alt="" coords="274,31,275,67,270,64,271,36"/>
+<area shape="rect" href="IPPTypes_8h.html" title="Constants of the Internet Printing Protocol (RFC 8010, RFC 8011, PWG 5100.x)" alt="" coords="103,81,194,109"/>
+<area shape="poly" title=" " alt="" coords="248,35,185,75,182,71,252,32"/>
+<area shape="poly" title=" " alt="" coords="233,112,102,154,101,149,231,107"/>
+<area shape="rect" title=" " alt="" coords="561,157,634,184"/>
+<area shape="poly" title=" " alt="" coords="328,105,549,155,543,157,327,110"/>
+<area shape="rect" title=" " alt="" coords="113,157,184,184"/>
+<area shape="poly" title=" " alt="" coords="253,109,185,151,182,146,248,110"/>
+<area shape="rect" title=" " alt="" coords="207,157,276,184"/>
+<area shape="poly" title=" " alt="" coords="269,108,255,144,251,140,265,111"/>
+<area shape="rect" title=" " alt="" coords="301,157,377,184"/>
+<area shape="poly" title=" " alt="" coords="285,107,320,146,314,145,283,112"/>
+<area shape="rect" title=" " alt="" coords="402,157,450,184"/>
+<area shape="poly" title=" " alt="" coords="300,107,390,151,385,151,299,112"/>
+<area shape="rect" title=" " alt="" coords="474,157,537,184"/>
+<area shape="poly" title=" " alt="" coords="314,107,462,154,457,155,314,112"/>
+<area shape="poly" title=" " alt="" coords="150,107,151,142,146,140,147,111"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
@@ -136,22 +149,90 @@ This graph shows which files directly or indirectly include this file:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIPPValue.html">IPPValue</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A single IPP value: the tag and the encoded bytes. Collections have members instead of bytes.  <a href="classIPPValue.html#details">More...</a><br /></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIPPValueT.html">IPPValueT&lt; Allocator &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A single IPP value: the tag and the encoded bytes. Collections have members instead of bytes.  <a href="classIPPValueT.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIPPAttribute.html">IPPAttribute</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A named attribute with one or many values.  <a href="classIPPAttribute.html#details">More...</a><br /></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIPPAttributeT.html">IPPAttributeT&lt; Allocator &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A named attribute with one or many values.  <a href="classIPPAttributeT.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structIPPGroup.html">IPPGroup</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A group of attributes, e.g. the operation attributes or one job.  <a href="structIPPGroup.html#details">More...</a><br /></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structIPPGroupT.html">IPPGroupT&lt; Allocator &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A group of attributes, e.g. the operation attributes or one job.  <a href="structIPPGroupT.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structIPPMessage.html">IPPMessage</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An IPP request or response (without the document data)  <a href="structIPPMessage.html#details">More...</a><br /></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structIPPMessageT.html">IPPMessageT&lt; Allocator &gt;</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An IPP request or response (without the document data)  <a href="structIPPMessageT.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:a2ee3ae3ab5af86607d7f705d07351d76" id="r_a2ee3ae3ab5af86607d7f705d07351d76"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="IPPMessage_8h.html#a2ee3ae3ab5af86607d7f705d07351d76">IPPValue</a> = <a class="el" href="classIPPValueT.html">IPPValueT</a>&lt;&gt;</td></tr>
+<tr class="separator:a2ee3ae3ab5af86607d7f705d07351d76"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa7ac643c161a59e4fa23dcf3f4639cec" id="r_aa7ac643c161a59e4fa23dcf3f4639cec"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="IPPMessage_8h.html#aa7ac643c161a59e4fa23dcf3f4639cec">IPPAttribute</a> = <a class="el" href="classIPPAttributeT.html">IPPAttributeT</a>&lt;&gt;</td></tr>
+<tr class="separator:aa7ac643c161a59e4fa23dcf3f4639cec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9cb05afcdcef5b3c3cfbf4da7439a483" id="r_a9cb05afcdcef5b3c3cfbf4da7439a483"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="IPPMessage_8h.html#a9cb05afcdcef5b3c3cfbf4da7439a483">IPPGroup</a> = <a class="el" href="structIPPGroupT.html">IPPGroupT</a>&lt;&gt;</td></tr>
+<tr class="separator:a9cb05afcdcef5b3c3cfbf4da7439a483"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a78827f57761f2da16237a0cebb714db9" id="r_a78827f57761f2da16237a0cebb714db9"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="IPPMessage_8h.html#a78827f57761f2da16237a0cebb714db9">IPPMessage</a> = <a class="el" href="structIPPMessageT.html">IPPMessageT</a>&lt;&gt;</td></tr>
+<tr class="separator:a78827f57761f2da16237a0cebb714db9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Values, attributes and messages of IPP. </p>
-</div></div><!-- contents -->
+</div><h2 class="groupheader">Typedef Documentation</h2>
+<a id="aa7ac643c161a59e4fa23dcf3f4639cec" name="aa7ac643c161a59e4fa23dcf3f4639cec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7ac643c161a59e4fa23dcf3f4639cec">&#9670;&#160;</a></span>IPPAttribute</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="IPPMessage_8h.html#aa7ac643c161a59e4fa23dcf3f4639cec">IPPAttribute</a> =  <a class="el" href="classIPPAttributeT.html">IPPAttributeT</a>&lt;&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9cb05afcdcef5b3c3cfbf4da7439a483" name="a9cb05afcdcef5b3c3cfbf4da7439a483"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9cb05afcdcef5b3c3cfbf4da7439a483">&#9670;&#160;</a></span>IPPGroup</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="IPPMessage_8h.html#a9cb05afcdcef5b3c3cfbf4da7439a483">IPPGroup</a> =  <a class="el" href="structIPPGroupT.html">IPPGroupT</a>&lt;&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a78827f57761f2da16237a0cebb714db9" name="a78827f57761f2da16237a0cebb714db9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78827f57761f2da16237a0cebb714db9">&#9670;&#160;</a></span>IPPMessage</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="IPPMessage_8h.html#a78827f57761f2da16237a0cebb714db9">IPPMessage</a> =  <a class="el" href="structIPPMessageT.html">IPPMessageT</a>&lt;&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2ee3ae3ab5af86607d7f705d07351d76" name="a2ee3ae3ab5af86607d7f705d07351d76"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ee3ae3ab5af86607d7f705d07351d76">&#9670;&#160;</a></span>IPPValue</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="IPPMessage_8h.html#a2ee3ae3ab5af86607d7f705d07351d76">IPPValue</a> =  <a class="el" href="classIPPValueT.html">IPPValueT</a>&lt;&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+</div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
 Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8

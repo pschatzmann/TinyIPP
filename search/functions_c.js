@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['member_0',['member',['../classIPPValue.html#af9e1daf5b841db7176ad1cb97649dc31',1,'IPPValue']]],
-  ['message_1',['message',['../classIPPWriter.html#a1aa8c5e230c5f84373705f8a60550831',1,'IPPWriter']]],
-  ['mimetype_2',['mimeType',['../classIPPAttribute.html#a7b468230c3f3d06067f9d6e28b4dca11',1,'IPPAttribute']]]
+  ['member_0',['member',['../classIPPValueT.html#ad0467359e90f8fb396ec9c1c06c615d3',1,'IPPValueT']]],
+  ['message_1',['message',['../classIPPWriter.html#a427f96b9b607f5f19e9009d81bbb8d6f',1,'IPPWriter']]],
+  ['mimetype_2',['mimeType',['../classIPPAttributeT.html#a0283aa710cb75196038270da374c3d06',1,'IPPAttributeT']]]
 ];

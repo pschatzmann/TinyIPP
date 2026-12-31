@@ -1,3 +1,3 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$classIPPAttribute.html" title="A named attribute with one or many values." alt="" coords="5,5,103,33"/>
+<area shape="rect" id="Node000000" href="$classIPPAllocatorPSRAM.html" title="The default allocator. It uses the PSRAM on the ESP32 and on RP2350 boards which define RP2350_PSRAM_..." alt="" coords="5,5,188,33"/>
 </map>

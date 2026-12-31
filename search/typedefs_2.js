@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['linecallback_0',['linecallback',['../classIPPMonochrome.html#a3a226b6a243cef89b0647ea8101286d6',1,'IPPMonochrome::LineCallback'],['../classIPPRasterReader.html#abc1d99b547061e7c6167ba595217918f',1,'IPPRasterReader::LineCallback']]]
+  ['group_0',['group',['../classIPPClientT.html#a02e470f898b9cc76c4d4441aaac9c662',1,'IPPClientT::Group'],['../structIPPMessageT.html#a078b507099f601421760a5d46035d795',1,'IPPMessageT::Group'],['../classIPPServerT.html#a92681695790795113f5709ce3f56cf7c',1,'IPPServerT::Group']]]
 ];

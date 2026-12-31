@@ -81,7 +81,7 @@ Overview</h1>
 <div class="line"><span class="preprocessor">#include &lt;<a class="code" href="TinyIPP_8h.html">TinyIPP.h</a>&gt;</span></div>
 <div class="line"> </div>
 <div class="line">WiFiServer tcp(631);  <span class="comment">// or EthernetServer</span></div>
-<div class="line"><a class="code hl_class" href="classIPPServer.html">IPPServer</a> printer(<span class="stringliteral">&quot;My Printer&quot;</span>);</div>
+<div class="line"><a class="code hl_class" href="classIPPServerT.html">IPPServer</a> printer(<span class="stringliteral">&quot;My Printer&quot;</span>);</div>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">void</span> setup() {</div>
 <div class="line">  <span class="comment">// ... connect to the network</span></div>
@@ -91,13 +91,13 @@ Overview</h1>
 <div class="line"> </div>
 <div class="line"><span class="keywordtype">void</span> loop() { printer.loop(); }</div>
 <div class="ttc" id="aTinyIPP_8h_html"><div class="ttname"><a href="TinyIPP_8h.html">TinyIPP.h</a></div><div class="ttdoc">IPP (Internet Printing Protocol) server and client for Arduino.</div></div>
-<div class="ttc" id="aclassIPPServer_html"><div class="ttname"><a href="classIPPServer.html">IPPServer</a></div><div class="ttdoc">A network printer: receives print jobs and passes the documents to a Print or to callbacks.</div><div class="ttdef"><b>Definition</b> IPPServer.h:43</div></div>
+<div class="ttc" id="aclassIPPServerT_html"><div class="ttname"><a href="classIPPServerT.html">IPPServerT</a></div><div class="ttdoc">A network printer: receives print jobs and passes the documents to a Print or to callbacks.</div><div class="ttdef"><b>Definition</b> IPPServer.h:47</div></div>
 </div><!-- fragment --><div class="fragment"><div class="line">WiFiClient tcp;  <span class="comment">// or EthernetClient</span></div>
-<div class="line"><a class="code hl_class" href="classIPPClient.html">IPPClient</a> printer(tcp);</div>
+<div class="line"><a class="code hl_class" href="classIPPClientT.html">IPPClient</a> printer(tcp);</div>
 <div class="line"> </div>
 <div class="line">printer.begin(<span class="stringliteral">&quot;ipp://192.168.1.20/ipp/print&quot;</span>);</div>
 <div class="line">printer.print(<span class="stringliteral">&quot;Hello World\f&quot;</span>, <a class="code hl_variable" href="namespaceIPPFormat.html#a7f439d88f8245ea7daac0d063db683d2">IPPFormat::Text</a>);</div>
-<div class="ttc" id="aclassIPPClient_html"><div class="ttname"><a href="classIPPClient.html">IPPClient</a></div><div class="ttdoc">Prints on network printers and on CUPS queues.</div><div class="ttdef"><b>Definition</b> IPPClient.h:152</div></div>
+<div class="ttc" id="aclassIPPClientT_html"><div class="ttname"><a href="classIPPClientT.html">IPPClientT</a></div><div class="ttdoc">Prints on network printers and on CUPS queues.</div><div class="ttdef"><b>Definition</b> IPPClient.h:155</div></div>
 <div class="ttc" id="anamespaceIPPFormat_html_a7f439d88f8245ea7daac0d063db683d2"><div class="ttname"><a href="namespaceIPPFormat.html#a7f439d88f8245ea7daac0d063db683d2">IPPFormat::Text</a></div><div class="ttdeci">constexpr const char * Text</div><div class="ttdef"><b>Definition</b> IPPTypes.h:22</div></div>
 </div><!-- fragment --><h2><a class="anchor" id="autotoc_md2"></a>
 Usage Scenarios</h2>
@@ -122,6 +122,7 @@ Why a new Library?</h2>
 <li><b>Server and client</b> in one library</li>
 <li><b>Any network</b>: WiFi, Ethernet or whatever provides an Arduino <code>Client</code></li>
 <li><b>Small memory needs</b>: documents are streamed and never kept in memory</li>
+<li><b>PSRAM</b> is used automatically on the ESP32 and RP2350, if available</li>
 <li><b>No mandatory dependencies</b> besides the Arduino core</li>
 <li><b>Tested on the desktop</b>, also against the IPP tools of CUPS</li>
 </ul>

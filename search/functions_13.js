@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['uri_0',['uri',['../classIPPClient.html#a5c4b12516802223c8d5abc820a707105',1,'IPPClient::uri()'],['../classIPPAttribute.html#a6b99bb7c7915177ff370c7993f3d76b1',1,'IPPAttribute::uri()']]]
+  ['uri_0',['uri',['../classIPPClientT.html#aed054597cbcb06d6fe27eb7c059fdf5c',1,'IPPClientT::uri()'],['../classIPPAttributeT.html#ab19829188c0c39b100504993df9eb8b6',1,'IPPAttributeT::uri()']]]
 ];

@@ -1,13 +1,13 @@
 var searchData=
 [
-  ['end_0',['end',['../classIPPLogger.html#ac67d0ff403081e45f617a90aad7376e2',1,'IPPLogger::end()'],['../classIPPMonochrome.html#aebf4b88e567e9906247656ddd7806d1f',1,'IPPMonochrome::end()'],['../classIPPNetwork.html#aee2b6b30e97d20bb0239f64edb6bfc61',1,'IPPNetwork::end()'],['../classIPPNetworkT.html#aed667fd0883c49e7a78bfb62693500b2',1,'IPPNetworkT::end()'],['../classIPPRasterReader.html#a3a8b4d9846e4b7050951680dee6460cb',1,'IPPRasterReader::end()'],['../classIPPServer.html#a2d8d9b2053c36088b8925924b2d5fa57',1,'IPPServer::end()'],['../classIPPWriter.html#a5f6e7655dab6c763ed770c6c7b35c14b',1,'IPPWriter::end()'],['../IPPTypes_8h.html#a3bd8a7021f523e40e93b2f9e98c19b62a87557f11575c0ad78e4e28abedc13b6e',1,'End:&#160;IPPTypes.h']]],
+  ['end_0',['end',['../classIPPLogger.html#ac67d0ff403081e45f617a90aad7376e2',1,'IPPLogger::end()'],['../classIPPMonochromeT.html#afe5c90bdb1f5b936ae716b5ada3407be',1,'IPPMonochromeT::end()'],['../classIPPNetwork.html#aee2b6b30e97d20bb0239f64edb6bfc61',1,'IPPNetwork::end()'],['../classIPPNetworkT.html#aed667fd0883c49e7a78bfb62693500b2',1,'IPPNetworkT::end()'],['../classIPPRasterReaderT.html#aa6d3e74a1b50e05e167028a2dd0ba01e',1,'IPPRasterReaderT::end()'],['../classIPPServerT.html#a392fc5d045dbd0a65cb0121f72d60f3b',1,'IPPServerT::end()'],['../classIPPWriter.html#a5f6e7655dab6c763ed770c6c7b35c14b',1,'IPPWriter::end()'],['../IPPTypes_8h.html#a3bd8a7021f523e40e93b2f9e98c19b62a87557f11575c0ad78e4e28abedc13b6e',1,'End:&#160;IPPTypes.h']]],
   ['endcollection_1',['EndCollection',['../IPPTypes_8h.html#a3bd8a7021f523e40e93b2f9e98c19b62af2da60983c10b11f8e38002c7f79d2ca',1,'IPPTypes.h']]],
-  ['endjob_2',['endJob',['../classIPPClient.html#afbb07d22ef69816c181a008382e1710f',1,'IPPClient']]],
+  ['endjob_2',['endJob',['../classIPPClientT.html#a76df06af796011512191d0c7dc3e5aa1',1,'IPPClientT']]],
   ['enum_3',['Enum',['../IPPTypes_8h.html#a3bd8a7021f523e40e93b2f9e98c19b62acf20423ed48998082c20099488a0917c',1,'IPPTypes.h']]],
-  ['enumeration_4',['enumeration',['../classIPPAttribute.html#acf278870b32256f7525d85b78e4e23e6',1,'IPPAttribute::enumeration(const char *name, std::initializer_list&lt; int32_t &gt; list)'],['../classIPPAttribute.html#a796570fffb3d9364fc8730bccff5ebee',1,'IPPAttribute::enumeration(const char *name, int32_t value)']]],
-  ['error_5',['error',['../classIPPRasterReader.html#ac3f9cd3c20683cc9a1baa7f29af00842',1,'IPPRasterReader::Error'],['../classIPPLogger.html#adaf984f7f09cc2807a5dc3ca8180c8d8a614ede74b431838cbba70f9c1b3acf60',1,'IPPLogger::Error'],['../classIPPRasterReader.html#a49702b600f36758879a3f4b85b171f51',1,'IPPRasterReader::error()']]],
-  ['errormessage_6',['errorMessage',['../classIPPClient.html#a6b5c9acf027dae2093b4483ace5f33f3',1,'IPPClient']]],
-  ['errortext_7',['errorText',['../classIPPRasterReader.html#aa32aa3a0f420797ea7926e99ee98bfc8',1,'IPPRasterReader']]],
-  ['execute_8',['execute',['../classIPPClient.html#ac55f0ef50f67cfb228365f53a8875255',1,'IPPClient']]],
+  ['enumeration_4',['enumeration',['../classIPPAttributeT.html#a4649f73a976d21ecbd58b94cae5d9504',1,'IPPAttributeT::enumeration(const char *name, std::initializer_list&lt; int32_t &gt; list)'],['../classIPPAttributeT.html#a241005b936dd9c49bd4ab89a95ce6f37',1,'IPPAttributeT::enumeration(const char *name, int32_t value)']]],
+  ['error_5',['error',['../classIPPRasterReaderT.html#a0d197ea15dc20e2abd762e24e7490438',1,'IPPRasterReaderT::Error'],['../classIPPLogger.html#adaf984f7f09cc2807a5dc3ca8180c8d8a614ede74b431838cbba70f9c1b3acf60',1,'IPPLogger::Error'],['../classIPPRasterReaderT.html#a615010b7e4be4b743882aeca42175d8e',1,'IPPRasterReaderT::error()']]],
+  ['errormessage_6',['errorMessage',['../classIPPClientT.html#a3469354a4a9c4b4947ade26dc20f1cd5',1,'IPPClientT']]],
+  ['errortext_7',['errorText',['../classIPPRasterReaderT.html#a76f50536bdb9ec098c42c9572682327e',1,'IPPRasterReaderT']]],
+  ['execute_8',['execute',['../classIPPClientT.html#a7b96daa9e01d8074c25ec209008d3165',1,'IPPClientT']]],
   ['expectcontinue_9',['expectContinue',['../structIPPHttpHeader.html#a2a683e0b787682068b4b3087a7aca96e',1,'IPPHttpHeader']]]
 ];

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['ippserver_0',['IPPServer',['../structIPPJob.html#a1aff6e5d2b08e12dbdb024cbfb476bf4',1,'IPPJob']]]
+  ['ippservert_0',['IPPServerT',['../structIPPJobT.html#a0afae3fe373c01fc3e775f8f6561d1e2',1,'IPPJobT']]]
 ];

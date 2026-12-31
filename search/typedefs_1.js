@@ -1,6 +1,4 @@
 var searchData=
 [
-  ['jobcallback_0',['JobCallback',['../classIPPServer.html#a3e72c00606051c8d1daae50ddd3c6896',1,'IPPServer']]],
-  ['jobdatacallback_1',['JobDataCallback',['../classIPPServer.html#a3a60839ade7595834b85753c7d84d471',1,'IPPServer']]],
-  ['jobstartcallback_2',['JobStartCallback',['../classIPPServer.html#a8f57a08b80f7cf000df538539a438fce',1,'IPPServer']]]
+  ['clientt_0',['clientt',['../structtinyipp__detail_1_1Accept.html#a86658830a7eab3d5aafd84fa02802a3c',1,'tinyipp_detail::Accept::ClientT'],['../structtinyipp__detail_1_1Accept_3_01ServerT_00_01false_01_4.html#ab9a0ddebe2020885e188360b418df83a',1,'tinyipp_detail::Accept&lt; ServerT, false &gt;::ClientT']]]
 ];

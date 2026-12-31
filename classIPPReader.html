@@ -96,8 +96,9 @@ Public Types</h2></td></tr>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aa1da267c8bc43de4c32f89ad297e2e1e" id="r_aa1da267c8bc43de4c32f89ad297e2e1e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIPPReader.html#aa1da267c8bc43de4c32f89ad297e2e1e">IPPReader</a> (<a class="el" href="classIPPSource.html">IPPSource</a> &amp;source, size_t maxBytes=16384)</td></tr>
 <tr class="separator:aa1da267c8bc43de4c32f89ad297e2e1e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a28e3a554c35cc6575f63e41736d201e4" id="r_a28e3a554c35cc6575f63e41736d201e4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classIPPReader.html#aad9cb622d640e3211d3c2d8f1fd46aaf">Result</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIPPReader.html#a28e3a554c35cc6575f63e41736d201e4">read</a> (<a class="el" href="structIPPMessage.html">IPPMessage</a> &amp;msg)</td></tr>
-<tr class="separator:a28e3a554c35cc6575f63e41736d201e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aacec5f1d250f8f33943604461f495f56" id="r_aacec5f1d250f8f33943604461f495f56"><td class="memTemplParams" colspan="2">template&lt;class Allocator &gt; </td></tr>
+<tr class="memitem:aacec5f1d250f8f33943604461f495f56"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classIPPReader.html#aad9cb622d640e3211d3c2d8f1fd46aaf">Result</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classIPPReader.html#aacec5f1d250f8f33943604461f495f56">read</a> (<a class="el" href="structIPPMessageT.html">IPPMessageT</a>&lt; Allocator &gt; &amp;msg)</td></tr>
+<tr class="separator:aacec5f1d250f8f33943604461f495f56"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Decodes a message. It stops after the end tag, so that the document data can be read from the same source. </p>
@@ -178,11 +179,13 @@ Public Member Functions</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
-<a id="a28e3a554c35cc6575f63e41736d201e4" name="a28e3a554c35cc6575f63e41736d201e4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a28e3a554c35cc6575f63e41736d201e4">&#9670;&#160;</a></span>read()</h2>
+<a id="aacec5f1d250f8f33943604461f495f56" name="aacec5f1d250f8f33943604461f495f56"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aacec5f1d250f8f33943604461f495f56">&#9670;&#160;</a></span>read()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<div class="memtemplate">
+template&lt;class Allocator &gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -190,7 +193,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname"><a class="el" href="classIPPReader.html#aad9cb622d640e3211d3c2d8f1fd46aaf">Result</a> IPPReader::read </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="structIPPMessage.html">IPPMessage</a> &amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="structIPPMessageT.html">IPPMessageT</a>&lt; Allocator &gt; &amp;&#160;</td>
           <td class="paramname"><em>msg</em></td><td>)</td>
           <td></td>
         </tr>

@@ -1,52 +1,62 @@
 <map id="src/TinyIPP/IPPServer.h" name="src/TinyIPP/IPPServer.h">
-<area shape="rect" id="Node000001" title="IPP print server." alt="" coords="406,5,575,33"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="701,308,784,336"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="575,21,614,27,653,38,691,55,724,79,744,102,756,129,763,158,766,189,763,247,753,295,749,292,757,246,761,189,758,159,751,131,739,105,721,83,688,60,652,43,613,32,576,26"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="666,157,737,184"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="575,20,610,26,644,38,675,55,701,79,709,94,712,110,711,143,706,140,707,111,704,96,697,83,672,59,642,43,609,32,576,25"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="133,81,203,109"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="425,36,219,83,217,78,429,32"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="226,81,312,109"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="449,35,325,78,322,73,453,32"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="5,308,115,336"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="403,24,321,30,232,40,153,58,124,69,103,83,85,106,71,132,62,161,57,190,55,247,58,293,53,293,49,247,52,189,57,159,67,130,80,103,100,79,121,64,152,53,231,35,321,25,408,21"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="387,81,429,109"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="478,32,436,73,432,69,474,35"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="452,81,529,109"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="492,31,493,66,488,64,489,36"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="248,308,310,336"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="403,24,325,30,241,40,168,57,141,69,123,83,109,111,108,140,119,170,139,200,164,229,193,255,249,299,243,300,190,259,161,233,134,203,114,172,103,141,103,109,119,79,138,64,166,52,240,35,325,24,408,21"/>
-<area shape="rect" id="Node000010" href="$IPPCodec_8h.html" title="Binary encoding and decoding of IPP messages (RFC 8010)" alt="" coords="447,157,540,184"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="507,31,528,53,544,80,546,98,542,116,521,147,517,143,537,114,541,98,539,82,524,56,506,36"/>
-<area shape="rect" id="Node000015" href="$IPPHttp_8h.html" title="The part of HTTP/1.1 which is needed to transport IPP." alt="" coords="605,81,686,109"/>
-<area shape="poly" id="edge17_Node000001_Node000015" title=" " alt="" coords="518,31,607,74,602,74,518,36"/>
-<area shape="rect" id="Node000016" href="$IPPJob_8h.html" title="Print job of the server." alt="" coords="330,157,403,184"/>
-<area shape="poly" id="edge22_Node000001_Node000016" title=" " alt="" coords="442,35,408,54,392,67,378,82,367,111,366,143,361,140,362,110,374,80,388,63,405,50,446,32"/>
-<area shape="rect" id="Node000017" href="$IPPLogger_8h.html" title="Optional logging of the library." alt="" coords="780,232,876,260"/>
-<area shape="poly" id="edge24_Node000001_Node000017" title=" " alt="" coords="575,25,639,32,703,43,759,59,780,68,795,79,817,111,829,148,833,185,833,218,828,215,828,185,824,149,812,113,791,83,777,73,757,64,702,48,638,37,576,30"/>
-<area shape="rect" id="Node000018" href="$IPPNetwork_8h.html" title="Adapters which make the server independent of the network classes." alt="" coords="863,81,972,109"/>
-<area shape="poly" id="edge26_Node000001_Node000018" title=" " alt="" coords="567,31,851,81,846,83,568,36"/>
-<area shape="rect" id="Node000011" href="$IPPMessage_8h.html" title="Values, attributes and messages of IPP." alt="" coords="378,232,489,260"/>
-<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="485,183,455,222,452,218,480,186"/>
-<area shape="poly" id="edge11_Node000011_Node000002" title=" " alt="" coords="489,258,688,307,683,308,489,263"/>
-<area shape="poly" id="edge13_Node000011_Node000006" title=" " alt="" coords="377,261,130,309,129,304,377,256"/>
-<area shape="poly" id="edge14_Node000011_Node000009" title=" " alt="" coords="408,260,321,304,319,299,403,262"/>
-<area shape="rect" id="Node000012" title=" " alt="" coords="529,308,599,336"/>
-<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="457,258,530,300,525,300,456,263"/>
-<area shape="rect" id="Node000013" href="$IPPTypes_8h.html" title="Constants of the Internet Printing Protocol (RFC 8010, RFC 8011, PWG 5100.x)" alt="" coords="388,308,478,336"/>
-<area shape="poly" id="edge15_Node000011_Node000013" title=" " alt="" coords="435,258,436,294,431,291,432,263"/>
-<area shape="rect" id="Node000014" title=" " alt="" coords="398,384,468,411"/>
-<area shape="poly" id="edge16_Node000013_Node000014" title=" " alt="" coords="435,334,435,370,431,366,431,338"/>
-<area shape="poly" id="edge18_Node000015_Node000002" title=" " alt="" coords="646,107,648,143,656,184,670,215,687,245,724,297,718,295,683,248,665,217,651,185,643,144,643,111"/>
-<area shape="poly" id="edge19_Node000015_Node000003" title=" " alt="" coords="656,107,685,145,680,144,655,112"/>
-<area shape="poly" id="edge21_Node000015_Node000010" title=" " alt="" coords="616,110,535,152,533,147,621,108"/>
-<area shape="poly" id="edge20_Node000015_Node000012" title=" " alt="" coords="638,107,612,158,587,230,571,294,567,291,582,229,607,156,634,111"/>
-<area shape="poly" id="edge23_Node000016_Node000011" title=" " alt="" coords="379,182,414,221,409,221,378,187"/>
-<area shape="poly" id="edge25_Node000017_Node000002" title=" " alt="" coords="815,259,771,300,768,295,810,262"/>
-<area shape="poly" id="edge27_Node000018_Node000002" title=" " alt="" coords="920,107,923,139,921,179,911,222,902,243,890,262,871,280,848,295,800,313,799,308,846,290,868,276,886,258,898,240,906,221,916,178,918,139,917,111"/>
-<area shape="poly" id="edge28_Node000018_Node000003" title=" " alt="" coords="876,110,752,155,751,150,881,108"/>
-<area shape="rect" id="Node000019" title=" " alt="" coords="950,157,1042,184"/>
-<area shape="poly" id="edge29_Node000018_Node000019" title=" " alt="" coords="932,107,974,146,968,145,931,112"/>
-<area shape="rect" id="Node000020" title=" " alt="" coords="1066,157,1126,184"/>
-<area shape="poly" id="edge30_Node000018_Node000020" title=" " alt="" coords="950,107,1055,151,1050,151,949,112"/>
+<area shape="rect" id="Node000001" title="IPP print server." alt="" coords="367,5,537,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="701,384,784,411"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="537,20,697,30,789,40,880,53,963,72,1031,97,1057,112,1077,129,1090,148,1095,169,1095,248,1092,270,1086,291,1062,325,1027,351,984,371,936,384,888,393,800,399,800,394,887,387,935,379,982,366,1024,347,1058,322,1081,289,1087,269,1089,247,1089,169,1085,150,1073,133,1054,117,1029,102,962,78,879,59,789,45,697,35,537,25"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="734,157,805,184"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="536,21,581,27,628,38,674,55,716,79,744,108,762,143,757,142,740,111,713,83,672,60,626,43,580,32,537,26"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,384,75,411"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="365,30,219,50,151,65,105,83,78,101,59,118,47,139,43,169,43,248,43,368,37,368,37,248,37,169,42,138,55,115,75,97,103,79,150,60,218,45,369,26"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="205,81,291,109"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="413,35,300,78,297,73,418,32"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="179,308,288,336"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="424,35,395,56,363,83,322,137,288,196,262,251,245,295,240,292,258,249,284,193,318,134,359,79,391,52,428,32"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="373,81,414,109"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="443,32,415,71,411,67,440,35"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="99,384,176,411"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="365,22,279,31,233,40,190,54,151,73,121,98,101,130,95,148,93,169,93,247,96,281,104,313,126,369,121,369,99,315,91,282,88,248,88,169,90,147,96,128,117,95,148,69,188,49,232,35,278,26,369,19"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="200,384,262,411"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="365,27,293,41,256,52,221,66,190,85,166,108,150,136,144,169,144,247,149,293,169,334,184,355,203,374,198,373,181,358,164,337,143,295,139,248,139,169,145,134,162,104,187,80,218,61,254,47,292,36,369,24"/>
+<area shape="rect" id="Node000010" href="$IPPCodec_8h.html" title="Binary encoding and decoding of IPP messages (RFC 8010)" alt="" coords="464,157,557,184"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="458,31,503,143,497,142,456,36"/>
+<area shape="rect" id="Node000018" href="$IPPHttp_8h.html" title="The part of HTTP/1.1 which is needed to transport IPP." alt="" coords="554,81,635,109"/>
+<area shape="poly" id="edge24_Node000001_Node000018" title=" " alt="" coords="478,31,559,73,553,74,477,36"/>
+<area shape="rect" id="Node000019" href="$IPPJob_8h.html" title="Print job of the server." alt="" coords="366,157,439,184"/>
+<area shape="poly" id="edge29_Node000001_Node000019" title=" " alt="" coords="450,31,429,110,416,144,412,141,424,108,447,35"/>
+<area shape="rect" id="Node000020" href="$IPPLogger_8h.html" title="Optional logging of the library." alt="" coords="702,232,799,260"/>
+<area shape="poly" id="edge31_Node000001_Node000020" title=" " alt="" coords="537,30,595,49,624,62,650,79,671,103,696,140,740,219,735,218,691,143,667,106,646,83,621,67,594,54,538,36"/>
+<area shape="rect" id="Node000021" href="$IPPNetwork_8h.html" title="Adapters which make the server independent of the network classes." alt="" coords="788,81,897,109"/>
+<area shape="poly" id="edge33_Node000001_Node000021" title=" " alt="" coords="522,31,776,79,771,82,522,36"/>
+<area shape="rect" id="Node000011" href="$IPPMessage_8h.html" title="Values, attributes and messages of IPP." alt="" coords="435,232,546,260"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="509,183,500,219,496,216,505,187"/>
+<area shape="poly" id="edge11_Node000011_Node000002" title=" " alt="" coords="504,258,546,294,600,333,645,357,692,378,686,377,643,362,597,338,543,299,503,263"/>
+<area shape="poly" id="edge13_Node000011_Node000006" title=" " alt="" coords="442,261,295,306,293,301,447,260"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="610,308,680,336"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="519,258,607,301,601,301,518,263"/>
+<area shape="rect" id="Node000013" href="$IPPAllocator_8h.html" title="Allocator which uses the PSRAM if it is available." alt="" coords="312,308,421,336"/>
+<area shape="poly" id="edge14_Node000011_Node000013" title=" " alt="" coords="471,260,403,302,401,297,466,262"/>
+<area shape="rect" id="Node000017" href="$IPPTypes_8h.html" title="Constants of the Internet Printing Protocol (RFC 8010, RFC 8011, PWG 5100.x)" alt="" coords="446,308,536,336"/>
+<area shape="poly" id="edge22_Node000011_Node000017" title=" " alt="" coords="492,259,493,294,488,291,489,263"/>
+<area shape="poly" id="edge15_Node000013_Node000002" title=" " alt="" coords="422,331,689,384,683,386,421,337"/>
+<area shape="poly" id="edge18_Node000013_Node000004" title=" " alt="" coords="312,337,90,386,89,380,311,332"/>
+<area shape="poly" id="edge19_Node000013_Node000008" title=" " alt="" coords="328,336,191,382,190,377,323,336"/>
+<area shape="poly" id="edge21_Node000013_Node000009" title=" " alt="" coords="345,336,269,378,267,374,340,337"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="359,384,433,411"/>
+<area shape="poly" id="edge16_Node000013_Node000014" title=" " alt="" coords="373,334,388,370,383,368,370,338"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="457,384,527,411"/>
+<area shape="poly" id="edge17_Node000013_Node000015" title=" " alt="" coords="390,334,460,376,454,376,388,339"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="286,384,335,411"/>
+<area shape="poly" id="edge20_Node000013_Node000016" title=" " alt="" coords="359,335,331,374,328,369,354,337"/>
+<area shape="poly" id="edge23_Node000017_Node000015" title=" " alt="" coords="493,334,494,370,489,366,489,338"/>
+<area shape="poly" id="edge25_Node000018_Node000002" title=" " alt="" coords="603,107,629,155,733,370,728,369,624,158,601,112"/>
+<area shape="poly" id="edge26_Node000018_Node000003" title=" " alt="" coords="626,107,727,150,722,151,626,112"/>
+<area shape="poly" id="edge28_Node000018_Node000010" title=" " alt="" coords="582,108,539,148,535,144,577,111"/>
+<area shape="poly" id="edge27_Node000018_Node000012" title=" " alt="" coords="599,107,642,294,637,292,596,111"/>
+<area shape="poly" id="edge30_Node000019_Node000011" title=" " alt="" coords="419,182,466,222,461,222,418,187"/>
+<area shape="poly" id="edge32_Node000020_Node000002" title=" " alt="" coords="752,258,746,370,742,367,748,262"/>
+<area shape="poly" id="edge34_Node000021_Node000002" title=" " alt="" coords="843,107,834,175,813,261,788,321,760,372,757,368,783,319,808,259,829,174,840,111"/>
+<area shape="poly" id="edge35_Node000021_Node000003" title=" " alt="" coords="832,108,795,148,792,143,827,111"/>
+<area shape="rect" id="Node000022" title=" " alt="" coords="964,157,1055,184"/>
+<area shape="poly" id="edge36_Node000021_Node000022" title=" " alt="" coords="873,107,968,150,963,150,872,112"/>
+<area shape="rect" id="Node000023" title=" " alt="" coords="880,157,939,184"/>
+<area shape="poly" id="edge37_Node000021_Node000023" title=" " alt="" coords="855,107,890,146,885,145,854,112"/>
 </map>

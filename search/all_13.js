@@ -1,10 +1,10 @@
 var searchData=
 [
-  ['tag_0',['tag',['../classIPPValue.html#a6890823810015df4cea1c648a88b6ec6',1,'IPPValue::tag'],['../structIPPGroup.html#a1cdd78e8f9c74fe312bfccc0f0248eab',1,'IPPGroup::tag']]],
+  ['tag_0',['tag',['../classIPPValueT.html#aa075d7b81032107821f02c4621f5f70b',1,'IPPValueT::tag'],['../structIPPGroupT.html#af108845d76c6efbd6e2d1005dd9cec2d',1,'IPPGroupT::tag']]],
   ['temporaryerror_1',['TemporaryError',['../IPPTypes_8h.html#ad56878d65abfb0eaa27539c1087a1a4ba3195c53572599823aa21e3dd1759aa27',1,'IPPTypes.h']]],
-  ['text_2',['text',['../classIPPAttribute.html#a65c4d8aced0122e0a3301104aa1c4898',1,'IPPAttribute::text()'],['../IPPTypes_8h.html#a3bd8a7021f523e40e93b2f9e98c19b62a9dffbf69ffba8bc38bc4e01abf4b1675',1,'Text:&#160;IPPTypes.h'],['../namespaceIPPFormat.html#a7f439d88f8245ea7daac0d063db683d2',1,'IPPFormat::Text']]],
+  ['text_2',['text',['../classIPPAttributeT.html#af877e63d758926029aa5f9a009dc4b7a',1,'IPPAttributeT::text()'],['../IPPTypes_8h.html#a3bd8a7021f523e40e93b2f9e98c19b62a9dffbf69ffba8bc38bc4e01abf4b1675',1,'Text:&#160;IPPTypes.h'],['../namespaceIPPFormat.html#a7f439d88f8245ea7daac0d063db683d2',1,'IPPFormat::Text']]],
   ['textwithlanguage_3',['TextWithLanguage',['../IPPTypes_8h.html#a3bd8a7021f523e40e93b2f9e98c19b62ad158137ccf15f4cd6105c34ac5217ea8',1,'IPPTypes.h']]],
-  ['threshold_4',['Threshold',['../classIPPMonochrome.html#a556ede89912cd96f3718a035a96805a1a2a63f555989152ba866b43a1faacd680',1,'IPPMonochrome']]],
+  ['threshold_4',['Threshold',['../classIPPMonochromeT.html#a19936ed065f8958ac9875b7e1142757aa2a63f555989152ba866b43a1faacd680',1,'IPPMonochromeT']]],
   ['timeout_5',['Timeout',['../IPPTypes_8h.html#ad56878d65abfb0eaa27539c1087a1a4bac85a251cc457840f1e032f1b733e9398',1,'IPPTypes.h']]],
   ['tinyipp_6',['TinyIPP',['../index.html',1,'']]],
   ['tinyipp_2eh_7',['TinyIPP.h',['../TinyIPP_8h.html',1,'']]],
@@ -12,7 +12,7 @@ var searchData=
   ['tinyipp_5fdetail_9',['tinyipp_detail',['../namespacetinyipp__detail.html',1,'']]],
   ['tinyipp_5fversion_10',['TINYIPP_VERSION',['../IPPTypes_8h.html#a5c7011724c6c895e508bd2c8d0f5e462',1,'IPPTypes.h']]],
   ['tinyippraster_2eh_11',['TinyIPPRaster.h',['../TinyIPPRaster_8h.html',1,'']]],
-  ['toolarge_12',['toolarge',['../classIPPRasterReader.html#ac3f9cd3c20683cc9a1baa7f29af00842a853d33bc5e409941bed899b913647310',1,'IPPRasterReader::TooLarge'],['../classIPPReader.html#aad9cb622d640e3211d3c2d8f1fd46aafa853d33bc5e409941bed899b913647310',1,'IPPReader::TooLarge']]],
+  ['toolarge_12',['toolarge',['../classIPPRasterReaderT.html#a0d197ea15dc20e2abd762e24e7490438a853d33bc5e409941bed899b913647310',1,'IPPRasterReaderT::TooLarge'],['../classIPPReader.html#aad9cb622d640e3211d3c2d8f1fd46aafa853d33bc5e409941bed899b913647310',1,'IPPReader::TooLarge']]],
   ['toomanyjobs_13',['TooManyJobs',['../IPPTypes_8h.html#ad56878d65abfb0eaa27539c1087a1a4ba135185f537088291f054e6b0037e7fe3',1,'IPPTypes.h']]],
   ['totalpages_14',['totalPages',['../structIPPRasterPage.html#a6910efc85863fb3c02c98d535d54b9bc',1,'IPPRasterPage']]],
   ['truncated_15',['Truncated',['../classIPPReader.html#aad9cb622d640e3211d3c2d8f1fd46aafa442d803e8762d806fafbf15618e53500',1,'IPPReader']]],
