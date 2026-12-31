@@ -1,0 +1,7 @@
+<map id="IPPSource" name="IPPSource">
+<area shape="rect" id="Node000001" title="Source of the bytes which are decoded by the IPPReader." alt="" coords="86,5,171,33"/>
+<area shape="rect" id="Node000002" href="$classIPPHttpInput.html" title="Buffered input of a connection: reads the header and then the body." alt="" coords="5,81,108,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,44,71,83,68,79,102,45"/>
+<area shape="rect" id="Node000003" href="$classIPPMemorySource.html" title="Decodes from memory." alt="" coords="132,81,272,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="153,42,192,81,186,81,151,47"/>
+</map>

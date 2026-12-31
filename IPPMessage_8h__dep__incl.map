@@ -1,0 +1,19 @@
+<map id="src/TinyIPP/IPPMessage.h" name="src/TinyIPP/IPPMessage.h">
+<area shape="rect" id="Node000001" title="Values, attributes and messages of IPP." alt="" coords="185,5,371,33"/>
+<area shape="rect" id="Node000002" href="$IPPCodec_8h.html" title="Binary encoding and decoding of IPP messages (RFC 8010)" alt="" coords="134,81,302,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="259,43,231,82,226,79,256,47"/>
+<area shape="rect" id="Node000007" href="$IPPJob_8h.html" title="Print job of the server." alt="" coords="318,157,467,184"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="298,43,385,156,380,156,296,48"/>
+<area shape="rect" id="Node000003" href="$IPPClient_8h.html" title="IPP print client." alt="" coords="5,232,172,260"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="129,116,101,133,76,158,70,176,71,195,84,232,78,232,66,196,65,175,72,155,97,129,132,112"/>
+<area shape="rect" id="Node000005" href="$IPPHttp_8h.html" title="The part of HTTP/1.1 which is needed to transport IPP." alt="" coords="86,157,243,184"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="201,119,176,158,172,155,198,123"/>
+<area shape="rect" id="Node000006" href="$IPPServer_8h.html" title="IPP print server." alt="" coords="196,232,365,260"/>
+<area shape="poly" id="edge8_Node000002_Node000006" title=" " alt="" coords="236,119,258,156,272,197,280,233,275,231,267,198,253,158,235,124"/>
+<area shape="rect" id="Node000004" href="$TinyIPP_8h.html" title="IPP (Internet Printing Protocol) server and client for Arduino." alt="" coords="133,308,236,336"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="119,267,170,307,165,308,117,272"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="138,197,104,234,100,230,142,193"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="199,190,263,231,257,232,198,196"/>
+<area shape="poly" id="edge7_Node000006_Node000004" title=" " alt="" coords="254,269,203,310,200,305,249,271"/>
+<area shape="poly" id="edge10_Node000007_Node000006" title=" " alt="" coords="362,192,302,234,299,230,358,194"/>
+</map>

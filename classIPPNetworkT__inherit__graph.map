@@ -1,0 +1,5 @@
+<map id="IPPNetworkT&lt; ServerT &gt;" name="IPPNetworkT&lt; ServerT &gt;">
+<area shape="rect" id="Node000001" title="Network for the indicated server class, e.g. WiFiServer or EthernetServer." alt="" coords="5,81,190,109"/>
+<area shape="rect" id="Node000002" href="$classIPPNetwork.html" title="Source of incoming connections: implement this to support special networks." alt="" coords="49,5,146,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,47,100,82,95,80,96,51"/>
+</map>

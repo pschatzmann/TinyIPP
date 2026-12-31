@@ -1,0 +1,8 @@
+<map id="src/TinyIPP/IPPRasterReader.h" name="src/TinyIPP/IPPRasterReader.h">
+<area shape="rect" id="Node000001" title="Streaming decoder for PWG raster (image/pwg&#45;raster) and URF (image/urf)" alt="" coords="76,5,292,33"/>
+<area shape="rect" id="Node000002" href="$IPPMonochrome_8h.html" title="Converts pages to black and white, optionally with a smaller size." alt="" coords="5,81,219,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,42,127,82,123,79,159,46"/>
+<area shape="rect" id="Node000003" href="$TinyIPPRaster_8h.html" title="Optional: decoding of printed pages (PWG raster and URF)" alt="" coords="111,157,257,184"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="209,42,223,60,233,80,235,103,227,124,200,158,197,154,222,122,230,102,228,82,219,63,208,47"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="137,117,174,156,169,156,134,122"/>
+</map>

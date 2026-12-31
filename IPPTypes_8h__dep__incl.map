@@ -1,0 +1,21 @@
+<map id="src/TinyIPP/IPPTypes.h" name="src/TinyIPP/IPPTypes.h">
+<area shape="rect" id="Node000001" title="Constants of the Internet Printing Protocol (RFC 8010, RFC 8011, PWG 5100.x)" alt="" coords="195,5,360,33"/>
+<area shape="rect" id="Node000002" href="$IPPMessage_8h.html" title="Values, attributes and messages of IPP." alt="" coords="185,81,371,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="279,46,280,81,275,80,277,51"/>
+<area shape="rect" id="Node000003" href="$IPPCodec_8h.html" title="Binary encoding and decoding of IPP messages (RFC 8010)" alt="" coords="134,157,302,184"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="259,119,231,158,226,155,256,123"/>
+<area shape="rect" id="Node000008" href="$IPPJob_8h.html" title="Print job of the server." alt="" coords="318,232,467,260"/>
+<area shape="poly" id="edge10_Node000002_Node000008" title=" " alt="" coords="298,119,385,232,380,232,296,123"/>
+<area shape="rect" id="Node000004" href="$IPPClient_8h.html" title="IPP print client." alt="" coords="5,308,172,336"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="129,192,101,209,76,234,70,252,71,271,84,307,78,307,66,272,65,251,72,231,97,205,132,188"/>
+<area shape="rect" id="Node000006" href="$IPPHttp_8h.html" title="The part of HTTP/1.1 which is needed to transport IPP." alt="" coords="86,232,243,260"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="201,195,176,234,172,230,198,199"/>
+<area shape="rect" id="Node000007" href="$IPPServer_8h.html" title="IPP print server." alt="" coords="196,308,365,336"/>
+<area shape="poly" id="edge9_Node000003_Node000007" title=" " alt="" coords="236,195,258,231,272,272,280,309,275,307,267,274,253,233,235,200"/>
+<area shape="rect" id="Node000005" href="$TinyIPP_8h.html" title="IPP (Internet Printing Protocol) server and client for Arduino." alt="" coords="133,384,236,411"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="119,343,170,383,165,384,117,348"/>
+<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="138,273,104,309,100,306,142,269"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="199,266,263,307,257,308,198,271"/>
+<area shape="poly" id="edge8_Node000007_Node000005" title=" " alt="" coords="254,345,203,386,200,381,249,346"/>
+<area shape="poly" id="edge11_Node000008_Node000007" title=" " alt="" coords="362,268,302,310,299,305,358,270"/>
+</map>

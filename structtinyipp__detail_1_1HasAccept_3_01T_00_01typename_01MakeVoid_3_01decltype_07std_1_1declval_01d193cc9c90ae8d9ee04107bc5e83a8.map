@@ -1,0 +1,5 @@
+<map id="tinyipp_detail::HasAccept&lt; T, typename MakeVoid&lt; decltype(std::declval&lt; T &amp; &gt;().accept())&gt;::type &gt;" name="tinyipp_detail::HasAccept&lt; T, typename MakeVoid&lt; decltype(std::declval&lt; T &amp; &gt;().accept())&gt;::type &gt;">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,81,214,160"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="54,5,165,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,46,112,81,107,80,108,51"/>
+</map>

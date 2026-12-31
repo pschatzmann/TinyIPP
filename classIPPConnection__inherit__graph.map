@@ -1,0 +1,5 @@
+<map id="IPPConnection" name="IPPConnection">
+<area shape="rect" id="Node000001" title="An accepted connection, which owns the client object of the network library." alt="" coords="47,5,162,33"/>
+<area shape="rect" id="Node000002" href="$classIPPConnectionT.html" title="Connection for the indicated client class." alt="" coords="5,81,204,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,47,107,82,102,79,103,51"/>
+</map>
