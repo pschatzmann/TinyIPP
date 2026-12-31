@@ -8,54 +8,72 @@
 #include <string.h>
 
 #include <initializer_list>
-#include <vector>
 
+#include "IPPAllocator.h"
 #include "IPPTypes.h"
 
-class IPPAttribute;
+template <class Allocator = IPPAllocatorPSRAM<>>
+class IPPAttributeT;
 
 /**
  * @brief A single IPP value: the tag and the encoded bytes. Collections have
  * members instead of bytes.
  */
-class IPPValue {
+template <class Allocator = IPPAllocatorPSRAM<>>
+class IPPValueT {
  public:
-  IPPTag tag = IPPTag::NoValue;
-  std::vector<uint8_t> data;
-  std::vector<IPPAttribute> members;
+  using Attribute = IPPAttributeT<Allocator>;
 
-  IPPValue() = default;
-  explicit IPPValue(IPPTag valueTag) : tag(valueTag) {}
-  IPPValue(IPPTag valueTag, const char* text) : tag(valueTag) {
+  IPPTag tag = IPPTag::NoValue;
+  IPPVector<uint8_t, Allocator> data;
+  IPPVector<Attribute, Allocator> members;
+
+  IPPValueT() = default;
+  explicit IPPValueT(IPPTag valueTag) : tag(valueTag) {}
+  IPPValueT(IPPTag valueTag, const char* text) : tag(valueTag) {
     if (text != nullptr) data.assign(text, text + strlen(text));
   }
+  /// Converts a value which uses another allocator
+  template <class Other>
+  IPPValueT(const IPPValueT<Other>& other)
+      : tag(other.tag), data(other.data.begin(), other.data.end()) {
+    for (const auto& attribute : other.members) members.push_back(attribute);
+  }
 
-  static IPPValue integer(int32_t value, IPPTag tag = IPPTag::Integer) {
-    IPPValue result(tag);
+  static IPPValueT integer(int32_t value, IPPTag tag = IPPTag::Integer) {
+    IPPValueT result(tag);
     result.addInt(value);
     return result;
   }
-  static IPPValue boolean(bool value) {
-    IPPValue result(IPPTag::Bool);
+  static IPPValueT boolean(bool value) {
+    IPPValueT result(IPPTag::Bool);
     result.data.push_back(value ? 1 : 0);
     return result;
   }
-  static IPPValue range(int32_t from, int32_t to) {
-    IPPValue result(IPPTag::Range);
+  static IPPValueT range(int32_t from, int32_t to) {
+    IPPValueT result(IPPTag::Range);
     result.addInt(from);
     result.addInt(to);
     return result;
   }
   /// Resolution in dots per inch
-  static IPPValue resolution(int32_t x, int32_t y) {
-    IPPValue result(IPPTag::Resolution);
+  static IPPValueT resolution(int32_t x, int32_t y) {
+    IPPValueT result(IPPTag::Resolution);
     result.addInt(x);
     result.addInt(y);
     result.data.push_back(3);
     return result;
   }
-  static IPPValue collection(std::initializer_list<IPPAttribute> list);
-  static IPPValue collection(const std::vector<IPPAttribute>& list);
+  static IPPValueT collection(std::initializer_list<Attribute> list) {
+    IPPValueT result(IPPTag::BeginCollection);
+    result.members.assign(list.begin(), list.end());
+    return result;
+  }
+  static IPPValueT collection(const IPPVector<Attribute, Allocator>& list) {
+    IPPValueT result(IPPTag::BeginCollection);
+    result.members = list;
+    return result;
+  }
 
   /// Number for integer and enum; the lower limit for ranges; x for resolutions
   int32_t asInt(int32_t defaultValue = 0) const {
@@ -122,13 +140,17 @@ class IPPValue {
   }
 
   /// Compares the type independent content
-  bool operator==(const IPPValue& other) const {
+  bool operator==(const IPPValueT& other) const {
     return data == other.data && sameKind(other);
   }
-  bool operator!=(const IPPValue& other) const { return !(*this == other); }
+  bool operator!=(const IPPValueT& other) const { return !(*this == other); }
 
   /// Member of a collection or nullptr
-  const IPPAttribute* member(const char* name) const;
+  const Attribute* member(const char* name) const {
+    for (const Attribute& attribute : members)
+      if (attribute.name == name) return &attribute;
+    return nullptr;
+  }
 
  protected:
   void addInt(int32_t value) {
@@ -153,13 +175,14 @@ class IPPValue {
            data.size() >= 4;
   }
 
-  bool sameKind(const IPPValue& other) const {
+  bool sameKind(const IPPValueT& other) const {
     if (tag == other.tag) return true;
     // e.g. media can be sent as keyword or as name
     return (tag == IPPTag::Keyword && other.tag == IPPTag::Name) ||
            (tag == IPPTag::Name && other.tag == IPPTag::Keyword);
   }
 };
+using IPPValue = IPPValueT<>;
 
 /**
  * @brief A named attribute with one or many values.
@@ -169,81 +192,89 @@ class IPPValue {
  * IPPAttribute::integer("copies", 2);
  * @endcode
  */
-class IPPAttribute {
+template <class Allocator>
+class IPPAttributeT {
  public:
-  String name;
-  std::vector<IPPValue> values;
+  using Value = IPPValueT<Allocator>;
 
-  IPPAttribute() = default;
-  explicit IPPAttribute(const char* attributeName) : name(attributeName) {}
-  IPPAttribute(const char* attributeName, const IPPValue& value)
+  String name;
+  IPPVector<Value, Allocator> values;
+
+  IPPAttributeT() = default;
+  explicit IPPAttributeT(const char* attributeName) : name(attributeName) {}
+  IPPAttributeT(const char* attributeName, const Value& value)
       : name(attributeName) {
     values.push_back(value);
   }
-  IPPAttribute(const char* attributeName, IPPTag tag, const char* value)
-      : IPPAttribute(attributeName, IPPValue(tag, value)) {}
-  IPPAttribute(const char* attributeName, IPPTag tag,
+  IPPAttributeT(const char* attributeName, IPPTag tag, const char* value)
+      : IPPAttributeT(attributeName, Value(tag, value)) {}
+  IPPAttributeT(const char* attributeName, IPPTag tag,
                std::initializer_list<const char*> list)
       : name(attributeName) {
-    for (const char* value : list) values.push_back(IPPValue(tag, value));
+    for (const char* value : list) values.push_back(Value(tag, value));
   }
-  IPPAttribute(const char* attributeName, IPPTag tag,
-               const std::vector<String>& list)
+  template <class Other>
+  IPPAttributeT(const char* attributeName, IPPTag tag,
+               const std::vector<String, Other>& list)
       : name(attributeName) {
     for (const String& value : list)
-      values.push_back(IPPValue(tag, value.c_str()));
+      values.push_back(Value(tag, value.c_str()));
   }
+  /// Converts an attribute which uses another allocator
+  template <class Other>
+  IPPAttributeT(const IPPAttributeT<Other>& other)
+      : name(other.name), values(other.values.begin(), other.values.end()) {}
 
-  static IPPAttribute integer(const char* name, int32_t value) {
-    return IPPAttribute(name, IPPValue::integer(value));
+  static IPPAttributeT integer(const char* name, int32_t value) {
+    return IPPAttributeT(name, Value::integer(value));
   }
-  static IPPAttribute enumeration(const char* name, int32_t value) {
-    return IPPAttribute(name, IPPValue::integer(value, IPPTag::Enum));
+  static IPPAttributeT enumeration(const char* name, int32_t value) {
+    return IPPAttributeT(name, Value::integer(value, IPPTag::Enum));
   }
-  static IPPAttribute enumeration(const char* name,
+  static IPPAttributeT enumeration(const char* name,
                                   std::initializer_list<int32_t> list) {
-    IPPAttribute result(name);
+    IPPAttributeT result(name);
     for (int32_t value : list)
-      result.values.push_back(IPPValue::integer(value, IPPTag::Enum));
+      result.values.push_back(Value::integer(value, IPPTag::Enum));
     return result;
   }
-  static IPPAttribute boolean(const char* name, bool value) {
-    return IPPAttribute(name, IPPValue::boolean(value));
+  static IPPAttributeT boolean(const char* name, bool value) {
+    return IPPAttributeT(name, Value::boolean(value));
   }
-  static IPPAttribute range(const char* name, int32_t from, int32_t to) {
-    return IPPAttribute(name, IPPValue::range(from, to));
+  static IPPAttributeT range(const char* name, int32_t from, int32_t to) {
+    return IPPAttributeT(name, Value::range(from, to));
   }
-  static IPPAttribute resolution(const char* name, int32_t x, int32_t y) {
-    return IPPAttribute(name, IPPValue::resolution(x, y));
+  static IPPAttributeT resolution(const char* name, int32_t x, int32_t y) {
+    return IPPAttributeT(name, Value::resolution(x, y));
   }
-  static IPPAttribute keyword(const char* name, const char* value) {
-    return IPPAttribute(name, IPPTag::Keyword, value);
+  static IPPAttributeT keyword(const char* name, const char* value) {
+    return IPPAttributeT(name, IPPTag::Keyword, value);
   }
-  static IPPAttribute keyword(const char* name,
+  static IPPAttributeT keyword(const char* name,
                               std::initializer_list<const char*> list) {
-    return IPPAttribute(name, IPPTag::Keyword, list);
+    return IPPAttributeT(name, IPPTag::Keyword, list);
   }
-  static IPPAttribute text(const char* name, const char* value) {
-    return IPPAttribute(name, IPPTag::Text, value);
+  static IPPAttributeT text(const char* name, const char* value) {
+    return IPPAttributeT(name, IPPTag::Text, value);
   }
-  static IPPAttribute nameValue(const char* name, const char* value) {
-    return IPPAttribute(name, IPPTag::Name, value);
+  static IPPAttributeT nameValue(const char* name, const char* value) {
+    return IPPAttributeT(name, IPPTag::Name, value);
   }
-  static IPPAttribute uri(const char* name, const char* value) {
-    return IPPAttribute(name, IPPTag::Uri, value);
+  static IPPAttributeT uri(const char* name, const char* value) {
+    return IPPAttributeT(name, IPPTag::Uri, value);
   }
-  static IPPAttribute mimeType(const char* name, const char* value) {
-    return IPPAttribute(name, IPPTag::MimeType, value);
+  static IPPAttributeT mimeType(const char* name, const char* value) {
+    return IPPAttributeT(name, IPPTag::MimeType, value);
   }
 
-  IPPAttribute& add(const IPPValue& value) {
+  IPPAttributeT& add(const Value& value) {
     values.push_back(value);
     return *this;
   }
 
   /// Provides the indicated value; an empty value if it does not exist
-  const IPPValue& value(size_t index = 0) const {
-    static const IPPValue empty;
+  const Value& value(size_t index = 0) const {
+    static const Value empty;
     return index < values.size() ? values[index] : empty;
   }
 
@@ -258,92 +289,84 @@ class IPPAttribute {
 
   /// true if one of the values has the indicated text
   bool contains(const char* text) const {
-    for (const IPPValue& v : values)
+    for (const Value& v : values)
       if (v.asString() == text) return true;
     return false;
   }
 };
-
-inline IPPValue IPPValue::collection(std::initializer_list<IPPAttribute> list) {
-  IPPValue result(IPPTag::BeginCollection);
-  result.members.assign(list.begin(), list.end());
-  return result;
-}
-
-inline IPPValue IPPValue::collection(const std::vector<IPPAttribute>& list) {
-  IPPValue result(IPPTag::BeginCollection);
-  result.members = list;
-  return result;
-}
-
-inline const IPPAttribute* IPPValue::member(const char* name) const {
-  for (const IPPAttribute& attribute : members)
-    if (attribute.name == name) return &attribute;
-  return nullptr;
-}
+using IPPAttribute = IPPAttributeT<>;
 
 /// A group of attributes, e.g. the operation attributes or one job
-struct IPPGroup {
-  IPPTag tag = IPPTag::Operation;
-  std::vector<IPPAttribute> attributes;
+template <class Allocator = IPPAllocatorPSRAM<>>
+struct IPPGroupT {
+  using Attribute = IPPAttributeT<Allocator>;
 
-  IPPGroup() = default;
-  explicit IPPGroup(IPPTag groupTag) : tag(groupTag) {}
+  IPPTag tag = IPPTag::Operation;
+  IPPVector<Attribute, Allocator> attributes;
+
+  IPPGroupT() = default;
+  explicit IPPGroupT(IPPTag groupTag) : tag(groupTag) {}
 
   /// Finds an attribute by name: nullptr if it does not exist
-  const IPPAttribute* find(const char* name) const {
-    for (const IPPAttribute& attribute : attributes)
+  const Attribute* find(const char* name) const {
+    for (const Attribute& attribute : attributes)
       if (attribute.name == name) return &attribute;
     return nullptr;
   }
   String getString(const char* name) const {
-    const IPPAttribute* attribute = find(name);
+    const Attribute* attribute = find(name);
     return attribute != nullptr ? attribute->asString() : String();
   }
   int32_t getInt(const char* name, int32_t defaultValue = 0) const {
-    const IPPAttribute* attribute = find(name);
+    const Attribute* attribute = find(name);
     return attribute != nullptr ? attribute->asInt(defaultValue) : defaultValue;
   }
   bool getBool(const char* name, bool defaultValue = false) const {
-    const IPPAttribute* attribute = find(name);
+    const Attribute* attribute = find(name);
     return attribute != nullptr ? attribute->asBool(defaultValue) : defaultValue;
   }
-  IPPGroup& add(const IPPAttribute& attribute) {
+  IPPGroupT& add(const Attribute& attribute) {
     attributes.push_back(attribute);
     return *this;
   }
 };
+using IPPGroup = IPPGroupT<>;
 
 /// An IPP request or response (without the document data)
-struct IPPMessage {
+template <class Allocator = IPPAllocatorPSRAM<>>
+struct IPPMessageT {
+  using Group = IPPGroupT<Allocator>;
+  using Attribute = IPPAttributeT<Allocator>;
+
   uint8_t versionMajor = 2;
   uint8_t versionMinor = 0;
   /// operation for requests, status for responses
   uint16_t code = 0;
   int32_t requestId = 0;
-  std::vector<IPPGroup> groups;
+  IPPVector<Group, Allocator> groups;
 
-  void clear() { *this = IPPMessage(); }
+  void clear() { *this = IPPMessageT(); }
 
   IPPStatus status() const { return static_cast<IPPStatus>(code); }
   IPPOperation operation() const { return static_cast<IPPOperation>(code); }
 
   /// Provides the first group with the tag: nullptr if there is none
-  const IPPGroup* group(IPPTag tag) const {
-    for (const IPPGroup& g : groups)
+  const Group* group(IPPTag tag) const {
+    for (const Group& g : groups)
       if (g.tag == tag) return &g;
     return nullptr;
   }
 
   /// Adds a new group. The reference is valid until the next call.
-  IPPGroup& addGroup(IPPTag tag) {
-    groups.push_back(IPPGroup(tag));
+  Group& addGroup(IPPTag tag) {
+    groups.push_back(Group(tag));
     return groups.back();
   }
 
   /// Finds an attribute in the first group which has the indicated tag
-  const IPPAttribute* find(IPPTag tag, const char* name) const {
-    const IPPGroup* g = group(tag);
+  const Attribute* find(IPPTag tag, const char* name) const {
+    const Group* g = group(tag);
     return g != nullptr ? g->find(name) : nullptr;
   }
 };
+using IPPMessage = IPPMessageT<>;

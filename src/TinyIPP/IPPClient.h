@@ -148,10 +148,19 @@ struct IPPJobInfo {
  * printer.println("Temperature: 21.5");
  * int32_t id = printer.endJob();
  * @endcode
+ *
+ * @tparam Allocator for the attributes: the default uses the PSRAM if possible
  */
-class IPPClient : public Print {
+template <class Allocator = IPPAllocatorPSRAM<>>
+class IPPClientT : public Print {
  public:
-  explicit IPPClient(Client& client)
+  /// The data types use the same allocator
+  using Message = IPPMessageT<Allocator>;
+  using Group = IPPGroupT<Allocator>;
+  using Attribute = IPPAttributeT<Allocator>;
+  using Value = IPPValueT<Allocator>;
+
+  explicit IPPClientT(Client& client)
       : client_(client), input_(client), output_(client) {}
 
   /// Defines the printer: nothing is sent yet. False if the uri is invalid.
@@ -246,7 +255,7 @@ class IPPClient : public Print {
   bool beginJob(const char* format,
                 const IPPJobOptions& options = IPPJobOptions(),
                 int32_t size = -1) {
-    IPPMessage request = createRequest(IPPOperation::PrintJob);
+    Message request = createRequest(IPPOperation::PrintJob);
     addJob(request, format, options);
     isJob_ = send(request, true, size);
     jobSize_ = size;
@@ -279,9 +288,9 @@ class IPPClient : public Print {
       setError("The document is shorter than announced");
       return -1;
     }
-    IPPMessage response;
+    Message response;
     if (!receive(response)) return -1;
-    const IPPAttribute* id = response.find(IPPTag::Job, "job-id");
+    const Attribute* id = response.find(IPPTag::Job, "job-id");
     if (id == nullptr) {
       setError("No job-id in the response");
       return -1;
@@ -292,9 +301,9 @@ class IPPClient : public Print {
   /// Checks if the printer would accept the job, without printing
   bool validateJob(const char* format,
                    const IPPJobOptions& options = IPPJobOptions()) {
-    IPPMessage request = createRequest(IPPOperation::ValidateJob);
+    Message request = createRequest(IPPOperation::ValidateJob);
     addJob(request, format, options);
-    IPPMessage response;
+    Message response;
     return execute(request, response);
   }
 
@@ -302,7 +311,7 @@ class IPPClient : public Print {
 
   bool getPrinterInfo(IPPPrinterInfo& info) {
     info = IPPPrinterInfo();
-    IPPMessage response;
+    Message response;
     if (!getPrinterAttributes(
             {"printer-name", "printer-info", "printer-location",
              "printer-make-and-model", "printer-state", "printer-state-reasons",
@@ -310,7 +319,7 @@ class IPPClient : public Print {
              "document-format-supported", "media-supported"},
             response))
       return false;
-    const IPPGroup* printer = response.group(IPPTag::Printer);
+    const Group* printer = response.group(IPPTag::Printer);
     if (printer == nullptr) return setError("No printer in the response");
     info.name = printer->getString("printer-name");
     info.info = printer->getString("printer-info");
@@ -328,21 +337,21 @@ class IPPClient : public Print {
 
   /// Requests any attributes: see group(IPPTag::Printer) of the response
   bool getPrinterAttributes(std::initializer_list<const char*> names,
-                            IPPMessage& response) {
-    IPPMessage request = createRequest(IPPOperation::GetPrinterAttributes);
+                            Message& response) {
+    Message request = createRequest(IPPOperation::GetPrinterAttributes);
     if (names.size() > 0)
-      request.groups[0].add(IPPAttribute::keyword("requested-attributes", names));
+      request.groups[0].add(Attribute::keyword("requested-attributes", names));
     return execute(request, response);
   }
 
   // ---- Jobs
 
   bool getJob(int32_t id, IPPJobInfo& info) {
-    IPPMessage request = createJobRequest(IPPOperation::GetJobAttributes, id);
+    Message request = createJobRequest(IPPOperation::GetJobAttributes, id);
     addJobAttributes(request);
-    IPPMessage response;
+    Message response;
     if (!execute(request, response)) return false;
-    const IPPGroup* job = response.group(IPPTag::Job);
+    const Group* job = response.group(IPPTag::Job);
     if (job == nullptr) return setError("No job in the response");
     copyJob(*job, info);
     return true;
@@ -352,15 +361,15 @@ class IPPClient : public Print {
   bool getJobs(std::vector<IPPJobInfo>& jobs, bool completed = false,
                int32_t limit = 0) {
     jobs.clear();
-    IPPMessage request = createRequest(IPPOperation::GetJobs);
-    IPPGroup& operation = request.groups[0];
-    if (limit > 0) operation.add(IPPAttribute::integer("limit", limit));
-    operation.add(IPPAttribute::keyword(
+    Message request = createRequest(IPPOperation::GetJobs);
+    Group& operation = request.groups[0];
+    if (limit > 0) operation.add(Attribute::integer("limit", limit));
+    operation.add(Attribute::keyword(
         "which-jobs", completed ? "completed" : "not-completed"));
     addJobAttributes(request);
-    IPPMessage response;
+    Message response;
     if (!execute(request, response)) return false;
-    for (const IPPGroup& group : response.groups) {
+    for (const Group& group : response.groups) {
       if (group.tag != IPPTag::Job) continue;
       jobs.push_back(IPPJobInfo());
       copyJob(group, jobs.back());
@@ -369,7 +378,7 @@ class IPPClient : public Print {
   }
 
   bool cancelJob(int32_t id) {
-    IPPMessage response;
+    Message response;
     return execute(createJobRequest(IPPOperation::CancelJob, id), response);
   }
 
@@ -390,29 +399,29 @@ class IPPClient : public Print {
 
   /// Asks the printer to make itself noticeable
   bool identify() {
-    IPPMessage response;
+    Message response;
     return execute(createRequest(IPPOperation::IdentifyPrinter), response);
   }
 
   // ---- Any other operation
 
   /// Creates a request which has the mandatory attributes
-  IPPMessage createRequest(IPPOperation operation) {
-    IPPMessage request;
+  Message createRequest(IPPOperation operation) {
+    Message request;
     request.versionMajor = major_;
     request.versionMinor = minor_;
     request.code = static_cast<uint16_t>(operation);
     request.requestId = requestId_;
     requestId_ = requestId_ == 0x7FFFFFFF ? 1 : requestId_ + 1;
     request.addGroup(IPPTag::Operation)
-        .add(IPPAttribute("attributes-charset", IPPTag::Charset, "utf-8"))
-        .add(IPPAttribute("attributes-natural-language", IPPTag::Language, "en"))
-        .add(IPPAttribute::uri("printer-uri", uri_.printerUri().c_str()));
+        .add(Attribute("attributes-charset", IPPTag::Charset, "utf-8"))
+        .add(Attribute("attributes-natural-language", IPPTag::Language, "en"))
+        .add(Attribute::uri("printer-uri", uri_.printerUri().c_str()));
     return request;
   }
 
   /// Sends a request without document and waits for the response
-  bool execute(const IPPMessage& request, IPPMessage& response) {
+  bool execute(const Message& request, Message& response) {
     if (isJob_) return setError("A job is active: call endJob()");
     return send(request, false, 0) && receive(response);
   }
@@ -451,23 +460,23 @@ class IPPClient : public Print {
     return false;
   }
 
-  void addUser(IPPMessage& request) {
+  void addUser(Message& request) {
     request.groups[0].add(
-        IPPAttribute::nameValue("requesting-user-name", user_.c_str()));
+        Attribute::nameValue("requesting-user-name", user_.c_str()));
   }
 
-  void addJob(IPPMessage& request, const char* format,
+  void addJob(Message& request, const char* format,
               const IPPJobOptions& options) {
     addUser(request);
-    using A = IPPAttribute;
-    IPPGroup& operation = request.groups[0];
+    using A = Attribute;
+    Group& operation = request.groups[0];
     operation.add(A::nameValue("job-name", options.jobName.c_str()));
     if (options.fidelity)
       operation.add(A::boolean("ipp-attribute-fidelity", true));
     if (format != nullptr && *format != 0)
       operation.add(A::mimeType("document-format", format));
 
-    IPPGroup job(IPPTag::Job);
+    Group job(IPPTag::Job);
     if (options.copies > 0) job.add(A::integer("copies", options.copies));
     if (options.media.length() > 0)
       job.add(A::keyword("media", options.media.c_str()));
@@ -479,34 +488,34 @@ class IPPClient : public Print {
       job.add(A::enumeration("print-quality", options.quality));
     if (options.orientation > 0)
       job.add(A::enumeration("orientation-requested", options.orientation));
-    for (const A& attribute : options.other) job.add(attribute);
+    for (const IPPAttribute& attribute : options.other) job.add(attribute);
     if (!job.attributes.empty()) request.groups.push_back(job);
   }
 
-  IPPMessage createJobRequest(IPPOperation operation, int32_t id) {
-    IPPMessage request = createRequest(operation);
-    request.groups[0].add(IPPAttribute::integer("job-id", id));
+  Message createJobRequest(IPPOperation operation, int32_t id) {
+    Message request = createRequest(operation);
+    request.groups[0].add(Attribute::integer("job-id", id));
     addUser(request);
     return request;
   }
 
-  static void addJobAttributes(IPPMessage& request) {
-    request.groups[0].add(IPPAttribute::keyword(
+  static void addJobAttributes(Message& request) {
+    request.groups[0].add(Attribute::keyword(
         "requested-attributes",
         {"job-id", "job-name", "job-originating-user-name", "job-state",
          "job-state-reasons"}));
   }
 
-  static void copyValues(const IPPGroup& group, const char* name,
+  static void copyValues(const Group& group, const char* name,
                          std::vector<String>& result) {
     result.clear();
-    const IPPAttribute* attribute = group.find(name);
+    const Attribute* attribute = group.find(name);
     if (attribute == nullptr) return;
-    for (const IPPValue& value : attribute->values)
+    for (const Value& value : attribute->values)
       result.push_back(value.asString());
   }
 
-  static void copyJob(const IPPGroup& group, IPPJobInfo& info) {
+  static void copyJob(const Group& group, IPPJobInfo& info) {
     info.id = group.getInt("job-id");
     info.name = group.getString("job-name");
     info.user = group.getString("job-originating-user-name");
@@ -515,7 +524,7 @@ class IPPClient : public Print {
   }
 
   /// Sends the request: for documents the data can be written afterwards
-  bool send(const IPPMessage& request, bool hasDocument, int32_t size) {
+  bool send(const Message& request, bool hasDocument, int32_t size) {
     error_ = "";
     httpStatus_ = 0;
     status_ = IPPStatus::Ok;
@@ -535,7 +544,7 @@ class IPPClient : public Print {
     return true;
   }
 
-  Print& writeHeader(const IPPMessage& request, bool hasDocument,
+  Print& writeHeader(const Message& request, bool hasDocument,
                        int32_t size) {
     output_.print("POST ");
     output_.print(uri_.path);
@@ -558,13 +567,13 @@ class IPPClient : public Print {
     return output_;
   }
 
-  bool receive(IPPMessage& response) {
+  bool receive(Message& response) {
     bool result = readResponse(response);
     client_.stop();
     return result;
   }
 
-  bool readResponse(IPPMessage& response) {
+  bool readResponse(Message& response) {
     bool isSent = output_.finish();
     IPPHttpHeader header;
     do {
@@ -596,7 +605,7 @@ class IPPClient : public Print {
     status_ = response.status();
     if (ippIsSuccess(status_)) return true;
     String text = ippStatusText(status_);
-    const IPPAttribute* message =
+    const Attribute* message =
         response.find(IPPTag::Operation, "status-message");
     if (message != nullptr) {
       text += ": ";
@@ -605,3 +614,5 @@ class IPPClient : public Print {
     return setError(text.c_str());
   }
 };
+
+using IPPClient = IPPClientT<>;

@@ -55,6 +55,7 @@ The IPP projects for microcontrollers that I found are complete print server app
 - __Server and client__ in one library
 - __Any network__: WiFi, Ethernet or whatever provides an Arduino `Client`
 - __Small memory needs__: documents are streamed and never kept in memory
+- __PSRAM__ is used automatically on the ESP32 and RP2350, if available
 - __No mandatory dependencies__ besides the Arduino core
 - __Tested on the desktop__, also against the IPP tools of CUPS
 

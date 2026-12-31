@@ -9,7 +9,7 @@ function(tinyipp_executable name source)
 endfunction()
 
 find_package(Threads REQUIRED)
-foreach(test codec server client loopback raster)
+foreach(test codec server client loopback raster allocator)
   tinyipp_executable(test_${test} test_${test}.cpp)
   add_test(NAME ${test} COMMAND test_${test})
   set_tests_properties(${test} PROPERTIES TIMEOUT 120)
@@ -20,6 +20,15 @@ foreach(seed 12345 23456 34567 45678)
     ENVIRONMENT SEED=${seed} TIMEOUT 120)
 endforeach()
 target_link_libraries(test_loopback PRIVATE Threads::Threads)
+
+# The same tests with the standard allocator
+foreach(test server client loopback raster)
+  tinyipp_executable(test_${test}_std test_${test}.cpp)
+  target_compile_definitions(test_${test}_std PRIVATE TINYIPP_TEST_STD)
+  add_test(NAME ${test}-std COMMAND test_${test}_std)
+  set_tests_properties(${test}-std PROPERTIES TIMEOUT 120)
+endforeach()
+target_link_libraries(test_loopback_std PRIVATE Threads::Threads)
 
 # ---- Tests with the tools of CUPS, if they are installed
 find_program(IPPTOOL ipptool)

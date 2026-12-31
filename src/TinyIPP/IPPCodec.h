@@ -41,9 +41,10 @@ class IPPWriter {
 
   void group(IPPTag tag) { out_.write(static_cast<uint8_t>(tag)); }
 
-  void attribute(const IPPAttribute& attribute) {
+  template <class Allocator>
+  void attribute(const IPPAttributeT<Allocator>& attribute) {
     bool first = true;
-    for (const IPPValue& v : attribute.values) {
+    for (const IPPValueT<Allocator>& v : attribute.values) {
       value(first ? attribute.name.c_str() : "", v);
       first = false;
     }
@@ -51,11 +52,12 @@ class IPPWriter {
 
   void end() { group(IPPTag::End); }
 
-  void message(const IPPMessage& msg) {
+  template <class Allocator>
+  void message(const IPPMessageT<Allocator>& msg) {
     header(msg.versionMajor, msg.versionMinor, msg.code, msg.requestId);
-    for (const IPPGroup& g : msg.groups) {
+    for (const IPPGroupT<Allocator>& g : msg.groups) {
       group(g.tag);
-      for (const IPPAttribute& a : g.attributes) attribute(a);
+      for (const IPPAttributeT<Allocator>& a : g.attributes) attribute(a);
     }
     end();
   }
@@ -81,17 +83,18 @@ class IPPWriter {
 
   static size_t limit(size_t len) { return len > 0x7FFF ? 0x7FFF : len; }
 
-  void value(const char* name, const IPPValue& v) {
+  template <class Allocator>
+  void value(const char* name, const IPPValueT<Allocator>& v) {
     if (v.tag != IPPTag::BeginCollection) {
       field(v.tag, name, v.data.data(), v.data.size());
       return;
     }
     field(IPPTag::BeginCollection, name, nullptr, 0);
-    for (const IPPAttribute& member : v.members) {
+    for (const IPPAttributeT<Allocator>& member : v.members) {
       field(IPPTag::MemberName, "",
             reinterpret_cast<const uint8_t*>(member.name.c_str()),
             member.name.length());
-      for (const IPPValue& mv : member.values) value("", mv);
+      for (const IPPValueT<Allocator>& mv : member.values) value("", mv);
     }
     field(IPPTag::EndCollection, "", nullptr, 0);
   }
@@ -142,7 +145,8 @@ class IPPReader {
   explicit IPPReader(IPPSource& source, size_t maxBytes = 16384)
       : source_(source), budget_(maxBytes) {}
 
-  Result read(IPPMessage& msg) {
+  template <class Allocator>
+  Result read(IPPMessageT<Allocator>& msg) {
     msg.clear();
     uint8_t head[8];
     if (!bytes(head, sizeof(head))) return result_;
@@ -160,17 +164,17 @@ class IPPReader {
       if (tag == static_cast<uint8_t>(IPPTag::End)) return Result::Ok;
       if (tag < 0x10) {
         if (tag == 0) return Result::Malformed;
-        if (!spend(sizeof(IPPGroup))) return result_;
+        if (!spend(sizeof(IPPGroupT<Allocator>))) return result_;
         msg.addGroup(static_cast<IPPTag>(tag));
         continue;
       }
       if (msg.groups.empty()) return Result::Malformed;
-      std::vector<IPPAttribute>& attributes = msg.groups.back().attributes;
+      auto& attributes = msg.groups.back().attributes;
       String name;
       if (!text(name)) return result_;
       if (name.length() > 0) {
-        if (!spend(sizeof(IPPAttribute))) return result_;
-        attributes.push_back(IPPAttribute(name.c_str()));
+        if (!spend(sizeof(IPPAttributeT<Allocator>))) return result_;
+        attributes.push_back(IPPAttributeT<Allocator>(name.c_str()));
       } else if (attributes.empty()) {
         return Result::Malformed;
       }
@@ -250,14 +254,15 @@ class IPPReader {
   }
 
   /// Reads the value of an attribute: the tag and the name have been processed
-  bool value(IPPTag tag, IPPAttribute& attribute, int depth) {
+  template <class Allocator>
+  bool value(IPPTag tag, IPPAttributeT<Allocator>& attribute, int depth) {
     if (tag == IPPTag::MemberName || tag == IPPTag::EndCollection)
       return fail(Result::Malformed);
     size_t len = 0;
-    if (!length(len) || !spend(sizeof(IPPValue))) return false;
+    if (!length(len) || !spend(sizeof(IPPValueT<Allocator>))) return false;
     if (!isValidLength(tag, len)) return fail(Result::Malformed);
-    attribute.values.push_back(IPPValue(tag));
-    IPPValue& v = attribute.values.back();
+    attribute.values.push_back(IPPValueT<Allocator>(tag));
+    IPPValueT<Allocator>& v = attribute.values.back();
     if (len > 0) {
       v.data.resize(len);
       if (!bytes(v.data.data(), len)) return false;
@@ -267,7 +272,8 @@ class IPPReader {
     return collection(v, depth + 1);
   }
 
-  bool collection(IPPValue& parent, int depth) {
+  template <class Allocator>
+  bool collection(IPPValueT<Allocator>& parent, int depth) {
     if (depth > maxDepth) return fail(Result::TooLarge);
     while (true) {
       uint8_t raw = 0;
@@ -284,8 +290,9 @@ class IPPReader {
       }
       if (tag == IPPTag::MemberName) {
         String member;
-        if (!text(member) || !spend(sizeof(IPPAttribute))) return false;
-        parent.members.push_back(IPPAttribute(member.c_str()));
+        if (!text(member) || !spend(sizeof(IPPAttributeT<Allocator>)))
+          return false;
+        parent.members.push_back(IPPAttributeT<Allocator>(member.c_str()));
         continue;
       }
       if (parent.members.empty()) return fail(Result::Malformed);

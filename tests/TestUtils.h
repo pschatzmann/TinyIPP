@@ -3,9 +3,24 @@
 
 #include <Arduino.h>
 #include <TinyIPP.h>
+#include <TinyIPPRaster.h>
 
 #include <cstdio>
 #include <string>
+
+#ifdef TINYIPP_TEST_STD
+// executes the same tests with the other allocator
+using TestAllocator = std::allocator<uint8_t>;
+#define IPPValue IPPValueT<TestAllocator>
+#define IPPAttribute IPPAttributeT<TestAllocator>
+#define IPPGroup IPPGroupT<TestAllocator>
+#define IPPMessage IPPMessageT<TestAllocator>
+#define IPPJob IPPJobT<TestAllocator>
+#define IPPServer IPPServerT<TestAllocator>
+#define IPPClient IPPClientT<TestAllocator>
+#define IPPRasterReader IPPRasterReaderT<TestAllocator>
+#define IPPMonochrome IPPMonochromeT<TestAllocator>
+#endif
 
 static int failures = 0;
 static int checks = 0;

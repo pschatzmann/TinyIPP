@@ -7,7 +7,8 @@
 #include "IPPMessage.h"
 
 /// A print job which was received by the IPPServer
-struct IPPJob {
+template <class Allocator = IPPAllocatorPSRAM<>>
+struct IPPJobT {
   int32_t id = 0;
   String name;
   String user;
@@ -26,7 +27,7 @@ struct IPPJob {
   uint32_t processingAt = 0;
   uint32_t completedAt = 0;
   /// Requested options, e.g. copies, media, sides. Removed when the job is final.
-  IPPGroup options{IPPTag::Job};
+  IPPGroupT<Allocator> options{IPPTag::Job};
 
   /// Number of requested copies
   int32_t copies() const { return options.getInt("copies", 1); }
@@ -37,10 +38,12 @@ struct IPPJob {
   bool isFinal() const { return ippIsFinal(state); }
 
  private:
-  friend class IPPServer;
+  template <class>
+  friend class IPPServerT;
   bool open = false;     // waits for (more) documents
   bool started = false;  // onJobStart was called
   bool ended = false;    // onJobEnd was called
   int documents = 0;
   uint32_t lastActivity = 0;  // in seconds
 };
+using IPPJob = IPPJobT<>;

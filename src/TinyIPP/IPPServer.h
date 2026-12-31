@@ -39,18 +39,31 @@
  *
  * Everything is executed in loop(): a document is processed completely before
  * loop() returns. The class is not thread safe.
+ *
+ * @tparam Allocator for the attributes, jobs, connections and buffers: the
+ * default uses the PSRAM if possible
  */
-class IPPServer {
+template <class Allocator = IPPAllocatorPSRAM<>>
+class IPPServerT {
  public:
-  using JobCallback = std::function<void(IPPJob& job)>;
-  using JobStartCallback = std::function<bool(IPPJob& job)>;
-  using JobDataCallback =
-      std::function<bool(IPPJob& job, const uint8_t* data, size_t len)>;
+  /// The data types use the same allocator
+  using Message = IPPMessageT<Allocator>;
+  using Group = IPPGroupT<Allocator>;
+  using Attribute = IPPAttributeT<Allocator>;
+  using Value = IPPValueT<Allocator>;
+  using Job = IPPJobT<Allocator>;
+  using JobList = std::list<Job, typename std::allocator_traits<
+                                     Allocator>::template rebind_alloc<Job>>;
 
-  explicit IPPServer(const char* name = "TinyIPP") : name_(name), info_(name) {}
-  ~IPPServer() { end(); }
-  IPPServer(const IPPServer&) = delete;
-  IPPServer& operator=(const IPPServer&) = delete;
+  using JobCallback = std::function<void(Job& job)>;
+  using JobStartCallback = std::function<bool(Job& job)>;
+  using JobDataCallback =
+      std::function<bool(Job& job, const uint8_t* data, size_t len)>;
+
+  explicit IPPServerT(const char* name = "TinyIPP") : name_(name), info_(name) {}
+  ~IPPServerT() { end(); }
+  IPPServerT(const IPPServerT&) = delete;
+  IPPServerT& operator=(const IPPServerT&) = delete;
 
   // ---- Description of the printer: to be defined before begin()
 
@@ -89,8 +102,8 @@ class IPPServer {
   void setMaxCopies(int copies) { maxCopies_ = copies < 1 ? 1 : copies; }
   void setPagesPerMinute(int pages) { pagesPerMinute_ = pages; }
   /// Adds a printer attribute or replaces the one which is generated
-  void setAttribute(const IPPAttribute& attribute) {
-    for (IPPAttribute& existing : custom_) {
+  void setAttribute(const Attribute& attribute) {
+    for (Attribute& existing : custom_) {
       if (existing.name == attribute.name) {
         existing = attribute;
         return;
@@ -155,7 +168,7 @@ class IPPServer {
 
   /// Closes all connections
   void end() {
-    for (auto& connection : connections_) connection->close();
+    for (Connection& connection : connections_) connection.close();
     connections_.clear();
     for (auto& network : networks_) network->end();
     networks_.clear();
@@ -165,12 +178,12 @@ class IPPServer {
   void loop() {
     expireJobs();
     for (auto& network : networks_) acceptFrom(*network);
-    for (size_t j = 0; j < connections_.size();) {
-      if (serve(*connections_[j])) {
-        j++;
+    for (auto it = connections_.begin(); it != connections_.end();) {
+      if (serve(*it)) {
+        ++it;
       } else {
-        connections_[j]->close();
-        connections_.erase(connections_.begin() + static_cast<long>(j));
+        it->close();
+        it = connections_.erase(it);
       }
     }
   }
@@ -180,7 +193,8 @@ class IPPServer {
    * connection which was accepted by the sketch, until it is closed.
    */
   void handleClient(Client& client) {
-    std::unique_ptr<Exchange> exchange(new Exchange(client));
+    std::shared_ptr<Exchange> exchange =
+        std::allocate_shared<Exchange>(Allocator(), client);
     exchange->setTimeout(timeout_);
     client.setTimeout(timeout_);
     uint32_t start = millis();
@@ -220,11 +234,11 @@ class IPPServer {
   }
 
   /// The jobs, oldest first
-  const std::list<IPPJob>& jobs() const { return jobs_; }
+  const JobList& jobs() const { return jobs_; }
 
   /// Finds a job by id: nullptr if it does not exist (any more)
-  IPPJob* job(int32_t id) {
-    for (IPPJob& j : jobs_)
+  Job* job(int32_t id) {
+    for (Job& j : jobs_)
       if (j.id == id) return &j;
     return nullptr;
   }
@@ -273,6 +287,9 @@ class IPPServer {
   }
 
  private:
+  template <class T>
+  using Vector = IPPVector<T, Allocator>;
+
   /// Input and output for a client
   struct Exchange {
     Client& client;
@@ -314,7 +331,7 @@ class IPPServer {
   /// Attributes which were requested by the client
   struct Filter {
     bool all = false;
-    std::vector<String> names;
+    Vector<String> names;
 
     bool contains(const char* name) const {
       for (const String& n : names)
@@ -330,16 +347,16 @@ class IPPServer {
 
   /// The IPP request which is processed and the information for the response
   struct Context {
-    IPPMessage request;
+    Message request;
     IPPHttpInput& body;
-    const IPPGroup* operation = nullptr;
+    const Group* operation = nullptr;
     String uri;      // of the printer
     String moreInfo;  // http url
     IPPStatus status = IPPStatus::Ok;
     String message;
-    std::vector<IPPAttribute> unsupported;
+    Vector<Attribute> unsupported;
     Payload payload = Payload::None;
-    std::vector<int32_t> jobIds;
+    Vector<int32_t> jobIds;
     Filter filter;
     bool lost = false;  // the connection has failed: no response
 
@@ -370,15 +387,15 @@ class IPPServer {
   String host_;
   String uuid_;
   bool secure_ = false;
-  std::vector<String> formats_{IPPFormat::OctetStream, IPPFormat::Text};
-  std::vector<String> media_{"iso_a4_210x297mm", "na_letter_8.5x11in"};
+  Vector<String> formats_{IPPFormat::OctetStream, IPPFormat::Text};
+  Vector<String> media_{"iso_a4_210x297mm", "na_letter_8.5x11in"};
   int margins_[4] = {423, 423, 423, 423};
   int dpi_ = 300;
   bool color_ = false;
   bool duplex_ = false;
   int maxCopies_ = 1;
   int pagesPerMinute_ = 1;
-  std::vector<IPPAttribute> custom_;
+  Vector<Attribute> custom_;
 
   size_t maxJobs_ = 10;
   size_t maxConnections_ = 3;
@@ -398,9 +415,11 @@ class IPPServer {
   bool accepting_ = true;
   bool ready_ = true;
   String printerReason_ = "none";
-  std::vector<std::unique_ptr<IPPNetwork>> networks_;
-  std::vector<std::unique_ptr<Connection>> connections_;
-  std::list<IPPJob> jobs_;
+  Vector<std::unique_ptr<IPPNetwork>> networks_;
+  std::list<Connection, typename std::allocator_traits<
+                            Allocator>::template rebind_alloc<Connection>>
+      connections_;
+  JobList jobs_;
   int32_t nextJobId_ = 1;
   uint32_t lastMillis_ = 0;
   uint64_t uptimeMillis_ = 0;
@@ -423,13 +442,13 @@ class IPPServer {
   void acceptFrom(IPPNetwork& network) {
     if (connections_.size() >= maxConnections_) return;
     if (!network.isNewConnections()) {
-      for (auto& connection : connections_)
-        if (connection->network == &network) return;
+      for (const Connection& connection : connections_)
+        if (connection.network == &network) return;
     }
     IPPConnection* accepted = network.accept();
     if (accepted == nullptr) return;
-    connections_.emplace_back(new Connection(accepted, &network));
-    connections_.back()->exchange.setTimeout(timeout_);
+    connections_.emplace_back(accepted, &network);
+    connections_.back().exchange.setTimeout(timeout_);
     ippLogDebug("new connection");
   }
 
@@ -580,7 +599,7 @@ class IPPServer {
       out.print(")");
     }
     out.print("</p><table><tr><th>Job</th><th>Name</th><th>User</th><th>State</th></tr>");
-    for (const IPPJob& job : jobs_) {
+    for (const Job& job : jobs_) {
       out.print("<tr><td>");
       out.print(static_cast<long>(job.id));
       out.print("</td><td>");
@@ -619,7 +638,8 @@ class IPPServer {
   // ---- IPP
 
   bool processIPP(Exchange& exchange, const IPPHttpHeader& header, bool keep) {
-    std::unique_ptr<Context> owner(new Context(exchange.input));
+    std::shared_ptr<Context> owner =
+        std::allocate_shared<Context>(Allocator(), exchange.input);
     Context& ctx = *owner;
     String host = authority(header);
     ctx.uri = secure_ ? "ipps://" : "ipp://";
@@ -659,7 +679,7 @@ class IPPServer {
   }
 
   bool validateRequest(Context& ctx) {
-    const IPPMessage& request = ctx.request;
+    const Message& request = ctx.request;
     if (request.versionMajor != 1 && request.versionMajor != 2) {
       ctx.fail(IPPStatus::VersionNotSupported);
       return false;
@@ -673,7 +693,7 @@ class IPPServer {
       return false;
     }
     ctx.operation = &request.groups[0];
-    const std::vector<IPPAttribute>& attributes = ctx.operation->attributes;
+    const Vector<Attribute>& attributes = ctx.operation->attributes;
     if (attributes.size() < 2 || attributes[0].name != "attributes-charset" ||
         attributes[1].name != "attributes-natural-language") {
       ctx.fail(IPPStatus::BadRequest, "Missing charset or language");
@@ -723,9 +743,9 @@ class IPPServer {
   }
 
   static void requestedAttributes(Context& ctx, const char* defaultName) {
-    const IPPAttribute* requested = ctx.operation->find("requested-attributes");
+    const Attribute* requested = ctx.operation->find("requested-attributes");
     if (requested != nullptr) {
-      for (const IPPValue& v : requested->values)
+      for (const Value& v : requested->values)
         ctx.filter.names.push_back(v.asString());
     } else {
       ctx.filter.names.push_back(defaultName);
@@ -740,19 +760,19 @@ class IPPServer {
                   ctx.request.requestId);
     writer.group(IPPTag::Operation);
     writer.attribute(
-        IPPAttribute("attributes-charset", IPPTag::Charset, "utf-8"));
+        Attribute("attributes-charset", IPPTag::Charset, "utf-8"));
     writer.attribute(
-        IPPAttribute("attributes-natural-language", IPPTag::Language, "en"));
+        Attribute("attributes-natural-language", IPPTag::Language, "en"));
     if (ctx.message.length() > 0)
-      writer.attribute(IPPAttribute::text("status-message", ctx.message.c_str()));
+      writer.attribute(Attribute::text("status-message", ctx.message.c_str()));
     if (!ctx.unsupported.empty()) {
       writer.group(IPPTag::UnsupportedGroup);
-      for (const IPPAttribute& a : ctx.unsupported) writer.attribute(a);
+      for (const Attribute& a : ctx.unsupported) writer.attribute(a);
     }
     if (ctx.payload == Payload::Printer) {
       writer.group(IPPTag::Printer);
       printerAttributes(ctx, now,
-                        [&](const char* section, const IPPAttribute& a) {
+                        [&](const char* section, const Attribute& a) {
                           if (ctx.filter.matches(section, a.name))
                             writer.attribute(a);
                         });
@@ -760,7 +780,7 @@ class IPPServer {
         writer.attribute(mediaColumns("media-col-database"));
     } else if (ctx.payload == Payload::Jobs) {
       for (int32_t id : ctx.jobIds) {
-        for (const IPPJob& job : jobs_) {
+        for (const Job& job : jobs_) {
           if (job.id == id) {
             writer.group(IPPTag::Job);
             writeJob(writer, job, ctx, now);
@@ -774,7 +794,7 @@ class IPPServer {
   // ---- printer attributes
 
   bool isCustom(const String& name) const {
-    for (const IPPAttribute& a : custom_)
+    for (const Attribute& a : custom_)
       if (a.name == name) return true;
     return false;
   }
@@ -789,10 +809,10 @@ class IPPServer {
   template <class Emit>
   void printerAttributes(const Context& ctx, uint32_t now, Emit emit) const {
     const char* section = sectionPrinter;
-    auto add = [&](const IPPAttribute& a) {
+    auto add = [&](const Attribute& a) {
       if (!isCustom(a.name)) emit(section, a);
     };
-    using A = IPPAttribute;
+    using A = Attribute;
 
     add(A::uri("printer-uri-supported", ctx.uri.c_str()));
     add(A::keyword("uri-security-supported", secure_ ? "tls" : "none"));
@@ -843,7 +863,7 @@ class IPPServer {
       add(A::keyword("pwg-raster-document-sheet-back", "normal"));
       A types = A::keyword("pwg-raster-document-type-supported",
                            {"black_1", "sgray_8"});
-      if (color_) types.add(IPPValue(IPPTag::Keyword, "srgb_8"));
+      if (color_) types.add(Value(IPPTag::Keyword, "srgb_8"));
       add(types);
     }
 
@@ -858,7 +878,7 @@ class IPPServer {
     add(A::keyword("output-bin-supported", "face-up"));
     add(A::keyword("print-color-mode-default", color_ ? "auto" : "monochrome"));
     A modes = A::keyword("print-color-mode-supported", {"auto", "monochrome"});
-    if (color_) modes.add(IPPValue(IPPTag::Keyword, "color"));
+    if (color_) modes.add(Value(IPPTag::Keyword, "color"));
     add(modes);
     add(A::enumeration("print-quality-default", 4));
     add(A::enumeration("print-quality-supported", {3, 4, 5}));
@@ -867,8 +887,8 @@ class IPPServer {
     add(A::keyword("sides-default", "one-sided"));
     A sides = A::keyword("sides-supported", "one-sided");
     if (duplex_) {
-      sides.add(IPPValue(IPPTag::Keyword, "two-sided-long-edge"));
-      sides.add(IPPValue(IPPTag::Keyword, "two-sided-short-edge"));
+      sides.add(Value(IPPTag::Keyword, "two-sided-long-edge"));
+      sides.add(Value(IPPTag::Keyword, "two-sided-short-edge"));
     }
     add(sides);
     if (!media_.empty()) {
@@ -892,7 +912,7 @@ class IPPServer {
       add(mediaColumns("media-col-ready"));
     }
 
-    for (const IPPAttribute& a : custom_) {
+    for (const Attribute& a : custom_) {
       bool isTemplate = a.name.endsWith("-supported") ||
                         a.name.endsWith("-default") || a.name.endsWith("-ready");
       emit(isTemplate ? sectionTemplate : sectionPrinter, a);
@@ -916,8 +936,8 @@ class IPPServer {
     return result;
   }
 
-  IPPAttribute operationsSupported() const {
-    IPPAttribute result = IPPAttribute::enumeration(
+  Attribute operationsSupported() const {
+    Attribute result = Attribute::enumeration(
         "operations-supported",
         {static_cast<int32_t>(IPPOperation::PrintJob),
          static_cast<int32_t>(IPPOperation::ValidateJob),
@@ -930,7 +950,7 @@ class IPPServer {
          static_cast<int32_t>(IPPOperation::CancelMyJobs),
          static_cast<int32_t>(IPPOperation::CloseJob)});
     if (onIdentify_)
-      result.add(IPPValue::integer(
+      result.add(Value::integer(
           static_cast<int32_t>(IPPOperation::IdentifyPrinter), IPPTag::Enum));
     return result;
   }
@@ -949,25 +969,25 @@ class IPPServer {
     return result;
   }
 
-  static IPPValue sizeValue(const String& media) {
+  static Value sizeValue(const String& media) {
     MediaSize size = mediaSize(media);
-    return IPPValue::collection({IPPAttribute::integer("x-dimension", size.x),
-                                 IPPAttribute::integer("y-dimension", size.y)});
+    return Value::collection({Attribute::integer("x-dimension", size.x),
+                              Attribute::integer("y-dimension", size.y)});
   }
 
-  IPPValue mediaColumn(const String& media) const {
-    return IPPValue::collection(
-        {IPPAttribute("media-size", sizeValue(media)),
-         IPPAttribute::integer("media-top-margin", margins_[0]),
-         IPPAttribute::integer("media-bottom-margin", margins_[1]),
-         IPPAttribute::integer("media-left-margin", margins_[2]),
-         IPPAttribute::integer("media-right-margin", margins_[3]),
-         IPPAttribute::keyword("media-source", "main"),
-         IPPAttribute::keyword("media-type", "stationery")});
+  Value mediaColumn(const String& media) const {
+    return Value::collection(
+        {Attribute("media-size", sizeValue(media)),
+         Attribute::integer("media-top-margin", margins_[0]),
+         Attribute::integer("media-bottom-margin", margins_[1]),
+         Attribute::integer("media-left-margin", margins_[2]),
+         Attribute::integer("media-right-margin", margins_[3]),
+         Attribute::keyword("media-source", "main"),
+         Attribute::keyword("media-type", "stationery")});
   }
 
-  IPPAttribute mediaColumns(const char* attributeName) const {
-    IPPAttribute result(attributeName);
+  Attribute mediaColumns(const char* attributeName) const {
+    Attribute result(attributeName);
     for (const String& m : media_) result.add(mediaColumn(m));
     return result;
   }
@@ -981,15 +1001,15 @@ class IPPServer {
     return result;
   }
 
-  static IPPAttribute timeAttribute(const char* name, uint32_t time) {
-    if (time == 0) return IPPAttribute(name, IPPValue(IPPTag::NoValue));
-    return IPPAttribute::integer(name, static_cast<int32_t>(time));
+  static Attribute timeAttribute(const char* name, uint32_t time) {
+    if (time == 0) return Attribute(name, Value(IPPTag::NoValue));
+    return Attribute::integer(name, static_cast<int32_t>(time));
   }
 
-  void writeJob(IPPWriter& writer, const IPPJob& job, const Context& ctx,
+  void writeJob(IPPWriter& writer, const Job& job, const Context& ctx,
                 uint32_t now) const {
-    using A = IPPAttribute;
-    auto add = [&](const IPPAttribute& a) {
+    using A = Attribute;
+    auto add = [&](const Attribute& a) {
       if (ctx.filter.matches(sectionJob, a.name)) writer.attribute(a);
     };
     add(A::integer("job-id", job.id));
@@ -1009,7 +1029,7 @@ class IPPServer {
                                        job.size / 1024 +
                                        (job.size % 1024 != 0 ? 1 : 0))));
     add(A::integer("job-impressions-completed", job.impressions));
-    for (const IPPAttribute& a : job.options.attributes)
+    for (const Attribute& a : job.options.attributes)
       if (ctx.filter.matches(sectionTemplate, a.name)) writer.attribute(a);
   }
 
@@ -1040,8 +1060,8 @@ class IPPServer {
     return false;
   }
 
-  static bool isSupportedValue(const IPPValue& v, const IPPAttribute& supported) {
-    for (const IPPValue& s : supported.values) {
+  static bool isSupportedValue(const Value& v, const Attribute& supported) {
+    for (const Value& s : supported.values) {
       if (s.tag == IPPTag::Range && v.tag == IPPTag::Integer) {
         if (v.asInt() >= s.asInt() && v.asInt() <= s.asUpper()) return true;
       } else if (v == s) {
@@ -1052,11 +1072,11 @@ class IPPServer {
   }
 
   /// media-col is supported if we have the size
-  bool isSupportedMedia(const IPPValue& column) const {
-    const IPPAttribute* size = column.member("media-size");
+  bool isSupportedMedia(const Value& column) const {
+    const Attribute* size = column.member("media-size");
     if (size == nullptr) return true;
-    const IPPAttribute* x = size->value().member("x-dimension");
-    const IPPAttribute* y = size->value().member("y-dimension");
+    const Attribute* x = size->value().member("x-dimension");
+    const Attribute* y = size->value().member("y-dimension");
     if (x == nullptr || y == nullptr) return false;
     for (const String& m : media_) {
       MediaSize s = mediaSize(m);
@@ -1066,14 +1086,14 @@ class IPPServer {
   }
 
   /// Checks the values with the corresponding xxx-supported attributes
-  bool isSupportedOption(const Context& ctx, const IPPAttribute& option) const {
+  bool isSupportedOption(const Context& ctx, const Attribute& option) const {
     if (option.name == "media-col") return isSupportedMedia(option.value());
     String name = option.name + "-supported";
     bool result = false;
-    printerAttributes(ctx, 0, [&](const char*, const IPPAttribute& a) {
+    printerAttributes(ctx, 0, [&](const char*, const Attribute& a) {
       if (a.name != name) return;
       result = !option.values.empty();
-      for (const IPPValue& v : option.values)
+      for (const Value& v : option.values)
         if (!isSupportedValue(v, a)) result = false;
     });
     return result;
@@ -1086,9 +1106,9 @@ class IPPServer {
       return false;
     }
     if (!checkFormat(ctx)) return false;
-    const IPPGroup* options = ctx.request.group(IPPTag::Job);
+    const Group* options = ctx.request.group(IPPTag::Job);
     if (options == nullptr) return true;
-    for (const IPPAttribute& option : options->attributes)
+    for (const Attribute& option : options->attributes)
       if (!isSupportedOption(ctx, option)) ctx.unsupported.push_back(option);
     if (ctx.unsupported.empty()) return true;
     if (ctx.operation->getBool("ipp-attribute-fidelity")) {
@@ -1099,7 +1119,7 @@ class IPPServer {
     return true;
   }
 
-  IPPJob* newJob(Context& ctx) {
+  Job* newJob(Context& ctx) {
     if (jobs_.size() >= maxJobs_) {
       // replace the oldest job which is not active any more
       auto it = jobs_.begin();
@@ -1111,18 +1131,18 @@ class IPPServer {
       jobs_.erase(it);
     }
     jobs_.emplace_back();
-    IPPJob& job = jobs_.back();
+    Job& job = jobs_.back();
     job.id = nextJobId_;
     nextJobId_ = nextJobId_ == 0x7FFFFFFF ? 1 : nextJobId_ + 1;
     job.name = shortText(ctx.operation->getString("job-name"), "Untitled");
     job.user =
         shortText(ctx.operation->getString("requesting-user-name"), "anonymous");
     job.createdAt = job.lastActivity = uptime();
-    const IPPGroup* options = ctx.request.group(IPPTag::Job);
+    const Group* options = ctx.request.group(IPPTag::Job);
     if (options != nullptr) {
-      for (const IPPAttribute& option : options->attributes) {
+      for (const Attribute& option : options->attributes) {
         bool supported = true;
-        for (const IPPAttribute& a : ctx.unsupported)
+        for (const Attribute& a : ctx.unsupported)
           if (a.name == option.name) supported = false;
         if (supported) job.options.add(option);
       }
@@ -1131,14 +1151,14 @@ class IPPServer {
     return &job;
   }
 
-  void setDocument(const Context& ctx, IPPJob& job) {
+  void setDocument(const Context& ctx, Job& job) {
     job.documentName =
         shortText(ctx.operation->getString("document-name"), "");
     job.format = shortText(ctx.operation->getString("document-format"),
                            formats_.empty() ? "" : formats_[0].c_str());
   }
 
-  static void showJob(Context& ctx, const IPPJob& job) {
+  static void showJob(Context& ctx, const Job& job) {
     ctx.payload = Payload::Jobs;
     ctx.jobIds.assign(1, job.id);
     ctx.filter = Filter();
@@ -1156,7 +1176,7 @@ class IPPServer {
 
   void printJob(Context& ctx) {
     if (!checkJobRequest(ctx) || !checkIdle(ctx, 0)) return;
-    std::vector<uint8_t> buffer(TINYIPP_BUFFER_SIZE);
+    Vector<uint8_t> buffer(TINYIPP_BUFFER_SIZE);
     int len = ctx.body.readData(buffer.data(), buffer.size());
     if (len < 0) {
       ctx.lost = true;
@@ -1166,7 +1186,7 @@ class IPPServer {
       ctx.fail(IPPStatus::BadRequest, "No document");
       return;
     }
-    IPPJob* job = newJob(ctx);
+    Job* job = newJob(ctx);
     if (job == nullptr) return;
     if (receive(ctx, *job, buffer, len)) {
       finishJob(*job);
@@ -1176,7 +1196,7 @@ class IPPServer {
 
   void createJob(Context& ctx) {
     if (!checkJobRequest(ctx)) return;
-    IPPJob* job = newJob(ctx);
+    Job* job = newJob(ctx);
     if (job == nullptr) return;
     job->open = true;
     job->reason = "job-incoming";
@@ -1185,9 +1205,9 @@ class IPPServer {
   }
 
   void sendDocument(Context& ctx) {
-    IPPJob* job = requestedJob(ctx);
+    Job* job = requestedJob(ctx);
     if (job == nullptr) return;
-    const IPPAttribute* last = ctx.operation->find("last-document");
+    const Attribute* last = ctx.operation->find("last-document");
     if (last == nullptr || last->value().tag != IPPTag::Bool) {
       ctx.fail(IPPStatus::BadRequest, "Missing last-document");
       return;
@@ -1199,7 +1219,7 @@ class IPPServer {
     if (!checkFormat(ctx) || !checkIdle(ctx, job->id)) return;
     job->lastActivity = uptime();
 
-    std::vector<uint8_t> buffer(TINYIPP_BUFFER_SIZE);
+    Vector<uint8_t> buffer(TINYIPP_BUFFER_SIZE);
     int len = ctx.body.readData(buffer.data(), buffer.size());
     if (len < 0) {
       ctx.lost = true;
@@ -1222,7 +1242,7 @@ class IPPServer {
   }
 
   void closeJob(Context& ctx) {
-    IPPJob* job = requestedJob(ctx);
+    Job* job = requestedJob(ctx);
     if (job == nullptr) return;
     if (job->isFinal()) {
       ctx.fail(IPPStatus::NotPossible);
@@ -1233,7 +1253,7 @@ class IPPServer {
   }
 
   void cancelJob(Context& ctx) {
-    IPPJob* job = requestedJob(ctx);
+    Job* job = requestedJob(ctx);
     if (job == nullptr) return;
     if (!finalizeJob(job, IPPJobState::Canceled, "job-canceled-by-user"))
       ctx.fail(IPPStatus::NotPossible);
@@ -1241,11 +1261,11 @@ class IPPServer {
 
   void cancelMyJobs(Context& ctx) {
     String user = ctx.operation->getString("requesting-user-name");
-    const IPPAttribute* ids = ctx.operation->find("job-ids");
-    for (IPPJob& job : jobs_) {
+    const Attribute* ids = ctx.operation->find("job-ids");
+    for (Job& job : jobs_) {
       bool selected = ids == nullptr;
       if (ids != nullptr) {
-        for (const IPPValue& id : ids->values)
+        for (const Value& id : ids->values)
           if (id.asInt() == job.id) selected = true;
       }
       if (selected && job.user == user)
@@ -1254,7 +1274,7 @@ class IPPServer {
   }
 
   void getJobAttributes(Context& ctx) {
-    IPPJob* job = requestedJob(ctx);
+    Job* job = requestedJob(ctx);
     if (job == nullptr) return;
     requestedAttributes(ctx, "all");
     ctx.payload = Payload::Jobs;
@@ -1277,7 +1297,7 @@ class IPPServer {
       ctx.filter.names.push_back("job-uri");
     ctx.payload = Payload::Jobs;
 
-    auto check = [&](const IPPJob& job) {
+    auto check = [&](const Job& job) {
       if (job.isFinal() == completed && (!onlyMine || job.user == user) &&
           static_cast<int32_t>(ctx.jobIds.size()) < limit)
         ctx.jobIds.push_back(job.id);
@@ -1286,12 +1306,12 @@ class IPPServer {
       // newest first
       for (auto it = jobs_.rbegin(); it != jobs_.rend(); ++it) check(*it);
     } else {
-      for (const IPPJob& job : jobs_) check(job);
+      for (const Job& job : jobs_) check(job);
     }
   }
 
   /// Finds the job by job-id or job-uri
-  IPPJob* requestedJob(Context& ctx) {
+  Job* requestedJob(Context& ctx) {
     int32_t id = ctx.operation->getInt("job-id", 0);
     String uri = ctx.operation->getString("job-uri");
     if (uri.length() > 0) {
@@ -1301,7 +1321,7 @@ class IPPServer {
       ctx.fail(IPPStatus::BadRequest, "Missing job-id");
       return nullptr;
     }
-    IPPJob* result = job(id);
+    Job* result = job(id);
     if (result == nullptr) ctx.fail(IPPStatus::NotFound);
     return result;
   }
@@ -1309,7 +1329,7 @@ class IPPServer {
   // ---- processing of jobs
 
   /// Processes the document: the first bytes have already been read
-  bool receive(Context& ctx, IPPJob& job, std::vector<uint8_t>& buffer, int len) {
+  bool receive(Context& ctx, Job& job, Vector<uint8_t>& buffer, int len) {
     ippLogInfo("receiving job", job.name.c_str());
     setState(job, IPPJobState::Processing, "job-printing");
     if (job.isFinal()) {
@@ -1348,7 +1368,7 @@ class IPPServer {
     return true;
   }
 
-  bool deliver(IPPJob& job, const uint8_t* data, size_t len) {
+  bool deliver(Job& job, const uint8_t* data, size_t len) {
     if (onData_ && !onData_(job, data, len)) return false;
     if (output_ == nullptr) return true;
     uint32_t start = millis();
@@ -1368,7 +1388,7 @@ class IPPServer {
   }
 
   /// All documents were received
-  void finishJob(IPPJob& job) {
+  void finishJob(Job& job) {
     job.open = false;
     if (autoComplete_ || !job.started) {
       finalizeJob(&job, IPPJobState::Completed, "job-completed-successfully");
@@ -1377,26 +1397,26 @@ class IPPServer {
     }
   }
 
-  void endJob(IPPJob& job) {
+  void endJob(Job& job) {
     if (!job.started || job.ended) return;
     job.ended = true;
     if (onEnd_) onEnd_(job);
   }
 
-  bool finalizeJob(IPPJob* job, IPPJobState state, const char* reason) {
+  bool finalizeJob(Job* job, IPPJobState state, const char* reason) {
     if (job == nullptr || job->isFinal()) return false;
     setFinal(*job, state, reason);
     endJob(*job);
     return true;
   }
 
-  void setFinal(IPPJob& job, IPPJobState state, const char* reason) {
+  void setFinal(Job& job, IPPJobState state, const char* reason) {
     job.open = false;
     job.completedAt = uptime();
     setState(job, state, reason);
   }
 
-  void setState(IPPJob& job, IPPJobState state, const char* reason) {
+  void setState(Job& job, IPPJobState state, const char* reason) {
     job.state = state;
     job.reason = reason;
     if (state == IPPJobState::Processing && job.processingAt == 0)
@@ -1405,8 +1425,8 @@ class IPPServer {
     if (onState_) onState_(job);
   }
 
-  const IPPJob* processingJob(int32_t exceptId) const {
-    for (const IPPJob& job : jobs_)
+  const Job* processingJob(int32_t exceptId) const {
+    for (const Job& job : jobs_)
       if (job.state == IPPJobState::Processing && job.id != exceptId)
         return &job;
     return nullptr;
@@ -1414,7 +1434,7 @@ class IPPServer {
 
   int32_t queuedJobs() const {
     int32_t count = 0;
-    for (const IPPJob& job : jobs_)
+    for (const Job& job : jobs_)
       if (!job.isFinal()) count++;
     return count;
   }
@@ -1422,7 +1442,7 @@ class IPPServer {
   /// Finishes the jobs for which the client did not send (all) the documents
   void expireJobs() {
     uint32_t now = uptime();
-    for (IPPJob& job : jobs_) {
+    for (Job& job : jobs_) {
       if (!job.open || now - job.lastActivity < jobTimeout_) continue;
       if (job.documents > 0) {
         finishJob(job);
@@ -1435,9 +1455,9 @@ class IPPServer {
 
   /// The options are not needed any more: this limits the used memory
   void releaseJobs() {
-    for (IPPJob& job : jobs_)
+    for (Job& job : jobs_)
       if (job.isFinal() && !job.options.attributes.empty())
-        std::vector<IPPAttribute>().swap(job.options.attributes);
+        Vector<Attribute>().swap(job.options.attributes);
   }
 
   /// Seconds since the start, at least 1. Not affected by the millis() overflow.
@@ -1448,3 +1468,5 @@ class IPPServer {
     return static_cast<uint32_t>(uptimeMillis_ / 1000) + 1;
   }
 };
+
+using IPPServer = IPPServerT<>;

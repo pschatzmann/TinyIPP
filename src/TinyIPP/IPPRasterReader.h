@@ -8,7 +8,8 @@
 #include <string.h>
 
 #include <functional>
-#include <vector>
+
+#include "IPPAllocator.h"
 
 /// Meaning of the pixel values
 enum class IPPColorSpace : uint8_t {
@@ -74,8 +75,11 @@ struct IPPRasterPage {
  *   return raster.write(data, len);
  * });
  * @endcode
+ *
+ * @tparam Allocator for the lines: the default uses the PSRAM if possible
  */
-class IPPRasterReader {
+template <class Allocator = IPPAllocatorPSRAM<>>
+class IPPRasterReaderT {
  public:
   using PageCallback = std::function<bool(const IPPRasterPage& page)>;
   using LineCallback = std::function<bool(const IPPRasterPage& page,
@@ -111,7 +115,7 @@ class IPPRasterReader {
   bool end() {
     bool result = error_ == Error::None && state_ == State::PageHeader &&
                   filled_ == 0 && page_.number > 0;
-    std::vector<uint8_t>().swap(buffer_);
+    IPPVector<uint8_t, Allocator>().swap(buffer_);
     filled_ = 0;
     state_ = State::Idle;
     return result;
@@ -182,7 +186,7 @@ class IPPRasterReader {
   Error error_ = Error::None;
   bool isUrf_ = false;
   IPPRasterPage page_;
-  std::vector<uint8_t> buffer_;  // header or line
+  IPPVector<uint8_t, Allocator> buffer_;  // header or line
   size_t filled_ = 0;            // position in the buffer
   size_t needed_ = 0;            // end of the block that we read
   size_t runBytes_ = 0;          // size of the repeated pixels
@@ -367,3 +371,5 @@ class IPPRasterReader {
     expectHeader(State::PageHeader, isUrf_ ? urfHeaderSize : pwgHeaderSize);
   }
 };
+
+using IPPRasterReader = IPPRasterReaderT<>;

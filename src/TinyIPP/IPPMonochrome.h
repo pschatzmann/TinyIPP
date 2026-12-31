@@ -5,7 +5,6 @@
 #pragma once
 
 #include <functional>
-#include <vector>
 
 #include "IPPRasterReader.h"
 
@@ -16,8 +15,11 @@
  * The result has 1 bit per pixel: 1 is black and the highest bit is on the
  * left. The page is scaled down if it is wider than the device; the proportions
  * are kept. Only a few lines are kept in memory.
+ *
+ * @tparam Allocator for the lines: the default uses the PSRAM if possible
  */
-class IPPMonochrome {
+template <class Allocator = IPPAllocatorPSRAM<>>
+class IPPMonochromeT {
  public:
   using LineCallback =
       std::function<bool(uint32_t y, const uint8_t* bits, size_t bytes)>;
@@ -86,10 +88,10 @@ class IPPMonochrome {
 
   /// Releases the memory
   void end() {
-    std::vector<uint32_t>().swap(sums_);
-    std::vector<int16_t>().swap(errors_);
-    std::vector<int16_t>().swap(nextErrors_);
-    std::vector<uint8_t>().swap(bits_);
+    IPPVector<uint32_t, Allocator>().swap(sums_);
+    IPPVector<int16_t, Allocator>().swap(errors_);
+    IPPVector<int16_t, Allocator>().swap(nextErrors_);
+    IPPVector<uint8_t, Allocator>().swap(bits_);
   }
 
   /// Size of the converted page: available after begin()
@@ -112,10 +114,10 @@ class IPPMonochrome {
   uint32_t y_ = 0;       // next output line
   uint32_t source_ = 0;  // number of processed input lines
   uint32_t lines_ = 0;   // number of input lines in sums_
-  std::vector<uint32_t> sums_;
-  std::vector<int16_t> errors_;
-  std::vector<int16_t> nextErrors_;
-  std::vector<uint8_t> bits_;
+  IPPVector<uint32_t, Allocator> sums_;
+  IPPVector<int16_t, Allocator> errors_;
+  IPPVector<int16_t, Allocator> nextErrors_;
+  IPPVector<uint8_t, Allocator> bits_;
 
   /// First source pixel of the result pixel
   static uint32_t sourceStart(uint32_t pos, uint32_t from, uint32_t to) {
@@ -177,3 +179,5 @@ class IPPMonochrome {
     target = static_cast<int16_t>(sum);
   }
 };
+
+using IPPMonochrome = IPPMonochromeT<>;
