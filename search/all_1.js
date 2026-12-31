@@ -8,11 +8,9 @@ var searchData=
   ['beginjob_5',['beginJob',['../classIPPClient.html#adc3294bbe740ede5756ce981a1df4719',1,'IPPClient']]],
   ['bitsperpixel_6',['bitsPerPixel',['../structIPPRasterPage.html#a0054181f936ffbde640f63ab4ceb3285',1,'IPPRasterPage']]],
   ['black_7',['Black',['../IPPRasterReader_8h.html#aaccf30a3b644985e7a3bd2e7fd4a6147ae90dfb84e30edf611e326eeb04d680de',1,'IPPRasterReader.h']]],
-  ['black_20and_20white_8',['Black and White',['../md_docs_2Formats.html#autotoc_md25',1,'']]],
-  ['body_9',['Body',['../classIPPHttpInput.html#adb5cd869f01518d31bd0cd0251871880',1,'IPPHttpInput']]],
-  ['bool_10',['Bool',['../IPPTypes_8h.html#a3bd8a7021f523e40e93b2f9e98c19b62ac26f15e86e3de4c398a8273272aba034',1,'IPPTypes.h']]],
-  ['boolean_11',['boolean',['../classIPPAttribute.html#a046c3611cac3d77032d5facdbbede092',1,'IPPAttribute::boolean()'],['../classIPPValue.html#af3e435ee01f363648ab6876570691342',1,'IPPValue::boolean()']]],
-  ['build_20and_20tests_12',['Desktop Build and Tests',['../md_docs_2Desktop.html',1,'']]],
-  ['busy_13',['Busy',['../IPPTypes_8h.html#ad56878d65abfb0eaa27539c1087a1a4bad8a942ef2b04672adfafef0ad817a407',1,'IPPTypes.h']]],
-  ['bytesperline_14',['bytesPerLine',['../structIPPRasterPage.html#a6117602da5f44fd3f5614a932ea1615f',1,'IPPRasterPage']]]
+  ['body_8',['Body',['../classIPPHttpInput.html#adb5cd869f01518d31bd0cd0251871880',1,'IPPHttpInput']]],
+  ['bool_9',['Bool',['../IPPTypes_8h.html#a3bd8a7021f523e40e93b2f9e98c19b62ac26f15e86e3de4c398a8273272aba034',1,'IPPTypes.h']]],
+  ['boolean_10',['boolean',['../classIPPValue.html#af3e435ee01f363648ab6876570691342',1,'IPPValue::boolean()'],['../classIPPAttribute.html#a046c3611cac3d77032d5facdbbede092',1,'IPPAttribute::boolean()']]],
+  ['busy_11',['Busy',['../IPPTypes_8h.html#ad56878d65abfb0eaa27539c1087a1a4bad8a942ef2b04672adfafef0ad817a407',1,'IPPTypes.h']]],
+  ['bytesperline_12',['bytesPerLine',['../structIPPRasterPage.html#a6117602da5f44fd3f5614a932ea1615f',1,'IPPRasterPage']]]
 ];

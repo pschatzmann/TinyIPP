@@ -3,7 +3,7 @@ var indexSectionsWithContent =
   0: "abcdefghijklmnopqrstuvwxy~",
   1: "ahim",
   2: "it",
-  3: "cdfinrst",
+  3: "irt",
   4: "abcdefghijklmnoprstuvw~",
   5: "abcdefghijklmnopqrstuvwxy",
   6: "cjlpt",
@@ -11,7 +11,7 @@ var indexSectionsWithContent =
   8: "abcdefghijklmnoprstuvw",
   9: "i",
   10: "t",
-  11: "abcdflnst"
+  11: "t"
 };
 
 var indexSectionNames =

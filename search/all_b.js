@@ -5,10 +5,8 @@ var searchData=
   ['lengthat_2',['lengthAt',['../classIPPValue.html#afe4ec6594f6c8f56d16a6cc9ed7f56e7',1,'IPPValue']]],
   ['level_3',['Level',['../classIPPLogger.html#adaf984f7f09cc2807a5dc3ca8180c8d8',1,'IPPLogger']]],
   ['library_4',['Why a new Library?',['../index.html#autotoc_md3',1,'']]],
-  ['limitations_5',['limitations',['../md_docs_2Design.html',1,'Design and Limitations'],['../md_docs_2Design.html#autotoc_md17',1,'Limitations']]],
-  ['linecallback_6',['linecallback',['../classIPPMonochrome.html#a3a226b6a243cef89b0647ea8101286d6',1,'IPPMonochrome::LineCallback'],['../classIPPRasterReader.html#abc1d99b547061e7c6167ba595217918f',1,'IPPRasterReader::LineCallback']]],
-  ['location_7',['location',['../structIPPPrinterInfo.html#a85df067f5c3996e43b3a11af73836394',1,'IPPPrinterInfo']]],
-  ['log_8',['log',['../classIPPLogger.html#a11c719e466ef9601001329f21a7c9792',1,'IPPLogger']]],
-  ['logging_9',['Logging',['../md_docs_2Design.html#autotoc_md15',1,'']]],
-  ['loop_10',['loop',['../classIPPServer.html#a71e356467dd257a3870daa70589e7a02',1,'IPPServer']]]
+  ['linecallback_5',['linecallback',['../classIPPMonochrome.html#a3a226b6a243cef89b0647ea8101286d6',1,'IPPMonochrome::LineCallback'],['../classIPPRasterReader.html#abc1d99b547061e7c6167ba595217918f',1,'IPPRasterReader::LineCallback']]],
+  ['location_6',['location',['../structIPPPrinterInfo.html#a85df067f5c3996e43b3a11af73836394',1,'IPPPrinterInfo']]],
+  ['log_7',['log',['../classIPPLogger.html#a11c719e466ef9601001329f21a7c9792',1,'IPPLogger']]],
+  ['loop_8',['loop',['../classIPPServer.html#a71e356467dd257a3870daa70589e7a02',1,'IPPServer']]]
 ];

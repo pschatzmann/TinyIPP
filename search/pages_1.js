@@ -1,4 +1,0 @@
-var searchData=
-[
-  ['build_20and_20tests_0',['Desktop Build and Tests',['../md_docs_2Desktop.html',1,'']]]
-];

@@ -6,7 +6,5 @@ var searchData=
   ['finish_3',['finish',['../classIPPHttpOutput.html#aefca2c30dd65eff46eed0c7bd45dc0ec',1,'IPPHttpOutput']]],
   ['forbidden_4',['Forbidden',['../IPPTypes_8h.html#ad56878d65abfb0eaa27539c1087a1a4ba722969577a96ca3953e84e3d949dee81',1,'IPPTypes.h']]],
   ['format_5',['format',['../structIPPJob.html#a71b02f974cc551b0b68951b81f3af041',1,'IPPJob']]],
-  ['formats_6',['formats',['../md_docs_2Formats.html',1,'Document Formats'],['../structIPPPrinterInfo.html#a5edc9ce1df4a7b5edeb019fd0d1ee3dd',1,'IPPPrinterInfo::formats']]],
-  ['formats_2emd_7',['Formats.md',['../Formats_8md.html',1,'']]],
-  ['from_20a_20computer_8',['Printing from a Computer',['../md_docs_2Server.html#autotoc_md37',1,'']]]
+  ['formats_6',['formats',['../structIPPPrinterInfo.html#a5edc9ce1df4a7b5edeb019fd0d1ee3dd',1,'IPPPrinterInfo']]]
 ];

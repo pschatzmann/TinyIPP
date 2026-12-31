@@ -98,7 +98,7 @@ Overview</h1>
 <div class="line">printer.begin(<span class="stringliteral">&quot;ipp://192.168.1.20/ipp/print&quot;</span>);</div>
 <div class="line">printer.print(<span class="stringliteral">&quot;Hello World\f&quot;</span>, <a class="code hl_variable" href="namespaceIPPFormat.html#a7f439d88f8245ea7daac0d063db683d2">IPPFormat::Text</a>);</div>
 <div class="ttc" id="aclassIPPClient_html"><div class="ttname"><a href="classIPPClient.html">IPPClient</a></div><div class="ttdoc">Prints on network printers and on CUPS queues.</div><div class="ttdef"><b>Definition</b> IPPClient.h:152</div></div>
-<div class="ttc" id="anamespaceIPPFormat_html_a7f439d88f8245ea7daac0d063db683d2"><div class="ttname"><a href="namespaceIPPFormat.html#a7f439d88f8245ea7daac0d063db683d2">IPPFormat::Text</a></div><div class="ttdeci">constexpr const char * Text</div><div class="ttdef"><b>Definition</b> IPPTypes.h:21</div></div>
+<div class="ttc" id="anamespaceIPPFormat_html_a7f439d88f8245ea7daac0d063db683d2"><div class="ttname"><a href="namespaceIPPFormat.html#a7f439d88f8245ea7daac0d063db683d2">IPPFormat::Text</a></div><div class="ttdeci">constexpr const char * Text</div><div class="ttdef"><b>Definition</b> IPPTypes.h:22</div></div>
 </div><!-- fragment --><h2><a class="anchor" id="autotoc_md2"></a>
 Usage Scenarios</h2>
 <p>Server:</p>
@@ -126,16 +126,16 @@ Why a new Library?</h2>
 <li><b>Tested on the desktop</b>, also against the IPP tools of CUPS</li>
 </ul>
 <p>To make your printer show up in the print dialogs, combine it with <a href="https://github.com/pschatzmann/TinyMDNS">TinyMDNS</a>: it announces the printer on any network, see the <a href="examples/PrintServerMDNS/PrintServerMDNS.ino">PrintServerMDNS</a> example.</p>
-<p>The library transports documents in the <a class="el" href="md_docs_2Formats.html">formats</a> which you offer (e.g. text, PDF, JPEG). For devices which print dots it can also decode raster pages line by line and convert them to black and white: so a small thermal printer can print from any application.</p>
+<p>The library transports documents in the <a href="https://github.com/pschatzmann/TinyIPP/wiki/Document-formats">formats</a> which you offer (e.g. text, PDF, JPEG). For devices which print dots it can also decode raster pages line by line and convert them to black and white: so a small thermal printer can print from any application.</p>
 <h1><a class="anchor" id="autotoc_md4"></a>
 Documentation</h1>
 <ul>
-<li><a class="el" href="md_docs_2Server.html">Server</a></li>
-<li><a class="el" href="md_docs_2Client.html">Client</a></li>
-<li><a class="el" href="md_docs_2Formats.html">Document Formats</a>: which formats exist and how to print anything with raster pages</li>
-<li><a class="el" href="md_docs_2Networking.html">Networking</a>: WiFi, Ethernet, TLS, mDNS</li>
-<li><a class="el" href="md_docs_2Desktop.html">Desktop Build and Tests</a></li>
-<li><a class="el" href="md_docs_2Design.html">Design and Limitations</a></li>
+<li><a href="https://github.com/pschatzmann/TinyIPP/wiki/Server">Server</a></li>
+<li><a href="https://github.com/pschatzmann/TinyIPP/wiki/Client">Client</a></li>
+<li><a href="https://github.com/pschatzmann/TinyIPP/wiki/Document-formats">Document Formats</a>: which formats exist and how to print anything with raster pages</li>
+<li><a href="https://github.com/pschatzmann/TinyIPP/wiki/Networking">Networking</a>: WiFi, Ethernet, TLS, mDNS</li>
+<li><a href="https://github.com/pschatzmann/TinyIPP/wiki/Desktop-build">Desktop Build and Tests</a></li>
+<li><a href="https://github.com/pschatzmann/TinyIPP/wiki/Design">Design and Limitations</a></li>
 <li>[Examples](examples)</li>
 <li><a href="https://pschatzmann.github.io/TinyIPP/annotated.html">Class Documentation</a></li>
 </ul>
