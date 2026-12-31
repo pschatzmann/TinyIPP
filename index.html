@@ -77,42 +77,21 @@ $(function() {
 <h1><a class="anchor" id="autotoc_md1"></a>
 Overview</h1>
 <p>A header-only <b>IPP (Internet Printing Protocol) server and client</b> for Arduino. The server turns your microcontroller into a network printer; the client prints on network printers and CUPS queues.</p>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;WiFi.h&gt;</span></div>
-<div class="line"><span class="preprocessor">#include &lt;<a class="code" href="TinyIPP_8h.html">TinyIPP.h</a>&gt;</span></div>
-<div class="line"> </div>
-<div class="line">WiFiServer tcp(631);  <span class="comment">// or EthernetServer</span></div>
-<div class="line"><a class="code hl_class" href="classIPPServerT.html">IPPServer</a> printer(<span class="stringliteral">&quot;My Printer&quot;</span>);</div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">void</span> setup() {</div>
-<div class="line">  <span class="comment">// ... connect to the network</span></div>
-<div class="line">  printer.setOutput(Serial1);  <span class="comment">// e.g. a thermal printer</span></div>
-<div class="line">  printer.begin(tcp);</div>
-<div class="line">}</div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">void</span> loop() { printer.loop(); }</div>
-<div class="ttc" id="aTinyIPP_8h_html"><div class="ttname"><a href="TinyIPP_8h.html">TinyIPP.h</a></div><div class="ttdoc">IPP (Internet Printing Protocol) server and client for Arduino.</div></div>
-<div class="ttc" id="aclassIPPServerT_html"><div class="ttname"><a href="classIPPServerT.html">IPPServerT</a></div><div class="ttdoc">A network printer: receives print jobs and passes the documents to a Print or to callbacks.</div><div class="ttdef"><b>Definition</b> IPPServer.h:47</div></div>
-</div><!-- fragment --><div class="fragment"><div class="line">WiFiClient tcp;  <span class="comment">// or EthernetClient</span></div>
-<div class="line"><a class="code hl_class" href="classIPPClientT.html">IPPClient</a> printer(tcp);</div>
-<div class="line"> </div>
-<div class="line">printer.begin(<span class="stringliteral">&quot;ipp://192.168.1.20/ipp/print&quot;</span>);</div>
-<div class="line">printer.print(<span class="stringliteral">&quot;Hello World\f&quot;</span>, <a class="code hl_variable" href="namespaceIPPFormat.html#a7f439d88f8245ea7daac0d063db683d2">IPPFormat::Text</a>);</div>
-<div class="ttc" id="aclassIPPClientT_html"><div class="ttname"><a href="classIPPClientT.html">IPPClientT</a></div><div class="ttdoc">Prints on network printers and on CUPS queues.</div><div class="ttdef"><b>Definition</b> IPPClient.h:155</div></div>
-<div class="ttc" id="anamespaceIPPFormat_html_a7f439d88f8245ea7daac0d063db683d2"><div class="ttname"><a href="namespaceIPPFormat.html#a7f439d88f8245ea7daac0d063db683d2">IPPFormat::Text</a></div><div class="ttdeci">constexpr const char * Text</div><div class="ttdef"><b>Definition</b> IPPTypes.h:22</div></div>
-</div><!-- fragment --><h2><a class="anchor" id="autotoc_md2"></a>
+<h2><a class="anchor" id="autotoc_md2"></a>
 Usage Scenarios</h2>
 <p>Server:</p>
 <ul>
 <li>Put an old serial, USB or parallel printer on the network</li>
 <li>Print to receipt, label or thermal printers from any computer</li>
 <li>Drive plotters, displays or e-paper with "printed" content</li>
-<li>Receive documents and store them on an SD card, or forward them</li>
+<li>Store each printed document as PDF file on an SD card, or forward it</li>
 <li>Simulate a printer to test other software</li>
 </ul>
 <p>Client:</p>
 <ul>
 <li>Print sensor reports, logs or alarms without a PC</li>
 <li>Print labels, tickets or receipts at the press of a button</li>
+<li>Create and print PDF documents with text, graphics and images</li>
 <li>Monitor the state of printers and their jobs</li>
 </ul>
 <h2><a class="anchor" id="autotoc_md3"></a>
@@ -128,15 +107,11 @@ Why a new Library?</h2>
 </ul>
 <p>To make your printer show up in the print dialogs, combine it with <a href="https://github.com/pschatzmann/TinyMDNS">TinyMDNS</a>: it announces the printer on any network, see the <a href="examples/PrintServerMDNS/PrintServerMDNS.ino">PrintServerMDNS</a> example.</p>
 <p>The library transports documents in the <a href="https://github.com/pschatzmann/TinyIPP/wiki/Document-formats">formats</a> which you offer (e.g. text, PDF, JPEG). For devices which print dots it can also decode raster pages line by line and convert them to black and white: so a small thermal printer can print from any application.</p>
+<p>With <a href="https://github.com/pschatzmann/TinyPDF">TinyPDF</a> you can create PDF documents: see the <a href="examples/PrintClientPDF/PrintClientPDF.ino">PrintClientPDF</a> and <a href="examples/PrintServerPDF/PrintServerPDF.ino">PrintServerPDF</a> examples.</p>
 <h1><a class="anchor" id="autotoc_md4"></a>
 Documentation</h1>
 <ul>
-<li><a href="https://github.com/pschatzmann/TinyIPP/wiki/Server">Server</a></li>
-<li><a href="https://github.com/pschatzmann/TinyIPP/wiki/Client">Client</a></li>
-<li><a href="https://github.com/pschatzmann/TinyIPP/wiki/Document-formats">Document Formats</a>: which formats exist and how to print anything with raster pages</li>
-<li><a href="https://github.com/pschatzmann/TinyIPP/wiki/Networking">Networking</a>: WiFi, Ethernet, TLS, mDNS</li>
-<li><a href="https://github.com/pschatzmann/TinyIPP/wiki/Desktop-build">Desktop Build and Tests</a></li>
-<li><a href="https://github.com/pschatzmann/TinyIPP/wiki/Design">Design and Limitations</a></li>
+<li><a href="https://github.com/pschatzmann/TinyIPP/wiki">Wiki</a>: <a href="https://github.com/pschatzmann/TinyIPP/wiki/Server">Server</a>, <a href="https://github.com/pschatzmann/TinyIPP/wiki/Client">Client</a>, <a href="https://github.com/pschatzmann/TinyIPP/wiki/Document-formats">Document Formats</a>, <a href="https://github.com/pschatzmann/TinyIPP/wiki/Networking">Networking</a>, <a href="https://github.com/pschatzmann/TinyIPP/wiki/Desktop-build">Desktop Build</a>, <a href="https://github.com/pschatzmann/TinyIPP/wiki/Design">Design</a></li>
 <li>[Examples](examples)</li>
 <li><a href="https://pschatzmann.github.io/TinyIPP/annotated.html">Class Documentation</a></li>
 </ul>
@@ -145,7 +120,10 @@ Installation in Arduino</h1>
 <p>You can download the library as zip and call include Library -&gt; zip library. Or you can git clone this project into the Arduino libraries folder e.g. with</p>
 <div class="fragment"><div class="line">cd  ~/Documents/Arduino/libraries</div>
 <div class="line">git clone https://github.com/pschatzmann/TinyIPP.git</div>
-</div><!-- fragment --><p>I recommend to use git because you can easily update to the latest version just by executing the <code>git pull</code> command in the project folder. </p>
+<div class="line">git clone https://github.com/pschatzmann/TinyPDF.git   # optional: PDF documents</div>
+<div class="line">git clone https://github.com/pschatzmann/TinyMDNS.git  # optional: announce the printer</div>
+</div><!-- fragment --><p>TinyPDF is only needed if you create PDF documents or if you include <code><a class="el" href="TinyIPPPDF_8h.html" title="Optional: PDF documents. Needs https://github.com/pschatzmann/TinyPDF.">TinyIPPPDF.h</a></code>, TinyMDNS only for the PrintServerMDNS example.</p>
+<p>I recommend to use git because you can easily update to the latest version just by executing the <code>git pull</code> command in the project folders. </p>
 </div></div><!-- PageDoc -->
 </div><!-- contents -->
 <!-- start footer part -->

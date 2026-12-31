@@ -158,6 +158,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a76df06af796011512191d0c7dc3e5aa1" id="r_a76df06af796011512191d0c7dc3e5aa1"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIPPClientT.html#a76df06af796011512191d0c7dc3e5aa1">endJob</a> ()</td></tr>
 <tr class="memdesc:a76df06af796011512191d0c7dc3e5aa1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ends the document. Returns the job id or -1 on error.  <br /></td></tr>
 <tr class="separator:a76df06af796011512191d0c7dc3e5aa1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a25032f427d1fb437492e58a2f23561d4" id="r_a25032f427d1fb437492e58a2f23561d4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIPPClientT.html#a25032f427d1fb437492e58a2f23561d4">abortJob</a> ()</td></tr>
+<tr class="separator:a25032f427d1fb437492e58a2f23561d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae0cd53336932a06a28df4297ae12f47e" id="r_ae0cd53336932a06a28df4297ae12f47e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIPPClientT.html#ae0cd53336932a06a28df4297ae12f47e">validateJob</a> (const char *format, const <a class="el" href="structIPPJobOptions.html">IPPJobOptions</a> &amp;options=<a class="el" href="structIPPJobOptions.html">IPPJobOptions</a>())</td></tr>
 <tr class="memdesc:ae0cd53336932a06a28df4297ae12f47e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if the printer would accept the job, without printing.  <br /></td></tr>
 <tr class="separator:ae0cd53336932a06a28df4297ae12f47e"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -313,6 +315,34 @@ template&lt;class Allocator  = IPPAllocatorPSRAM&lt;&gt;&gt; </div>
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
+<a id="a25032f427d1fb437492e58a2f23561d4" name="a25032f427d1fb437492e58a2f23561d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25032f427d1fb437492e58a2f23561d4">&#9670;&#160;</a></span>abortJob()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Allocator  = IPPAllocatorPSRAM&lt;&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classIPPClientT.html">IPPClientT</a>&lt; Allocator &gt;::abortJob </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Closes the connection instead of <a class="el" href="classIPPClientT.html#a76df06af796011512191d0c7dc3e5aa1" title="Ends the document. Returns the job id or -1 on error.">endJob()</a>, so that the printer gets an incomplete request: e.g. if the document could not be created </p>
+
+</div>
+</div>
 <a id="a15fb4222d58597e7d29836a3563d1744" name="a15fb4222d58597e7d29836a3563d1744"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a15fb4222d58597e7d29836a3563d1744">&#9670;&#160;</a></span>begin() <span class="overload">[1/2]</span></h2>
 

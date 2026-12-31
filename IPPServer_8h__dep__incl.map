@@ -1,5 +1,9 @@
 <map id="src/TinyIPP/IPPServer.h" name="src/TinyIPP/IPPServer.h">
-<area shape="rect" id="Node000001" title="IPP print server." alt="" coords="5,5,175,33"/>
-<area shape="rect" id="Node000002" href="$TinyIPP_8h.html" title="IPP (Internet Printing Protocol) server and client for Arduino." alt="" coords="39,81,141,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,47,92,82,88,80,88,51"/>
+<area shape="rect" id="Node000001" title="IPP print server." alt="" coords="56,5,225,33"/>
+<area shape="rect" id="Node000002" href="$TinyIPP_8h.html" title="IPP (Internet Printing Protocol) server and client for Arduino." alt="" coords="5,81,108,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,46,73,82,69,79,116,41"/>
+<area shape="rect" id="Node000003" href="$IPPPDFStore_8h.html" title="Stores the print jobs of a server as PDF files." alt="" coords="132,81,320,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="168,41,213,80,208,81,167,46"/>
+<area shape="rect" id="Node000004" href="$TinyIPPPDF_8h.html" title="Optional: PDF documents. Needs https://github.com/pschatzmann/TinyPDF." alt="" coords="162,157,290,184"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="228,123,228,158,224,155,224,126"/>
 </map>

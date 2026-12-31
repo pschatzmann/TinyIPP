@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['abortjob_0',['abortJob',['../classIPPServerT.html#ac1fe5f58251091bb31a58ff839c3e145',1,'IPPServerT']]],
+  ['abortjob_0',['abortjob',['../classIPPServerT.html#ac1fe5f58251091bb31a58ff839c3e145',1,'IPPServerT::abortJob()'],['../classIPPClientT.html#a25032f427d1fb437492e58a2f23561d4',1,'IPPClientT::abortJob()']]],
   ['accept_1',['accept',['../classIPPNetwork.html#ac7d69410086e17d4b5dc3fda29de6205',1,'IPPNetwork::accept()'],['../classIPPNetworkT.html#a8488303e253a09a755fe81df627e879c',1,'IPPNetworkT::accept()']]],
   ['add_2',['add',['../classIPPAttributeT.html#a9e0988614a1daeec42ecd11700a0d1a9',1,'IPPAttributeT::add()'],['../structIPPGroupT.html#ac6fc1f86ac4796b29a4784fb72a10163',1,'IPPGroupT::add()']]],
   ['addgroup_3',['addGroup',['../structIPPMessageT.html#a5529c1ced0395dd3cf75fbc78a675962',1,'IPPMessageT']]],

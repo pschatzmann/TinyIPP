@@ -87,44 +87,49 @@ $(function() {
 <code>#include &lt;Client.h&gt;</code><br />
 <code>#include &lt;string.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="IPPCodec_8h_source.html">IPPCodec.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="IPPLogger_8h_source.html">IPPLogger.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for IPPHttp.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="IPPHttp_8h__incl.png" border="0" usemap="#asrc_2TinyIPP_2IPPHttp_8h" alt=""/></div>
 <map name="asrc_2TinyIPP_2IPPHttp_8h" id="asrc_2TinyIPP_2IPPHttp_8h">
-<area shape="rect" title="The part of HTTP/1.1 which is needed to transport IPP." alt="" coords="192,5,348,33"/>
-<area shape="rect" title=" " alt="" coords="552,308,636,336"/>
-<area shape="poly" title=" " alt="" coords="304,31,365,59,440,101,478,128,515,159,548,193,576,231,589,262,594,294,590,291,584,263,572,234,544,196,511,163,475,132,437,106,363,64,304,36"/>
-<area shape="rect" title=" " alt="" coords="181,81,252,109"/>
-<area shape="poly" title=" " alt="" coords="262,31,237,70,233,67,259,36"/>
-<area shape="rect" title=" " alt="" coords="60,232,130,260"/>
-<area shape="poly" title=" " alt="" coords="236,35,203,55,170,83,147,116,128,152,104,218,99,216,123,150,142,113,167,79,200,51,239,32"/>
-<area shape="rect" href="IPPCodec_8h.html" title="Binary encoding and decoding of IPP messages (RFC 8010)" alt="" coords="276,81,370,109"/>
-<area shape="poly" title=" " alt="" coords="280,31,307,68,302,68,279,36"/>
-<area shape="rect" href="IPPMessage_8h.html" title="Values, attributes and messages of IPP." alt="" coords="268,157,379,184"/>
-<area shape="poly" title=" " alt="" coords="325,107,326,142,321,140,322,111"/>
-<area shape="poly" title=" " alt="" coords="338,182,384,219,442,258,491,281,540,303,535,302,488,286,439,262,381,223,337,188"/>
-<area shape="poly" title=" " alt="" coords="281,187,146,231,144,226,284,183"/>
-<area shape="rect" title=" " alt="" coords="452,232,562,260"/>
-<area shape="poly" title=" " alt="" coords="356,182,463,226,458,227,356,188"/>
-<area shape="rect" href="IPPAllocator_8h.html" title="Allocator which uses the PSRAM if it is available." alt="" coords="268,232,378,260"/>
-<area shape="poly" title=" " alt="" coords="325,183,325,218,321,215,322,187"/>
-<area shape="rect" href="IPPTypes_8h.html" title="Constants of the Internet Printing Protocol (RFC 8010, RFC 8011, PWG 5100.x)" alt="" coords="154,232,244,260"/>
-<area shape="poly" title=" " alt="" coords="303,184,236,226,233,222,299,186"/>
-<area shape="poly" title=" " alt="" coords="372,258,540,305,535,306,371,263"/>
-<area shape="rect" title=" " alt="" coords="100,308,173,336"/>
-<area shape="poly" title=" " alt="" coords="292,260,184,305,183,300,287,261"/>
-<area shape="rect" title=" " alt="" coords="5,308,76,336"/>
-<area shape="poly" title=" " alt="" coords="272,263,92,310,90,304,271,258"/>
-<area shape="rect" title=" " alt="" coords="198,308,267,336"/>
-<area shape="poly" title=" " alt="" coords="309,260,262,300,259,296,304,261"/>
-<area shape="rect" title=" " alt="" coords="292,308,368,336"/>
-<area shape="poly" title=" " alt="" coords="326,259,329,294,325,291,323,263"/>
-<area shape="rect" title=" " alt="" coords="392,308,441,336"/>
-<area shape="poly" title=" " alt="" coords="341,258,391,299,386,298,339,263"/>
-<area shape="rect" title=" " alt="" coords="465,308,528,336"/>
-<area shape="poly" title=" " alt="" coords="355,258,455,302,449,302,354,263"/>
-<area shape="poly" title=" " alt="" coords="172,263,83,304,81,299,170,258"/>
+<area shape="rect" title="The part of HTTP/1.1 which is needed to transport IPP." alt="" coords="74,5,230,33"/>
+<area shape="rect" title=" " alt="" coords="181,384,265,411"/>
+<area shape="poly" title=" " alt="" coords="104,36,67,55,49,67,33,83,18,104,11,122,8,169,8,247,12,274,24,298,41,318,63,336,115,363,169,383,164,384,113,368,60,340,38,322,19,301,7,276,3,248,3,169,6,121,14,101,29,79,45,63,64,50,107,31"/>
+<area shape="rect" title=" " alt="" coords="43,81,115,109"/>
+<area shape="poly" title=" " alt="" coords="138,36,105,71,100,68,140,31"/>
+<area shape="rect" title=" " alt="" coords="44,232,114,260"/>
+<area shape="poly" title=" " alt="" coords="150,31,129,109,91,219,86,217,124,108,148,36"/>
+<area shape="rect" href="IPPCodec_8h.html" title="Binary encoding and decoding of IPP messages (RFC 8010)" alt="" coords="195,81,288,109"/>
+<area shape="poly" title=" " alt="" coords="168,31,217,70,211,72,168,36"/>
+<area shape="rect" href="IPPLogger_8h.html" title="Optional logging of the library." alt="" coords="785,308,882,336"/>
+<area shape="poly" title=" " alt="" coords="185,31,301,79,582,203,794,301,789,301,580,208,299,83,186,36"/>
+<area shape="rect" href="IPPMessage_8h.html" title="Values, attributes and messages of IPP." alt="" coords="190,157,301,184"/>
+<area shape="poly" title=" " alt="" coords="243,107,247,142,241,140,241,112"/>
+<area shape="poly" title=" " alt="" coords="220,187,198,207,179,234,169,261,166,283,170,306,179,335,188,354,201,373,196,371,183,356,174,337,165,308,161,283,163,259,174,231,195,203,224,183"/>
+<area shape="poly" title=" " alt="" coords="214,187,124,228,121,223,217,183"/>
+<area shape="rect" title=" " alt="" coords="188,232,298,260"/>
+<area shape="poly" title=" " alt="" coords="246,183,246,218,241,216,244,187"/>
+<area shape="rect" href="IPPAllocator_8h.html" title="Allocator which uses the PSRAM if it is available." alt="" coords="436,232,546,260"/>
+<area shape="poly" title=" " alt="" coords="289,182,435,226,430,229,289,188"/>
+<area shape="rect" href="IPPTypes_8h.html" title="Constants of the Internet Printing Protocol (RFC 8010, RFC 8011, PWG 5100.x)" alt="" coords="322,232,412,260"/>
+<area shape="poly" title=" " alt="" coords="267,182,335,224,330,225,267,188"/>
+<area shape="poly" title=" " alt="" coords="436,261,382,282,323,310,281,341,246,374,243,370,277,337,320,306,380,277,441,260"/>
+<area shape="rect" title=" " alt="" coords="333,308,406,336"/>
+<area shape="poly" title=" " alt="" coords="472,260,405,302,403,297,467,262"/>
+<area shape="rect" title=" " alt="" coords="188,308,258,336"/>
+<area shape="poly" title=" " alt="" coords="440,262,273,309,272,304,445,260"/>
+<area shape="rect" title=" " alt="" coords="431,308,500,336"/>
+<area shape="poly" title=" " alt="" coords="488,259,477,295,473,291,484,262"/>
+<area shape="rect" title=" " alt="" coords="525,308,601,336"/>
+<area shape="poly" title=" " alt="" coords="505,258,542,297,537,296,503,263"/>
+<area shape="rect" title=" " alt="" coords="625,308,674,336"/>
+<area shape="poly" title=" " alt="" coords="520,258,614,303,609,303,519,263"/>
+<area shape="rect" title=" " alt="" coords="698,308,761,336"/>
+<area shape="poly" title=" " alt="" coords="534,258,686,306,681,307,533,263"/>
+<area shape="poly" title=" " alt="" coords="546,257,773,306,767,307,546,262"/>
+<area shape="poly" title=" " alt="" coords="787,333,773,338,497,374,280,394,280,389,496,368,772,333,782,334"/>
+<area shape="poly" title=" " alt="" coords="344,259,263,303,261,298,339,262"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
@@ -134,12 +139,16 @@ This graph shows which files directly or indirectly include this file:</div>
 <map name="asrc_2TinyIPP_2IPPHttp_8hdep" id="asrc_2TinyIPP_2IPPHttp_8hdep">
 <area shape="rect" title="The part of HTTP/1.1 which is needed to transport IPP." alt="" coords="106,5,263,33"/>
 <area shape="rect" href="IPPClient_8h.html" title="IPP print client." alt="" coords="5,81,172,109"/>
-<area shape="poly" title=" " alt="" coords="153,45,107,83,104,79,157,41"/>
+<area shape="poly" title=" " alt="" coords="154,45,107,82,104,79,157,41"/>
 <area shape="rect" href="IPPServer_8h.html" title="IPP print server." alt="" coords="196,81,365,109"/>
-<area shape="poly" title=" " alt="" coords="214,40,266,80,261,81,213,45"/>
-<area shape="rect" href="TinyIPP_8h.html" title="IPP (Internet Printing Protocol) server and client for Arduino." alt="" coords="133,157,236,184"/>
-<area shape="poly" title=" " alt="" coords="119,116,170,156,165,157,117,121"/>
-<area shape="poly" title=" " alt="" coords="254,118,203,159,200,154,249,119"/>
+<area shape="poly" title=" " alt="" coords="214,40,266,80,261,81,214,45"/>
+<area shape="rect" href="TinyIPP_8h.html" title="IPP (Internet Printing Protocol) server and client for Arduino." alt="" coords="49,157,152,184"/>
+<area shape="poly" title=" " alt="" coords="94,122,101,157,96,156,92,127"/>
+<area shape="poly" title=" " alt="" coords="233,117,134,159,131,154,236,113"/>
+<area shape="rect" href="IPPPDFStore_8h.html" title="Stores the print jobs of a server as PDF files." alt="" coords="187,157,374,184"/>
+<area shape="poly" title=" " alt="" coords="282,122,283,158,278,155,279,127"/>
+<area shape="rect" href="TinyIPPPDF_8h.html" title="Optional: PDF documents. Needs https://github.com/pschatzmann/TinyPDF." alt="" coords="216,232,345,260"/>
+<area shape="poly" title=" " alt="" coords="282,198,283,233,278,230,279,202"/>
 </map>
 </div>
 </div>

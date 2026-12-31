@@ -114,10 +114,16 @@ Static Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Writes log messages to a Print. Nothing is logged before <a class="el" href="classIPPLogger.html#acfef80e9e288051b89bccb0b1891d971">begin()</a>. </p>
+<ul>
+<li>Error: something has failed, e.g. a job was aborted or a connection was lost</li>
+<li>Warn: the server has rejected the request of a client</li>
+<li>Info: progress of the jobs</li>
+<li>Debug: connections and requests</li>
+</ul>
 <div class="fragment"><div class="line"><a class="code hl_function" href="classIPPLogger.html#a522ce5999d49613f739df732ab664ce8">IPPLogger::instance</a>().<a class="code hl_function" href="classIPPLogger.html#acfef80e9e288051b89bccb0b1891d971">begin</a>(Serial, <a class="code hl_enumvalue" href="classIPPLogger.html#adaf984f7f09cc2807a5dc3ca8180c8d8a24495b3e29ec0d0fe1694c95073bdfcd">IPPLogger::Debug</a>);</div>
-<div class="ttc" id="aclassIPPLogger_html_a522ce5999d49613f739df732ab664ce8"><div class="ttname"><a href="classIPPLogger.html#a522ce5999d49613f739df732ab664ce8">IPPLogger::instance</a></div><div class="ttdeci">static IPPLogger &amp; instance()</div><div class="ttdoc">The one logger of the library.</div><div class="ttdef"><b>Definition</b> IPPLogger.h:21</div></div>
-<div class="ttc" id="aclassIPPLogger_html_acfef80e9e288051b89bccb0b1891d971"><div class="ttname"><a href="classIPPLogger.html#acfef80e9e288051b89bccb0b1891d971">IPPLogger::begin</a></div><div class="ttdeci">void begin(Print &amp;out, Level level=Info)</div><div class="ttdef"><b>Definition</b> IPPLogger.h:26</div></div>
-<div class="ttc" id="aclassIPPLogger_html_adaf984f7f09cc2807a5dc3ca8180c8d8a24495b3e29ec0d0fe1694c95073bdfcd"><div class="ttname"><a href="classIPPLogger.html#adaf984f7f09cc2807a5dc3ca8180c8d8a24495b3e29ec0d0fe1694c95073bdfcd">IPPLogger::Debug</a></div><div class="ttdeci">@ Debug</div><div class="ttdef"><b>Definition</b> IPPLogger.h:18</div></div>
+<div class="ttc" id="aclassIPPLogger_html_a522ce5999d49613f739df732ab664ce8"><div class="ttname"><a href="classIPPLogger.html#a522ce5999d49613f739df732ab664ce8">IPPLogger::instance</a></div><div class="ttdeci">static IPPLogger &amp; instance()</div><div class="ttdoc">The one logger of the library.</div><div class="ttdef"><b>Definition</b> IPPLogger.h:26</div></div>
+<div class="ttc" id="aclassIPPLogger_html_acfef80e9e288051b89bccb0b1891d971"><div class="ttname"><a href="classIPPLogger.html#acfef80e9e288051b89bccb0b1891d971">IPPLogger::begin</a></div><div class="ttdeci">void begin(Print &amp;out, Level level=Info)</div><div class="ttdef"><b>Definition</b> IPPLogger.h:31</div></div>
+<div class="ttc" id="aclassIPPLogger_html_adaf984f7f09cc2807a5dc3ca8180c8d8a24495b3e29ec0d0fe1694c95073bdfcd"><div class="ttname"><a href="classIPPLogger.html#adaf984f7f09cc2807a5dc3ca8180c8d8a24495b3e29ec0d0fe1694c95073bdfcd">IPPLogger::Debug</a></div><div class="ttdeci">@ Debug</div><div class="ttdef"><b>Definition</b> IPPLogger.h:23</div></div>
 </div><!-- fragment --> </div><h2 class="groupheader">Member Enumeration Documentation</h2>
 <a id="adaf984f7f09cc2807a5dc3ca8180c8d8" name="adaf984f7f09cc2807a5dc3ca8180c8d8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#adaf984f7f09cc2807a5dc3ca8180c8d8">&#9670;&#160;</a></span>Level</h2>

@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['type_0',['type',['../structtinyipp__detail_1_1MakeVoid.html#aba09a72d3d833261348ac83b1a7c71ea',1,'tinyipp_detail::MakeVoid']]]
+  ['server_0',['Server',['../classIPPPDFStoreT.html#a41d664fd8b03c65c7e19e8f2dd407bae',1,'IPPPDFStoreT']]],
+  ['storedcallback_1',['StoredCallback',['../classIPPPDFStoreT.html#a615c5cce4837a30315163563ef63061c',1,'IPPPDFStoreT']]]
 ];

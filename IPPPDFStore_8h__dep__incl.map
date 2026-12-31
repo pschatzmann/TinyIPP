@@ -1,0 +1,5 @@
+<map id="src/TinyIPP/IPPPDFStore.h" name="src/TinyIPP/IPPPDFStore.h">
+<area shape="rect" id="Node000001" title="Stores the print jobs of a server as PDF files." alt="" coords="5,5,193,33"/>
+<area shape="rect" id="Node000002" href="$TinyIPPPDF_8h.html" title="Optional: PDF documents. Needs https://github.com/pschatzmann/TinyPDF." alt="" coords="35,81,163,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,47,101,82,97,80,97,51"/>
+</map>

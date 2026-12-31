@@ -91,26 +91,30 @@ $(function() {
 <code>#include &lt;memory&gt;</code><br />
 <code>#include &lt;new&gt;</code><br />
 <code>#include &lt;vector&gt;</code><br />
+<code>#include &quot;<a class="el" href="IPPLogger_8h_source.html">IPPLogger.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for IPPAllocator.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="IPPAllocator_8h__incl.png" border="0" usemap="#asrc_2TinyIPP_2IPPAllocator_8h" alt=""/></div>
 <map name="asrc_2TinyIPP_2IPPAllocator_8h" id="asrc_2TinyIPP_2IPPAllocator_8h">
-<area shape="rect" title="Allocator which uses the PSRAM if it is available." alt="" coords="247,5,431,33"/>
-<area shape="rect" title=" " alt="" coords="5,81,89,109"/>
-<area shape="poly" title=" " alt="" coords="287,36,105,82,103,77,286,31"/>
-<area shape="rect" title=" " alt="" coords="113,81,186,109"/>
-<area shape="poly" title=" " alt="" coords="308,33,198,78,197,73,303,34"/>
-<area shape="rect" title=" " alt="" coords="210,81,281,109"/>
-<area shape="poly" title=" " alt="" coords="325,33,275,74,273,69,320,34"/>
-<area shape="rect" title=" " alt="" coords="304,81,374,109"/>
-<area shape="poly" title=" " alt="" coords="341,32,341,67,337,64,337,35"/>
-<area shape="rect" title=" " alt="" coords="398,81,474,109"/>
-<area shape="poly" title=" " alt="" coords="357,31,410,72,405,71,356,36"/>
-<area shape="rect" title=" " alt="" coords="499,81,547,109"/>
-<area shape="poly" title=" " alt="" coords="372,31,487,78,482,78,371,36"/>
-<area shape="rect" title=" " alt="" coords="572,81,634,109"/>
-<area shape="poly" title=" " alt="" coords="387,31,559,80,554,81,387,36"/>
+<area shape="rect" title="Allocator which uses the PSRAM if it is available." alt="" coords="213,5,397,33"/>
+<area shape="rect" title=" " alt="" coords="268,157,351,184"/>
+<area shape="poly" title=" " alt="" coords="211,22,131,28,56,42,29,53,13,68,9,85,21,107,35,119,57,129,118,146,188,157,255,165,250,166,188,162,117,151,56,134,32,123,16,110,4,86,8,65,27,49,55,37,130,23,215,19"/>
+<area shape="rect" title=" " alt="" coords="31,81,105,109"/>
+<area shape="poly" title=" " alt="" coords="262,36,120,80,118,75,264,31"/>
+<area shape="rect" title=" " alt="" coords="129,81,199,109"/>
+<area shape="poly" title=" " alt="" coords="278,35,204,76,201,71,282,32"/>
+<area shape="rect" title=" " alt="" coords="223,81,292,109"/>
+<area shape="poly" title=" " alt="" coords="299,32,276,70,272,66,294,35"/>
+<area shape="rect" title=" " alt="" coords="316,81,393,109"/>
+<area shape="poly" title=" " alt="" coords="315,31,340,69,335,67,313,36"/>
+<area shape="rect" title=" " alt="" coords="417,81,465,109"/>
+<area shape="poly" title=" " alt="" coords="330,31,406,73,401,74,329,36"/>
+<area shape="rect" title=" " alt="" coords="490,81,552,109"/>
+<area shape="poly" title=" " alt="" coords="344,31,478,77,473,79,344,36"/>
+<area shape="rect" href="IPPLogger_8h.html" title="Optional logging of the library." alt="" coords="577,81,673,109"/>
+<area shape="poly" title=" " alt="" coords="363,31,564,78,559,80,363,36"/>
+<area shape="poly" title=" " alt="" coords="579,107,367,159,366,153,574,108"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
@@ -118,32 +122,40 @@ This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
 <div class="center"><img src="IPPAllocator_8h__dep__incl.png" border="0" usemap="#asrc_2TinyIPP_2IPPAllocator_8hdep" alt=""/></div>
 <map name="asrc_2TinyIPP_2IPPAllocator_8hdep" id="asrc_2TinyIPP_2IPPAllocator_8hdep">
-<area shape="rect" title="Allocator which uses the PSRAM if it is available." alt="" coords="364,5,549,33"/>
-<area shape="rect" href="IPPMessage_8h.html" title="Values, attributes and messages of IPP." alt="" coords="251,81,438,109"/>
-<area shape="poly" title=" " alt="" coords="422,43,366,83,363,78,426,40"/>
-<area shape="rect" href="IPPRasterReader_8h.html" title="Streaming decoder for PWG raster (image/pwg&#45;raster) and URF (image/urf)" alt="" coords="462,81,678,109"/>
-<area shape="poly" title=" " alt="" coords="490,39,552,80,547,81,489,44"/>
-<area shape="rect" href="IPPCodec_8h.html" title="Binary encoding and decoding of IPP messages (RFC 8010)" alt="" coords="134,157,302,184"/>
-<area shape="poly" title=" " alt="" coords="307,118,242,158,239,154,311,115"/>
-<area shape="rect" href="IPPJob_8h.html" title="Print job of the server." alt="" coords="318,232,467,260"/>
-<area shape="poly" title=" " alt="" coords="355,121,391,232,386,231,352,125"/>
+<area shape="rect" title="Allocator which uses the PSRAM if it is available." alt="" coords="342,5,526,33"/>
+<area shape="rect" href="IPPMessage_8h.html" title="Values, attributes and messages of IPP." alt="" coords="275,81,462,109"/>
+<area shape="poly" title=" " alt="" coords="414,43,382,82,378,79,410,47"/>
+<area shape="rect" href="IPPRasterReader_8h.html" title="Streaming decoder for PWG raster (image/pwg&#45;raster) and URF (image/urf)" alt="" coords="458,232,674,260"/>
+<area shape="poly" title=" " alt="" coords="452,43,476,80,562,232,556,232,472,82,451,49"/>
+<area shape="rect" href="IPPCodec_8h.html" title="Binary encoding and decoding of IPP messages (RFC 8010)" alt="" coords="102,157,270,184"/>
+<area shape="poly" title=" " alt="" coords="320,117,220,158,217,154,324,113"/>
+<area shape="rect" href="IPPJob_8h.html" title="Print job of the server." alt="" coords="294,157,443,184"/>
+<area shape="poly" title=" " alt="" coords="370,122,371,157,366,155,367,127"/>
 <area shape="rect" href="IPPClient_8h.html" title="IPP print client." alt="" coords="5,308,172,336"/>
-<area shape="poly" title=" " alt="" coords="129,192,101,209,76,234,70,252,71,271,84,307,78,307,66,272,65,251,72,231,97,205,132,188"/>
-<area shape="rect" href="IPPHttp_8h.html" title="The part of HTTP/1.1 which is needed to transport IPP." alt="" coords="86,232,243,260"/>
-<area shape="poly" title=" " alt="" coords="201,195,176,234,172,230,198,199"/>
+<area shape="poly" title=" " alt="" coords="138,194,117,211,97,234,90,252,87,272,89,308,83,307,82,272,85,251,93,231,113,207,141,190"/>
+<area shape="rect" href="IPPHttp_8h.html" title="The part of HTTP/1.1 which is needed to transport IPP." alt="" coords="108,232,264,260"/>
+<area shape="poly" title=" " alt="" coords="187,198,188,233,183,231,185,203"/>
 <area shape="rect" href="IPPServer_8h.html" title="IPP print server." alt="" coords="196,308,365,336"/>
-<area shape="poly" title=" " alt="" coords="236,195,258,231,272,272,280,309,275,307,267,274,253,233,235,200"/>
-<area shape="rect" href="TinyIPP_8h.html" title="IPP (Internet Printing Protocol) server and client for Arduino." alt="" coords="133,384,236,411"/>
-<area shape="poly" title=" " alt="" coords="119,343,170,383,165,384,117,348"/>
-<area shape="poly" title=" " alt="" coords="138,273,104,309,100,306,142,269"/>
-<area shape="poly" title=" " alt="" coords="199,266,263,307,257,308,198,271"/>
-<area shape="poly" title=" " alt="" coords="254,345,203,386,200,381,249,346"/>
-<area shape="poly" title=" " alt="" coords="362,268,302,310,299,305,358,270"/>
-<area shape="rect" href="IPPMonochrome_8h.html" title="Converts pages to black and white, optionally with a smaller size." alt="" coords="443,157,656,184"/>
-<area shape="poly" title=" " alt="" coords="564,122,555,158,551,155,561,126"/>
-<area shape="rect" href="TinyIPPRaster_8h.html" title="Optional: decoding of printed pages (PWG raster and URF)" alt="" coords="556,232,701,260"/>
-<area shape="poly" title=" " alt="" coords="623,113,650,131,671,155,675,177,669,199,657,218,643,234,641,230,653,215,664,196,670,177,666,158,647,135,622,118"/>
-<area shape="poly" title=" " alt="" coords="576,193,617,232,612,231,574,198"/>
+<area shape="poly" title=" " alt="" coords="233,189,259,207,279,231,286,251,289,272,286,309,281,306,284,272,281,252,274,234,255,211,233,195"/>
+<area shape="rect" href="TinyIPP_8h.html" title="IPP (Internet Printing Protocol) server and client for Arduino." alt="" coords="91,384,193,411"/>
+<area shape="poly" title=" " alt="" coords="108,346,135,383,130,384,106,351"/>
+<area shape="poly" title=" " alt="" coords="155,272,108,309,104,306,158,267"/>
+<area shape="poly" title=" " alt="" coords="215,267,266,307,261,308,214,272"/>
+<area shape="poly" title=" " alt="" coords="240,345,168,386,165,381,245,342"/>
+<area shape="rect" href="IPPPDFStore_8h.html" title="Stores the print jobs of a server as PDF files." alt="" coords="270,384,457,411"/>
+<area shape="poly" title=" " alt="" coords="307,344,351,383,346,383,306,349"/>
+<area shape="rect" href="TinyIPPPDF_8h.html" title="Optional: PDF documents. Needs https://github.com/pschatzmann/TinyPDF." alt="" coords="364,459,493,487"/>
+<area shape="poly" title=" " alt="" coords="386,421,419,460,414,458,384,425"/>
+<area shape="poly" title=" " alt="" coords="357,196,323,261,291,310,287,306,318,259,353,200"/>
+<area shape="rect" href="IPPMonochrome_8h.html" title="Converts pages to black and white, optionally with a smaller size." alt="" coords="672,308,886,336"/>
+<area shape="poly" title=" " alt="" coords="619,263,744,307,738,308,618,268"/>
+<area shape="rect" href="TinyIPPRaster_8h.html" title="Optional: decoding of printed pages (PWG raster and URF)" alt="" coords="634,384,780,411"/>
+<area shape="poly" title=" " alt="" coords="589,269,697,383,692,383,587,273"/>
+<area shape="rect" href="IPPRasterToPDF_8h.html" title="Converts PWG raster and URF documents to PDF." alt="" coords="390,308,598,336"/>
+<area shape="poly" title=" " alt="" coords="545,270,508,310,505,305,540,273"/>
+<area shape="poly" title=" " alt="" coords="758,346,721,386,719,381,753,348"/>
+<area shape="poly" title=" " alt="" coords="460,343,387,386,385,381,455,345"/>
+<area shape="poly" title=" " alt="" coords="490,349,471,412,440,461,437,457,466,410,486,352"/>
 </map>
 </div>
 </div>

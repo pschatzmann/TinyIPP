@@ -1,0 +1,8 @@
+<map id="src/TinyIPP/IPPRasterToPDF.h" name="src/TinyIPP/IPPRasterToPDF.h">
+<area shape="rect" id="Node000001" title="Converts PWG raster and URF documents to PDF." alt="" coords="60,5,268,33"/>
+<area shape="rect" id="Node000002" href="$IPPPDFStore_8h.html" title="Stores the print jobs of a server as PDF files." alt="" coords="5,81,193,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="145,43,113,82,109,79,141,47"/>
+<area shape="rect" id="Node000003" href="$TinyIPPPDF_8h.html" title="Optional: PDF documents. Needs https://github.com/pschatzmann/TinyPDF." alt="" coords="100,157,228,184"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="186,43,207,80,210,95,207,109,194,136,178,159,174,154,189,134,202,108,204,95,202,82,184,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="122,118,155,156,150,156,119,123"/>
+</map>

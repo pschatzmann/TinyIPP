@@ -10,11 +10,13 @@ var searchData=
   ['tinyipp_2eh_7',['TinyIPP.h',['../TinyIPP_8h.html',1,'']]],
   ['tinyipp_5fbuffer_5fsize_8',['TINYIPP_BUFFER_SIZE',['../IPPHttp_8h.html#ac2b18d579ec56bf15a922771a0d47340',1,'IPPHttp.h']]],
   ['tinyipp_5fdetail_9',['tinyipp_detail',['../namespacetinyipp__detail.html',1,'']]],
-  ['tinyipp_5fversion_10',['TINYIPP_VERSION',['../IPPTypes_8h.html#a5c7011724c6c895e508bd2c8d0f5e462',1,'IPPTypes.h']]],
-  ['tinyippraster_2eh_11',['TinyIPPRaster.h',['../TinyIPPRaster_8h.html',1,'']]],
-  ['toolarge_12',['toolarge',['../classIPPRasterReaderT.html#a0d197ea15dc20e2abd762e24e7490438a853d33bc5e409941bed899b913647310',1,'IPPRasterReaderT::TooLarge'],['../classIPPReader.html#aad9cb622d640e3211d3c2d8f1fd46aafa853d33bc5e409941bed899b913647310',1,'IPPReader::TooLarge']]],
-  ['toomanyjobs_13',['TooManyJobs',['../IPPTypes_8h.html#ad56878d65abfb0eaa27539c1087a1a4ba135185f537088291f054e6b0037e7fe3',1,'IPPTypes.h']]],
-  ['totalpages_14',['totalPages',['../structIPPRasterPage.html#a6910efc85863fb3c02c98d535d54b9bc',1,'IPPRasterPage']]],
-  ['truncated_15',['Truncated',['../classIPPReader.html#aad9cb622d640e3211d3c2d8f1fd46aafa442d803e8762d806fafbf15618e53500',1,'IPPReader']]],
-  ['type_16',['type',['../structtinyipp__detail_1_1MakeVoid.html#aba09a72d3d833261348ac83b1a7c71ea',1,'tinyipp_detail::MakeVoid']]]
+  ['tinyipp_5fmax_5ffile_5fname_10',['TINYIPP_MAX_FILE_NAME',['../IPPPDFStore_8h.html#a0048aa9d8f5fc7318bd52ca8e994673d',1,'IPPPDFStore.h']]],
+  ['tinyipp_5fversion_11',['TINYIPP_VERSION',['../IPPTypes_8h.html#a5c7011724c6c895e508bd2c8d0f5e462',1,'IPPTypes.h']]],
+  ['tinyipppdf_2eh_12',['TinyIPPPDF.h',['../TinyIPPPDF_8h.html',1,'']]],
+  ['tinyippraster_2eh_13',['TinyIPPRaster.h',['../TinyIPPRaster_8h.html',1,'']]],
+  ['toolarge_14',['toolarge',['../classIPPRasterReaderT.html#a0d197ea15dc20e2abd762e24e7490438a853d33bc5e409941bed899b913647310',1,'IPPRasterReaderT::TooLarge'],['../classIPPReader.html#aad9cb622d640e3211d3c2d8f1fd46aafa853d33bc5e409941bed899b913647310',1,'IPPReader::TooLarge']]],
+  ['toomanyjobs_15',['TooManyJobs',['../IPPTypes_8h.html#ad56878d65abfb0eaa27539c1087a1a4ba135185f537088291f054e6b0037e7fe3',1,'IPPTypes.h']]],
+  ['totalpages_16',['totalPages',['../structIPPRasterPage.html#a6910efc85863fb3c02c98d535d54b9bc',1,'IPPRasterPage']]],
+  ['truncated_17',['Truncated',['../classIPPReader.html#aad9cb622d640e3211d3c2d8f1fd46aafa442d803e8762d806fafbf15618e53500',1,'IPPReader']]],
+  ['type_18',['type',['../structtinyipp__detail_1_1MakeVoid.html#aba09a72d3d833261348ac83b1a7c71ea',1,'tinyipp_detail::MakeVoid']]]
 ];
