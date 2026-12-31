@@ -9,6 +9,11 @@
 /**
  * @brief Writes log messages to a Print. Nothing is logged before begin().
  *
+ * - Error: something has failed, e.g. a job was aborted or a connection was lost
+ * - Warn: the server has rejected the request of a client
+ * - Info: progress of the jobs
+ * - Debug: connections and requests
+ *
  * @code
  * IPPLogger::instance().begin(Serial, IPPLogger::Debug);
  * @endcode

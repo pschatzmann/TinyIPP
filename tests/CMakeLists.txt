@@ -30,6 +30,13 @@ foreach(test server client loopback raster)
 endforeach()
 target_link_libraries(test_loopback_std PRIVATE Threads::Threads)
 
+if(TINYIPP_PDF)
+  tinyipp_executable(test_pdf test_pdf.cpp)
+  target_include_directories(test_pdf PRIVATE ${TINYIPP_PDF_INCLUDE})
+  add_test(NAME pdf COMMAND test_pdf)
+  set_tests_properties(pdf PROPERTIES TIMEOUT 120)
+endif()
+
 # ---- Tests with the tools of CUPS, if they are installed
 find_program(IPPTOOL ipptool)
 find_program(IPPEVEPRINTER ippeveprinter)
@@ -78,6 +85,18 @@ if(GHOSTSCRIPT AND IPPTOOL_DATA AND CUPS_INCLUDE AND CUPS_LIBRARY AND CUPS_IMAGE
     COMMAND ${_interop}/run_raster.sh $<TARGET_FILE:interop_raster>
             $<TARGET_FILE:cups_raster> ${GHOSTSCRIPT} ${IPPTOOL_DATA}/document-a4.pdf)
   set_tests_properties(cups-raster PROPERTIES TIMEOUT 120)
+
+  find_program(PDFIMAGES pdfimages)
+  find_program(PDFINFO pdfinfo)
+  if(TINYIPP_PDF AND PDFIMAGES AND PDFINFO)
+    tinyipp_executable(interop_pdf interop/interop_pdf.cpp)
+    target_include_directories(interop_pdf PRIVATE ${TINYIPP_PDF_INCLUDE})
+    add_test(NAME raster-to-pdf
+      COMMAND ${_interop}/run_pdf.sh $<TARGET_FILE:interop_pdf>
+              $<TARGET_FILE:cups_raster> ${GHOSTSCRIPT} ${PDFIMAGES}
+              ${PDFINFO} ${IPPTOOL_DATA}/document-a4.pdf)
+    set_tests_properties(raster-to-pdf PROPERTIES TIMEOUT 120)
+  endif()
 else()
   message(STATUS "Ghostscript or libcups not found: the raster interoperability test is skipped")
 endif()

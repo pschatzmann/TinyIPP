@@ -298,6 +298,15 @@ class IPPClientT : public Print {
     return id->asInt(-1);
   }
 
+  /// Closes the connection instead of endJob(), so that the printer gets an
+  /// incomplete request: e.g. if the document could not be created
+  void abortJob() {
+    if (!isJob_) return;
+    isJob_ = false;
+    client_.stop();
+    setError("The job was aborted");
+  }
+
   /// Checks if the printer would accept the job, without printing
   bool validateJob(const char* format,
                    const IPPJobOptions& options = IPPJobOptions()) {

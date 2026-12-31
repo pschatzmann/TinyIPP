@@ -367,6 +367,7 @@ class IPPServerT {
       message = text;
       payload = Payload::None;
       jobIds.clear();
+      ippLogWarn(ippStatusText(newStatus), text);
     }
   };
 
@@ -476,6 +477,7 @@ class IPPServerT {
     IPPHttpHeader header;
     exchange.output.reset();
     if (!exchange.input.readRequest(header)) {
+      ippLogWarn("invalid HTTP request");
       sendStatus(exchange, "400 Bad Request", false);
       return false;
     }
@@ -509,6 +511,7 @@ class IPPServerT {
       error = "411 Length Required";
     }
     if (error != nullptr) {
+      if (error[0] != '2') ippLogWarn(error, header.path.c_str());
       // the client does not send the body if we do not confirm it
       if (header.expectContinue) keep = false;
       if (!header.expectContinue && !exchange.input.drain()) return false;
@@ -663,7 +666,7 @@ class IPPServerT {
     }
     // clients expect the response only after they have sent everything
     if (ctx.lost || !exchange.input.drain()) {
-      ippLogWarn("connection lost");
+      ippLogError("connection lost");
       return false;
     }
     ippLogInfo("response:", ippStatusText(ctx.status));
@@ -1379,6 +1382,7 @@ class IPPServerT {
         len -= n;
         start = millis();
       } else if (millis() - start >= timeout_) {
+        ippLogError("the output does not accept the data");
         return false;
       } else {
         delay(1);
@@ -1421,7 +1425,11 @@ class IPPServerT {
     job.reason = reason;
     if (state == IPPJobState::Processing && job.processingAt == 0)
       job.processingAt = uptime();
-    ippLogInfo("job", ippJobStateText(state));
+    if (state == IPPJobState::Aborted) {
+      ippLogError("job aborted:", job.name.c_str());
+    } else {
+      ippLogInfo("job", ippJobStateText(state));
+    }
     if (onState_) onState_(job);
   }
 

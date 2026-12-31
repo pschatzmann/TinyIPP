@@ -13,6 +13,8 @@
 #include <new>
 #include <vector>
 
+#include "IPPLogger.h"
+
 #if defined(ESP32)
 #include <esp_heap_caps.h>
 #endif
@@ -65,6 +67,7 @@ class IPPAllocatorPSRAM {
       if (result == nullptr) result = malloc(count * sizeof(T));
     }
     if (result == nullptr) {
+      ippLogError("out of memory");
       // the same behavior as the standard allocator
 #if defined(__cpp_exceptions) || defined(__EXCEPTIONS)
       throw std::bad_alloc();

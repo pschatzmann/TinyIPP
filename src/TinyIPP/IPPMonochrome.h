@@ -50,7 +50,8 @@ class IPPMonochromeT {
     width_ = page.width;
     if (deviceWidth_ > 0 && (enlarge_ || page.width > deviceWidth_))
       width_ = deviceWidth_;
-    if (width_ == 0 || width_ > maxWidth || page.height > maxHeight) return false;
+    if (width_ == 0 || width_ > maxWidth || page.height > maxHeight)
+      return unsupported();
 
     // consider that the resolution might be different in both directions
     uint64_t numerator = static_cast<uint64_t>(page.height) * width_;
@@ -62,7 +63,7 @@ class IPPMonochromeT {
     }
     uint64_t height = (numerator + denominator / 2) / denominator;
     if (height == 0) height = 1;
-    if (height > maxHeight) return false;
+    if (height > maxHeight) return unsupported();
     height_ = static_cast<uint32_t>(height);
 
     sums_.assign(width_, 0);
@@ -118,6 +119,11 @@ class IPPMonochromeT {
   IPPVector<int16_t, Allocator> errors_;
   IPPVector<int16_t, Allocator> nextErrors_;
   IPPVector<uint8_t, Allocator> bits_;
+
+  static bool unsupported() {
+    ippLogError("monochrome: page size is not supported");
+    return false;
+  }
 
   /// First source pixel of the result pixel
   static uint32_t sourceStart(uint32_t pos, uint32_t from, uint32_t to) {

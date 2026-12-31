@@ -16,6 +16,7 @@ IPPClient printer(tcp);
 
 void setup() {
   Serial.begin(115200);
+  IPPLogger::instance().begin(Serial, IPPLogger::Warn);  // shows the errors
   if (!Ethernet.begin(mac)) {
     Serial.println("Ethernet has failed");
     return;

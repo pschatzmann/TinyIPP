@@ -29,3 +29,15 @@ if(TINYIPP_MDNS_EXAMPLE)
     DEFINITIONS HOST_DESKTOP IPP_PORT=${TINYIPP_EXAMPLE_PORT})
   target_include_directories(PrintServerMDNS PRIVATE ${tinymdns_SOURCE_DIR}/src)
 endif()
+
+# Sketches which create PDF documents with TinyPDF
+if(TINYIPP_PDF)
+  foreach(sketch PrintClientPDF PrintServerPDF)
+    arduino_sketch(${sketch} ${sketch}/${sketch}.ino
+      LIBRARIES TinyIPP
+      DEFINITIONS HOST_DESKTOP IPP_PORT=${TINYIPP_EXAMPLE_PORT}
+                  PDF_FOLDER=""
+                  IPP_PRINTER="${TINYIPP_EXAMPLE_PRINTER}")
+    target_include_directories(${sketch} PRIVATE ${TINYIPP_PDF_INCLUDE})
+  endforeach()
+endif()

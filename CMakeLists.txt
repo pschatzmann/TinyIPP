@@ -34,6 +34,13 @@ endif()
 option(TINYIPP_BUILD_TESTS "Build the tests" ${_tinyipp_top_level})
 option(TINYIPP_BUILD_EXAMPLES "Build the example sketches for the desktop" ${_tinyipp_top_level})
 option(TINYIPP_SANITIZE "Build with AddressSanitizer and UBSan" OFF)
+# TinyPDF is optional: we use the copy next to this directory if there is one
+set(_tinypdf_dir ${CMAKE_CURRENT_SOURCE_DIR}/../TinyPDF)
+set(_tinypdf_found OFF)
+if(EXISTS ${_tinypdf_dir}/src/TinyPDF.h OR DEFINED FETCHCONTENT_SOURCE_DIR_TINYPDF)
+  set(_tinypdf_found ON)
+endif()
+option(TINYIPP_PDF "Build the tests and examples which need TinyPDF" ${_tinypdf_found})
 option(TINYIPP_TLS "Build the emulator with TLS, to print with ipps" OFF)
 
 if(TINYIPP_SANITIZE)
@@ -54,6 +61,25 @@ if((TINYIPP_BUILD_TESTS OR TINYIPP_BUILD_EXAMPLES) AND NOT TARGET arduino_emulat
     # EXCLUDE_FROM_ALL: do not install the emulator
     add_subdirectory(${arduino_emulator_SOURCE_DIR} ${arduino_emulator_BINARY_DIR} EXCLUDE_FROM_ALL)
   endif()
+endif()
+
+# ---- TinyPDF: we need only the headers. Use a local copy with
+# -DFETCHCONTENT_SOURCE_DIR_TINYPDF=/path/to/TinyPDF
+if(TINYIPP_PDF AND (TINYIPP_BUILD_TESTS OR TINYIPP_BUILD_EXAMPLES))
+  if(EXISTS ${_tinypdf_dir}/src/TinyPDF.h AND NOT DEFINED FETCHCONTENT_SOURCE_DIR_TINYPDF)
+    set(TINYIPP_PDF_INCLUDE ${_tinypdf_dir}/src)
+  else()
+    FetchContent_Declare(tinypdf
+      GIT_REPOSITORY https://github.com/pschatzmann/TinyPDF.git
+      GIT_TAG main)
+    FetchContent_GetProperties(tinypdf)
+    if(NOT tinypdf_POPULATED)
+      FetchContent_Populate(tinypdf)
+    endif()
+    set(TINYIPP_PDF_INCLUDE ${tinypdf_SOURCE_DIR}/src)
+  endif()
+elseif(NOT TINYIPP_PDF)
+  message(STATUS "TINYIPP_PDF is off: the PDF tests and examples are skipped")
 endif()
 
 if(TINYIPP_BUILD_EXAMPLES)

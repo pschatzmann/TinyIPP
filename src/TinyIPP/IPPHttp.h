@@ -9,6 +9,7 @@
 #include <string.h>
 
 #include "IPPCodec.h"
+#include "IPPLogger.h"
 
 /// Size of the receive buffer and of the send buffer of a connection
 #ifndef TINYIPP_BUFFER_SIZE
@@ -148,6 +149,8 @@ class IPPHttpInput : public IPPSource {
 
   int failBody() {
     body_ = Body::Failed;
+    ippLogError("receiving has failed:",
+                closed_ ? "connection closed" : "timeout or invalid data");
     return -1;
   }
 
@@ -381,6 +384,7 @@ class IPPHttpOutput : public Print {
         start = millis();
       } else if (!client_.connected() || millis() - start >= timeout_) {
         ok_ = false;
+        ippLogError("sending has failed");
       } else {
         delay(1);
       }

@@ -10,6 +10,7 @@
 #include <functional>
 
 #include "IPPAllocator.h"
+#include "IPPLogger.h"
 
 /// Meaning of the pixel values
 enum class IPPColorSpace : uint8_t {
@@ -115,6 +116,8 @@ class IPPRasterReaderT {
   bool end() {
     bool result = error_ == Error::None && state_ == State::PageHeader &&
                   filled_ == 0 && page_.number > 0;
+    if (!result && error_ == Error::None && state_ != State::Idle)
+      ippLogError("raster: the document is incomplete");
     IPPVector<uint8_t, Allocator>().swap(buffer_);
     filled_ = 0;
     state_ = State::Idle;
@@ -194,7 +197,9 @@ class IPPRasterReaderT {
   uint32_t y_ = 0;
 
   void fail(Error error) {
-    if (error_ == Error::None) error_ = error;
+    if (error_ != Error::None) return;
+    error_ = error;
+    ippLogError("raster:", errorText());
   }
 
   void expectHeader(State state, size_t size) {

@@ -48,6 +48,7 @@ void endJob(IPPJob& job) {
 
 void setup() {
   Serial.begin(115200);
+  IPPLogger::instance().begin(Serial, IPPLogger::Warn);  // shows the errors
   WiFi.begin(ssid, password);
   while (WiFi.status() != WL_CONNECTED) delay(500);
 
