@@ -13,7 +13,8 @@
 constexpr uint16_t IPP_DEFAULT_PORT = 631;
 
 /**
- * @brief Names of the usual document formats: see docs/Formats.md
+ * @brief Names of the usual document formats: see
+ * https://github.com/pschatzmann/TinyIPP/wiki/Document-formats
  *
  * These are just texts, so any other mime type can be used as well.
  */

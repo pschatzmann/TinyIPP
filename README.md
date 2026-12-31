@@ -60,16 +60,16 @@ The IPP projects for microcontrollers that I found are complete print server app
 
 To make your printer show up in the print dialogs, combine it with [TinyMDNS](https://github.com/pschatzmann/TinyMDNS): it announces the printer on any network, see the [PrintServerMDNS](examples/PrintServerMDNS/PrintServerMDNS.ino) example.
 
-The library transports documents in the [formats](docs/Formats.md) which you offer (e.g. text, PDF, JPEG). For devices which print dots it can also decode raster pages line by line and convert them to black and white: so a small thermal printer can print from any application.
+The library transports documents in the [formats](https://github.com/pschatzmann/TinyIPP/wiki/Document-formats) which you offer (e.g. text, PDF, JPEG). For devices which print dots it can also decode raster pages line by line and convert them to black and white: so a small thermal printer can print from any application.
 
 ## Documentation
 
-- [Server](docs/Server.md)
-- [Client](docs/Client.md)
-- [Document Formats](docs/Formats.md): which formats exist and how to print anything with raster pages
-- [Networking](docs/Networking.md): WiFi, Ethernet, TLS, mDNS
-- [Desktop Build and Tests](docs/Desktop.md)
-- [Design and Limitations](docs/Design.md)
+- [Server](https://github.com/pschatzmann/TinyIPP/wiki/Server)
+- [Client](https://github.com/pschatzmann/TinyIPP/wiki/Client)
+- [Document Formats](https://github.com/pschatzmann/TinyIPP/wiki/Document-formats): which formats exist and how to print anything with raster pages
+- [Networking](https://github.com/pschatzmann/TinyIPP/wiki/Networking): WiFi, Ethernet, TLS, mDNS
+- [Desktop Build and Tests](https://github.com/pschatzmann/TinyIPP/wiki/Desktop-build)
+- [Design and Limitations](https://github.com/pschatzmann/TinyIPP/wiki/Design)
 - [Examples](examples)
 - [Class Documentation](https://pschatzmann.github.io/TinyIPP/annotated.html)
 
