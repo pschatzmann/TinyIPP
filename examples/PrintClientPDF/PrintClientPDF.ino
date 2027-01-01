@@ -20,7 +20,7 @@ const char* password = "your-password";
 
 WiFiClient tcp;  // WiFiClientSecure for ipps
 IPPClient printer(tcp);
-PDFDocument pdf(printer);  // writes to the print job
+PDFCreator pdf(printer);  // writes to the print job
 
 /// Draws the values as bar chart: x, y is the bottom left corner
 void drawChart(float x, float y, const int* values, int count) {
@@ -54,7 +54,7 @@ bool createReport() {
 void setup() {
   Serial.begin(115200);
   IPPLogger::instance().begin(Serial, IPPLogger::Warn);  // shows the errors
-  PDFLogger::instance().begin(Serial);
+  PDFLogger.begin(Serial);
   WiFi.begin(ssid, password);
   while (WiFi.status() != WL_CONNECTED) delay(500);
 

@@ -33,7 +33,7 @@ IPPPDFStore store;
 void setup() {
   Serial.begin(115200);
   IPPLogger::instance().begin(Serial, IPPLogger::Warn);  // shows the errors
-  PDFLogger::instance().begin(Serial);
+  PDFLogger.begin(Serial);
   if (!SD.begin(chipSelect)) Serial.println("SD card failed");
   WiFi.begin(ssid, password);
   while (WiFi.status() != WL_CONNECTED) delay(500);

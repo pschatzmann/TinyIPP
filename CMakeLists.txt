@@ -36,11 +36,7 @@ option(TINYIPP_BUILD_EXAMPLES "Build the example sketches for the desktop" ${_ti
 option(TINYIPP_SANITIZE "Build with AddressSanitizer and UBSan" OFF)
 # TinyPDF is optional: we use the copy next to this directory if there is one
 set(_tinypdf_dir ${CMAKE_CURRENT_SOURCE_DIR}/../TinyPDF)
-set(_tinypdf_found OFF)
-if(EXISTS ${_tinypdf_dir}/src/TinyPDF.h OR DEFINED FETCHCONTENT_SOURCE_DIR_TINYPDF)
-  set(_tinypdf_found ON)
-endif()
-option(TINYIPP_PDF "Build the tests and examples which need TinyPDF" ${_tinypdf_found})
+option(TINYIPP_PDF "Build the tests and examples which need TinyPDF" ON)
 option(TINYIPP_TLS "Build the emulator with TLS, to print with ipps" OFF)
 
 if(TINYIPP_SANITIZE)
@@ -71,7 +67,7 @@ if(TINYIPP_PDF AND (TINYIPP_BUILD_TESTS OR TINYIPP_BUILD_EXAMPLES))
   else()
     FetchContent_Declare(tinypdf
       GIT_REPOSITORY https://github.com/pschatzmann/TinyPDF.git
-      GIT_TAG main)
+      GIT_TAG 63903e982a6ae129b41e6a2cc29547c05c8bcacc)
     FetchContent_GetProperties(tinypdf)
     if(NOT tinypdf_POPULATED)
       FetchContent_Populate(tinypdf)

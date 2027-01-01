@@ -3,9 +3,9 @@
  * @brief Optional: PDF documents. Needs https://github.com/pschatzmann/TinyPDF
  *
  * To print a PDF which is created by the sketch we just use the client as output
- * of the PDFDocument:
+ * of the PDFCreator:
  * @code
- * PDFDocument pdf(printer);  // IPPClient
+ * PDFCreator pdf(printer);  // IPPClient
  *
  * printer.beginJob(IPPFormat::Pdf);
  * pdf.begin();

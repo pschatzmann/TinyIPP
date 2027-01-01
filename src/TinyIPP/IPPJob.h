@@ -4,7 +4,32 @@
  */
 #pragma once
 
+#include <stdlib.h>
+
 #include "IPPMessage.h"
+
+/// Paper size in 1/100 mm
+struct IPPMediaSize {
+  int32_t x = 0;
+  int32_t y = 0;
+
+  /// false if the size is not known
+  explicit operator bool() const { return x > 0 && y > 0; }
+
+  /// Determines the size from PWG names like iso_a4_210x297mm
+  static IPPMediaSize parse(const String& name) {
+    IPPMediaSize result;
+    int start = name.lastIndexOf('_') + 1;
+    int separator = name.indexOf('x', start);
+    if (separator < 0) return result;
+    double factor = name.endsWith("in") ? 2540.0 : 100.0;
+    // atof() stops at the first character which is not part of the number
+    result.x = static_cast<int32_t>(atof(name.c_str() + start) * factor + 0.5);
+    result.y =
+        static_cast<int32_t>(atof(name.c_str() + separator + 1) * factor + 0.5);
+    return result;
+  }
+};
 
 /// A print job which was received by the IPPServer
 template <class Allocator = IPPAllocatorPSRAM<>>

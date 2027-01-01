@@ -47,7 +47,7 @@ static void testClient() {
   peer.incoming = jobResponse();
   MockClient tcp(peer);
   IPPClient printer(tcp);
-  PDFDocument pdf(printer);
+  PDFCreator pdf(printer);
   CHECK(printer.begin("ipp://printer/ipp/print"));
   CHECK(printer.beginJob(IPPFormat::Pdf));
   CHECK(pdf.begin());
@@ -176,6 +176,7 @@ struct MemoryFS {
   std::map<std::string, std::string> files;
   size_t capacity = 1000000;
   bool isMissing = false;
+  bool isCloseFailing = false;
   int open_ = 0;
 
   class File : public Print {
@@ -189,7 +190,12 @@ struct MemoryFS {
       content.append(reinterpret_cast<const char*>(data), len);
       return len;
     }
-    void close() { fs_->open_--; }
+    size_t size() const { return fs_->files[name_].size(); }
+    // the last block is lost if there is no space: this is not reported
+    void close() {
+      if (fs_->isCloseFailing) fs_->files[name_].resize(size() / 2);
+      fs_->open_--;
+    }
 
    private:
     MemoryFS* fs_;
@@ -197,6 +203,11 @@ struct MemoryFS {
   };
 
   File open(const char* name, const char* mode) {
+    if (strcmp(mode, "r") == 0) {
+      if (!exists(name)) return File();
+      open_++;
+      return File(this, name);
+    }
     CHECK(strcmp(mode, "w") == 0);
     CHECK(!exists(name));
     if (isMissing) return File();
@@ -210,7 +221,8 @@ struct MemoryFS {
 
 /// Sends a job: provides the status of the response, or -1 without response
 static int sendJob(IPPServer& server, const char* name, const char* format,
-                   const std::string& data, size_t missing = 0) {
+                   const std::string& data, size_t missing = 0,
+                   const IPPAttribute* option = nullptr, size_t maxRead = 100000) {
   IPPMessage msg;
   msg.versionMajor = 1;
   msg.versionMinor = 1;
@@ -220,10 +232,12 @@ static int sendJob(IPPServer& server, const char* name, const char* format,
       .add(IPPAttribute("attributes-charset", IPPTag::Charset, "utf-8"))
       .add(IPPAttribute("attributes-natural-language", IPPTag::Language, "en"))
       .add(IPPAttribute::uri("printer-uri", "ipp://printer/ipp/print"))
-      .add(IPPAttribute::nameValue("job-name", name))
-      .add(IPPAttribute::mimeType("document-format", format));
+      .add(IPPAttribute::nameValue("job-name", name));
+  if (format != nullptr) msg.groups[0].add(IPPAttribute::mimeType("document-format", format));
+  if (option != nullptr) msg.addGroup(IPPTag::Job).add(*option);
   std::string body = encode(msg) + data;
   MockPeer peer;
+  peer.maxRead = maxRead;
   peer.incoming = "POST /ipp/print HTTP/1.1\r\nHost: printer\r\nContent-Type: application/ipp\r\nContent-Length: " +
                   std::to_string(body.size() + missing) + "\r\n\r\n" + body;
   MockClient client(peer);
@@ -312,6 +326,18 @@ static void testStore() {
   // rejected requests are warnings; there are no messages without errors
   CHECK(sendJob(server, "zip", "application/zip", "x") != 0);
   CHECK(isLogged("W: "));
+  // errors which are only noticed at the end
+  fs.isMissing = false;
+  fs.capacity = 1000000;
+  fs.isCloseFailing = true;
+  log.text.clear();
+  sendJob(server, "buffered", IPPFormat::Pdf, "%PDF-1.4 data");
+  CHECK(server.jobs().back().state == IPPJobState::Aborted);
+  CHECK(isLogged("E: could not write to the file /jobs/buffered.pdf"));
+  CHECK_EQ(fs.files.size(), existing);
+  CHECK(stored.empty());
+  fs.isCloseFailing = false;
+
   // and it still works
   fs.isMissing = false;
   fs.capacity = 1000000;
@@ -323,9 +349,67 @@ static void testStore() {
   CHECK(server.state() == IPPPrinterState::Idle);
 }
 
+/// The kind of the document, the pages and the paper size
+static void testStoredContent() {
+  MemoryFS fs;
+  IPPServer server;
+  IPPPDFStore store;
+  std::string stored;
+  store.onStored([&](IPPJob&, const char* name) { stored = name; });
+  store.begin(server, fs, "w");
+  auto print = [&](const char* format, const std::string& data,
+                   const IPPAttribute* option = nullptr, size_t maxRead = 100000) {
+    stored.clear();
+    CHECK_EQ(sendJob(server, "test", format, data, 0, option, maxRead), 0);
+    return stored.empty() ? std::string() : fs.files[stored];
+  };
+  auto pages = [](const std::string& pdf) { return count(pdf, "/Type/Page/"); };
+  std::string raster = "RaS2" + page(8, 18, "abcdefghi");
+  std::string pdf = "%PDF-1.4 content";
+
+  // parameters of the mime type
+  CHECK(print("application/pdf; version=1.7", pdf) == pdf);
+  CHECK(print("Application/PDF ;version=1.7", "\n" + pdf) == "\n" + pdf);
+  CHECK_EQ(count(print("image/pwg-raster;x=1", raster), "/Subtype/Image"), 1u);
+  CHECK_EQ(count(print("text/plain; charset=utf-8", "Hello"), "(Hello)"), 1u);
+  // without format, also if we receive only single bytes
+  for (size_t maxRead : {1, 3, 1000}) {
+    CHECK(print(nullptr, pdf, nullptr, maxRead) == pdf);
+    CHECK_EQ(count(print(nullptr, raster, nullptr, maxRead), "/Subtype/Image"), 1u);
+    CHECK_EQ(count(print(nullptr, "Hello World", nullptr, maxRead), "(Hello World)"), 1u);
+    CHECK_EQ(count(print(nullptr, "Hi", nullptr, maxRead), "(Hi)"), 1u);
+  }
+
+  // form feeds
+  CHECK_EQ(pages(print(IPPFormat::Text, "Hello\r\n\f")), 1u);
+  CHECK_EQ(pages(print(IPPFormat::Text, "Hello\f\r\n")), 1u);
+  CHECK_EQ(pages(print(IPPFormat::Text, "One\fTwo\f")), 2u);
+  CHECK_EQ(pages(print(IPPFormat::Text, "One\f\n\fThree")), 3u);
+  CHECK_EQ(pages(print(IPPFormat::Text, "One\f\n\nTwo")), 2u);
+
+  // paper size
+  auto hasSize = [](const std::string& text, const char* size) {
+    bool result = text.find(std::string("/MediaBox[0 0 ") + size + " ]") != std::string::npos;
+    if (!result) printf("%s\n", text.c_str());
+    return result;
+  };
+  CHECK(hasSize(print(IPPFormat::Text, "Hello"), "595.276 841.89"));
+  IPPAttribute letter = IPPAttribute::keyword("media", "na_letter_8.5x11in");
+  CHECK(hasSize(print(IPPFormat::Text, "Hello", &letter), "612 792"));
+  IPPAttribute column("media-col", IPPValue::collection({IPPAttribute("media-size",
+      IPPValue::collection({IPPAttribute::integer("x-dimension", 21590),
+                            IPPAttribute::integer("y-dimension", 27940)}))}));
+  CHECK(hasSize(print(IPPFormat::Text, "Hello", &column), "612 792"));
+  server.setMedia({"na_letter_8.5x11in"});
+  CHECK(hasSize(print(IPPFormat::Text, "Hello"), "612 792"));
+  // raster pages have their own size
+  CHECK(hasSize(print(IPPFormat::PwgRaster, raster), "4.32 0.48"));
+}
+
 int main() {
   testClient();
   testRaster();
   testStore();
+  testStoredContent();
   return testResult();
 }

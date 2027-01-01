@@ -258,6 +258,24 @@ class IPPServerT {
                        "job-canceled-at-device");
   }
 
+  /// Paper size of the job in 1/100 mm: the requested one or the default. Only
+  /// available until the job is final.
+  IPPMediaSize mediaSize(const Job& job) const {
+    IPPMediaSize result;
+    const Attribute* column = job.options.find("media-col");
+    const Attribute* size =
+        column != nullptr ? column->value().member("media-size") : nullptr;
+    if (size != nullptr) {
+      const Attribute* x = size->value().member("x-dimension");
+      const Attribute* y = size->value().member("y-dimension");
+      if (x != nullptr) result.x = x->asInt();
+      if (y != nullptr) result.y = y->asInt();
+    }
+    if (!result) result = IPPMediaSize::parse(job.option("media"));
+    if (!result && !media_.empty()) result = IPPMediaSize::parse(media_[0]);
+    return result;
+  }
+
   const char* path() const { return path_.c_str(); }
 
   /**
@@ -369,11 +387,6 @@ class IPPServerT {
       jobIds.clear();
       ippLogWarn(ippStatusText(newStatus), text);
     }
-  };
-
-  struct MediaSize {
-    int32_t x = 0;
-    int32_t y = 0;
   };
 
   static constexpr const char* sectionPrinter = "printer-description";
@@ -958,22 +971,8 @@ class IPPServerT {
     return result;
   }
 
-  /// Determines the size in 1/100 mm from names like iso_a4_210x297mm
-  static MediaSize mediaSize(const String& name) {
-    MediaSize result;
-    int start = name.lastIndexOf('_') + 1;
-    int separator = name.indexOf('x', start);
-    if (separator < 0) return result;
-    double factor = name.endsWith("in") ? 2540.0 : 100.0;
-    // atof() stops at the first character which is not part of the number
-    result.x = static_cast<int32_t>(atof(name.c_str() + start) * factor + 0.5);
-    result.y =
-        static_cast<int32_t>(atof(name.c_str() + separator + 1) * factor + 0.5);
-    return result;
-  }
-
   static Value sizeValue(const String& media) {
-    MediaSize size = mediaSize(media);
+    IPPMediaSize size = IPPMediaSize::parse(media);
     return Value::collection({Attribute::integer("x-dimension", size.x),
                               Attribute::integer("y-dimension", size.y)});
   }
@@ -1082,7 +1081,7 @@ class IPPServerT {
     const Attribute* y = size->value().member("y-dimension");
     if (x == nullptr || y == nullptr) return false;
     for (const String& m : media_) {
-      MediaSize s = mediaSize(m);
+      IPPMediaSize s = IPPMediaSize::parse(m);
       if (s.x == x->asInt() && s.y == y->asInt()) return true;
     }
     return false;

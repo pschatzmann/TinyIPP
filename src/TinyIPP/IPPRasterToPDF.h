@@ -39,11 +39,12 @@ class IPPRasterToPDFT {
   IPPRasterToPDFT(const IPPRasterToPDFT&) = delete;
   IPPRasterToPDFT& operator=(const IPPRasterToPDFT&) = delete;
 
-  /// Starts a new PDF document
-  bool begin(Print& out) {
+  /// Starts a new PDF document. The pages get the size of the raster pages: the
+  /// indicated size is only used for other content which is added with pdf().
+  bool begin(Print& out, PDFPageSize size = PDFPageSize::a4()) {
     reader_.begin();
     pdf_.setOutput(out);
-    return pdf_.begin();
+    return pdf_.begin(size);
   }
 
   /// Converts the next part of the raster document. Returns false on error.
@@ -61,14 +62,14 @@ class IPPRasterToPDFT {
   }
 
   /// To define e.g. the title: before end()
-  PDFDocument& pdf() { return pdf_; }
+  PDFCreator& pdf() { return pdf_; }
   /// To define the limits and to get the error
   IPPRasterReaderT<Allocator>& reader() { return reader_; }
 
  private:
   static constexpr uint32_t defaultDpi = 300;  // if there is no information
   IPPRasterReaderT<Allocator> reader_;
-  PDFDocument pdf_;
+  PDFCreator pdf_;
 
   static float points(uint32_t pixels, uint32_t dpi) {
     return static_cast<float>(pixels) * 72.0f /
@@ -79,9 +80,9 @@ class IPPRasterToPDFT {
     if (page.width > 0xFFFF || page.height > 0xFFFF) return false;
     pdf_.addPage(PDFPageSize(points(page.width, page.xDpi),
                              points(page.height, page.yDpi)));
-    PDFFormat format = page.bitsPerPixel == 1  ? PDFFormat::Gray1
-                       : page.bitsPerPixel == 8 ? PDFFormat::Gray8
-                                                : PDFFormat::RGB888;
+    PDFPixelFormat format = page.bitsPerPixel == 1  ? PDFPixelFormat::Gray1
+                       : page.bitsPerPixel == 8 ? PDFPixelFormat::Gray8
+                                                : PDFPixelFormat::RGB888;
     return pdf_.beginImage(static_cast<uint16_t>(page.width),
                            static_cast<uint16_t>(page.height), format);
   }
