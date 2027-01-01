@@ -2,7 +2,7 @@ var searchData=
 [
   ['octetstream_0',['OctetStream',['../namespaceIPPFormat.html#aae5e3071c356214da45521a9eb55ac76',1,'IPPFormat']]],
   ['octetstring_1',['OctetString',['../IPPTypes_8h.html#a3bd8a7021f523e40e93b2f9e98c19b62a326f7bd24567761f362d70162da15556',1,'IPPTypes.h']]],
-  ['ok_2',['ok',['../classIPPReader.html#aad9cb622d640e3211d3c2d8f1fd46aafaa60852f204ed8028c1c58808b746d115',1,'IPPReader::Ok'],['../IPPTypes_8h.html#ad56878d65abfb0eaa27539c1087a1a4baa60852f204ed8028c1c58808b746d115',1,'Ok:&#160;IPPTypes.h']]],
+  ['ok_2',['ok',['../IPPTypes_8h.html#ad56878d65abfb0eaa27539c1087a1a4baa60852f204ed8028c1c58808b746d115',1,'Ok:&#160;IPPTypes.h'],['../classIPPReader.html#aad9cb622d640e3211d3c2d8f1fd46aafaa60852f204ed8028c1c58808b746d115',1,'IPPReader::Ok']]],
   ['okconflicting_3',['OkConflicting',['../IPPTypes_8h.html#ad56878d65abfb0eaa27539c1087a1a4ba6267a64d53efcd19ea0639f69bb343fb',1,'IPPTypes.h']]],
   ['okignoredorsubstituted_4',['OkIgnoredOrSubstituted',['../IPPTypes_8h.html#ad56878d65abfb0eaa27539c1087a1a4bae0d6d1c1ca514e45be2142d728b68c99',1,'IPPTypes.h']]],
   ['onidentify_5',['onIdentify',['../classIPPServerT.html#a8e72c8d40337cdc6132cf753d11082d9',1,'IPPServerT']]],
@@ -15,14 +15,15 @@ var searchData=
   ['onpagestart_12',['onPageStart',['../classIPPRasterReaderT.html#adaefdf1005835f33728af7d938714a2a',1,'IPPRasterReaderT']]],
   ['onstored_13',['onStored',['../classIPPPDFStoreT.html#afda587214ca67710a7f32fb6f2ec798a',1,'IPPPDFStoreT']]],
   ['openxps_14',['OpenXps',['../namespaceIPPFormat.html#a239de9fd1d805415d60d4a09a17c8e9e',1,'IPPFormat']]],
-  ['operation_15',['operation',['../IPPTypes_8h.html#a3bd8a7021f523e40e93b2f9e98c19b62a2a78ed76450c3cb42320882b3e055b31',1,'Operation:&#160;IPPTypes.h'],['../structIPPMessageT.html#a6b6bdc77ce81074cd6c14b2b5db6cb18',1,'IPPMessageT::operation()']]],
+  ['operation_15',['operation',['../structIPPMessageT.html#a6b6bdc77ce81074cd6c14b2b5db6cb18',1,'IPPMessageT::operation()'],['../IPPTypes_8h.html#a3bd8a7021f523e40e93b2f9e98c19b62a2a78ed76450c3cb42320882b3e055b31',1,'Operation:&#160;IPPTypes.h']]],
   ['operationnotsupported_16',['OperationNotSupported',['../IPPTypes_8h.html#ad56878d65abfb0eaa27539c1087a1a4bad33cd6bd60ba089d4551762e5fc0b640',1,'IPPTypes.h']]],
-  ['operator_21_3d_17',['operator!=',['../IPPAllocator_8h.html#a97a1118b5b9190d0d7f6e43d6eb4902d',1,'operator!=():&#160;IPPAllocator.h'],['../classIPPValueT.html#a70920a8687f90250f012c27e862e1b13',1,'IPPValueT::operator!=()']]],
-  ['operator_3d_18',['operator=',['../classIPPServerT.html#ae2c3e523e4bb85ef96cc4b308052f392',1,'IPPServerT::operator=()'],['../classIPPRasterToPDFT.html#af5d3ce0624f9f1c5fd1df7b6826a14a2',1,'IPPRasterToPDFT::operator=()'],['../classIPPPDFStoreT.html#ab710110a7b70b3e2d3e3b1b35e1c718c',1,'IPPPDFStoreT::operator=()']]],
-  ['operator_3d_3d_19',['operator==',['../IPPAllocator_8h.html#a5352a652b00b9902ec0c5e029890e32d',1,'operator==():&#160;IPPAllocator.h'],['../classIPPValueT.html#a4e1c2d988a6c3d2fdc1a045e70772215',1,'IPPValueT::operator==()']]],
-  ['option_20',['option',['../structIPPJobT.html#a7792a333093305fc68a8ca8f6c0a2f33',1,'IPPJobT']]],
-  ['options_21',['options',['../structIPPJobT.html#a168a1453bda292d24d6a38bdc971cfa8',1,'IPPJobT']]],
-  ['orientation_22',['orientation',['../structIPPJobOptions.html#a938776886a71f29b34f7293f801fb78a',1,'IPPJobOptions']]],
-  ['other_23',['other',['../structIPPJobOptions.html#a1eb641530b8b96f591dfb39ab9fa26ba',1,'IPPJobOptions']]],
-  ['overview_24',['Overview',['../index.html#autotoc_md1',1,'']]]
+  ['operator_20bool_17',['operator bool',['../structIPPMediaSize.html#a9a4f0daf2c17aa791a0b6cae4d7eb6ce',1,'IPPMediaSize']]],
+  ['operator_21_3d_18',['operator!=',['../IPPAllocator_8h.html#a97a1118b5b9190d0d7f6e43d6eb4902d',1,'operator!=():&#160;IPPAllocator.h'],['../classIPPValueT.html#a70920a8687f90250f012c27e862e1b13',1,'IPPValueT::operator!=()']]],
+  ['operator_3d_19',['operator=',['../classIPPServerT.html#ae2c3e523e4bb85ef96cc4b308052f392',1,'IPPServerT::operator=()'],['../classIPPRasterToPDFT.html#af5d3ce0624f9f1c5fd1df7b6826a14a2',1,'IPPRasterToPDFT::operator=()'],['../classIPPPDFStoreT.html#ab710110a7b70b3e2d3e3b1b35e1c718c',1,'IPPPDFStoreT::operator=()']]],
+  ['operator_3d_3d_20',['operator==',['../classIPPValueT.html#a4e1c2d988a6c3d2fdc1a045e70772215',1,'IPPValueT::operator==()'],['../IPPAllocator_8h.html#a5352a652b00b9902ec0c5e029890e32d',1,'operator==():&#160;IPPAllocator.h']]],
+  ['option_21',['option',['../structIPPJobT.html#a7792a333093305fc68a8ca8f6c0a2f33',1,'IPPJobT']]],
+  ['options_22',['options',['../structIPPJobT.html#a168a1453bda292d24d6a38bdc971cfa8',1,'IPPJobT']]],
+  ['orientation_23',['orientation',['../structIPPJobOptions.html#a938776886a71f29b34f7293f801fb78a',1,'IPPJobOptions']]],
+  ['other_24',['other',['../structIPPJobOptions.html#a1eb641530b8b96f591dfb39ab9fa26ba',1,'IPPJobOptions']]],
+  ['overview_25',['Overview',['../index.html#autotoc_md1',1,'']]]
 ];

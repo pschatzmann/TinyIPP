@@ -238,6 +238,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a2d22bddc94fa436ae52251afc7c2f1d7" id="r_a2d22bddc94fa436ae52251afc7c2f1d7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIPPServerT.html#a2d22bddc94fa436ae52251afc7c2f1d7">cancelJob</a> (int32_t id)</td></tr>
 <tr class="memdesc:a2d22bddc94fa436ae52251afc7c2f1d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancels the job.  <br /></td></tr>
 <tr class="separator:a2d22bddc94fa436ae52251afc7c2f1d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad5350876656b9cb1824874e211ec728a" id="r_ad5350876656b9cb1824874e211ec728a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structIPPMediaSize.html">IPPMediaSize</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIPPServerT.html#ad5350876656b9cb1824874e211ec728a">mediaSize</a> (const <a class="el" href="classIPPServerT.html#a6f3396a2a154c7dad664174224fd24d9">Job</a> &amp;<a class="el" href="classIPPServerT.html#a140319dfc53aa6c10464e776f24325b5">job</a>) const</td></tr>
+<tr class="separator:ad5350876656b9cb1824874e211ec728a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae6dbc7c1001733f7e60fcbdec63cd088" id="r_ae6dbc7c1001733f7e60fcbdec63cd088"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classIPPServerT.html#ae6dbc7c1001733f7e60fcbdec63cd088">path</a> () const</td></tr>
 <tr class="separator:ae6dbc7c1001733f7e60fcbdec63cd088"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7b307f5f2babbc0fba7176d10b87aafa" id="r_a7b307f5f2babbc0fba7176d10b87aafa"><td class="memTemplParams" colspan="2">template&lt;class MdnsT &gt; </td></tr>
@@ -855,6 +857,35 @@ template&lt;class Allocator  = IPPAllocatorPSRAM&lt;&gt;&gt; </div>
 </div><div class="memdoc">
 
 <p>To be called in the Arduino loop. </p>
+
+</div>
+</div>
+<a id="ad5350876656b9cb1824874e211ec728a" name="ad5350876656b9cb1824874e211ec728a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5350876656b9cb1824874e211ec728a">&#9670;&#160;</a></span>mediaSize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class Allocator  = IPPAllocatorPSRAM&lt;&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structIPPMediaSize.html">IPPMediaSize</a> <a class="el" href="classIPPServerT.html">IPPServerT</a>&lt; Allocator &gt;::mediaSize </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classIPPServerT.html#a6f3396a2a154c7dad664174224fd24d9">Job</a> &amp;&#160;</td>
+          <td class="paramname"><em>job</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Paper size of the job in 1/100 mm: the requested one or the default. Only available until the job is final. </p>
 
 </div>
 </div>

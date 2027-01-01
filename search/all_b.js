@@ -1,7 +1,7 @@
 var searchData=
 [
   ['language_0',['Language',['../IPPTypes_8h.html#a3bd8a7021f523e40e93b2f9e98c19b62a4994a8ffeba4ac3140beb89e8d41f174',1,'IPPTypes.h']]],
-  ['length_1',['length',['../classIPPHttpInput.html#adb5cd869f01518d31bd0cd0251871880aba2a9c6c8c77e03f83ef8bf543612275',1,'IPPHttpInput::Length'],['../structIPPHttpHeader.html#ab823ae533c0920bdad76a2f38e069a60',1,'IPPHttpHeader::length']]],
+  ['length_1',['length',['../structIPPHttpHeader.html#ab823ae533c0920bdad76a2f38e069a60',1,'IPPHttpHeader::length'],['../classIPPHttpInput.html#adb5cd869f01518d31bd0cd0251871880aba2a9c6c8c77e03f83ef8bf543612275',1,'IPPHttpInput::Length']]],
   ['lengthat_2',['lengthAt',['../classIPPValueT.html#a89568f71f423ee60e70d2f1ec7c4c98e',1,'IPPValueT']]],
   ['level_3',['Level',['../classIPPLogger.html#adaf984f7f09cc2807a5dc3ca8180c8d8',1,'IPPLogger']]],
   ['library_4',['Why a new Library?',['../index.html#autotoc_md3',1,'']]],

@@ -85,222 +85,323 @@ $(document).ready(function() { init_codefold(0); });
 <a href="IPPPDFStore_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;functional&gt;</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;memory&gt;</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;utility&gt;</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="IPPRasterToPDF_8h.html">IPPRasterToPDF.h</a>&quot;</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="IPPServer_8h.html">IPPServer.h</a>&quot;</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#ifndef TINYIPP_MAX_FILE_NAME</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#if defined(ESP32) || defined(ESP8266) || defined(ARDUINO_ARCH_RP2040) || \</span></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">    defined(HOST)</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#define TINYIPP_MAX_FILE_NAME 40</span></div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#else</span></div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="IPPPDFStore_8h.html#a0048aa9d8f5fc7318bd52ca8e994673d">   21</a></span><span class="preprocessor">#define TINYIPP_MAX_FILE_NAME 8</span></div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="keyword">template</span> &lt;<span class="keyword">class</span> Allocator = IPPAllocatorPSRAM&lt;&gt;&gt;</div>
-<div class="foldopen" id="foldopen00045" data-start="{" data-end="};">
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="classIPPPDFStoreT.html">   45</a></span><span class="keyword">class </span><a class="code hl_class" href="classIPPPDFStoreT.html">IPPPDFStoreT</a> {</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="classIPPPDFStoreT.html#a41d664fd8b03c65c7e19e8f2dd407bae">   47</a></span>  <span class="keyword">using </span><a class="code hl_class" href="classIPPServerT.html">Server</a> = <a class="code hl_class" href="classIPPServerT.html">IPPServerT&lt;Allocator&gt;</a>;</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="classIPPPDFStoreT.html#af20464d9c523a2f864cc559f2b156a4c">   48</a></span>  <span class="keyword">using </span><a class="code hl_typedef" href="classIPPPDFStoreT.html#af20464d9c523a2f864cc559f2b156a4c">Job</a> = <span class="keyword">typename</span> <a class="code hl_typedef" href="classIPPServerT.html#a6f3396a2a154c7dad664174224fd24d9">Server::Job</a>;</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="classIPPPDFStoreT.html#a615c5cce4837a30315163563ef63061c">   49</a></span>  <span class="keyword">using </span><a class="code hl_typedef" href="classIPPPDFStoreT.html#a615c5cce4837a30315163563ef63061c">StoredCallback</a> = std::function&lt;void(<a class="code hl_typedef" href="classIPPPDFStoreT.html#af20464d9c523a2f864cc559f2b156a4c">Job</a>&amp; job, <span class="keyword">const</span> <span class="keywordtype">char</span>* fileName)&gt;;</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="classIPPPDFStoreT.html#ab1d34a3bb14b501feeee9d3adbac995f">   51</a></span>  <a class="code hl_function" href="classIPPPDFStoreT.html#ab1d34a3bb14b501feeee9d3adbac995f">IPPPDFStoreT</a>() = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>  <span class="comment">// the callbacks of the server refer to this object</span></div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="classIPPPDFStoreT.html#a6a304fd03b19dce9f77f410c3d97a9d3">   53</a></span>  <a class="code hl_function" href="classIPPPDFStoreT.html#a6a304fd03b19dce9f77f410c3d97a9d3">IPPPDFStoreT</a>(<span class="keyword">const</span> <a class="code hl_class" href="classIPPPDFStoreT.html">IPPPDFStoreT</a>&amp;) = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="classIPPPDFStoreT.html#ab710110a7b70b3e2d3e3b1b35e1c718c">   54</a></span>  <a class="code hl_class" href="classIPPPDFStoreT.html">IPPPDFStoreT</a>&amp; <a class="code hl_function" href="classIPPPDFStoreT.html#ab710110a7b70b3e2d3e3b1b35e1c718c">operator=</a>(<span class="keyword">const</span> <a class="code hl_class" href="classIPPPDFStoreT.html">IPPPDFStoreT</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;string.h&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;functional&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;memory&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;utility&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="IPPRasterToPDF_8h.html">IPPRasterToPDF.h</a>&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="IPPServer_8h.html">IPPServer.h</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#ifndef TINYIPP_MAX_FILE_NAME</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#if defined(ESP32) || defined(ARDUINO_ARCH_RP2040) || defined(HOST)</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#define TINYIPP_MAX_FILE_NAME 40</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#elif defined(ESP8266)</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#define TINYIPP_MAX_FILE_NAME 27</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="IPPPDFStore_8h.html#a0048aa9d8f5fc7318bd52ca8e994673d">   25</a></span><span class="preprocessor">#define TINYIPP_MAX_FILE_NAME 8</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="keyword">template</span> &lt;<span class="keyword">class</span> Allocator = IPPAllocatorPSRAM&lt;&gt;&gt;</div>
+<div class="foldopen" id="foldopen00050" data-start="{" data-end="};">
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="classIPPPDFStoreT.html">   50</a></span><span class="keyword">class </span><a class="code hl_class" href="classIPPPDFStoreT.html">IPPPDFStoreT</a> {</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="classIPPPDFStoreT.html#a41d664fd8b03c65c7e19e8f2dd407bae">   52</a></span>  <span class="keyword">using </span><a class="code hl_class" href="classIPPServerT.html">Server</a> = <a class="code hl_class" href="classIPPServerT.html">IPPServerT&lt;Allocator&gt;</a>;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="classIPPPDFStoreT.html#af20464d9c523a2f864cc559f2b156a4c">   53</a></span>  <span class="keyword">using </span><a class="code hl_typedef" href="classIPPPDFStoreT.html#af20464d9c523a2f864cc559f2b156a4c">Job</a> = <span class="keyword">typename</span> <a class="code hl_typedef" href="classIPPServerT.html#a6f3396a2a154c7dad664174224fd24d9">Server::Job</a>;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="classIPPPDFStoreT.html#a615c5cce4837a30315163563ef63061c">   54</a></span>  <span class="keyword">using </span><a class="code hl_typedef" href="classIPPPDFStoreT.html#a615c5cce4837a30315163563ef63061c">StoredCallback</a> = std::function&lt;void(<a class="code hl_typedef" href="classIPPPDFStoreT.html#af20464d9c523a2f864cc559f2b156a4c">Job</a>&amp; job, <span class="keyword">const</span> <span class="keywordtype">char</span>* fileName)&gt;;</div>
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>  <span class="keyword">template</span> &lt;<span class="keyword">class</span> FS, <span class="keyword">class</span> Mode&gt;</div>
-<div class="foldopen" id="foldopen00065" data-start="{" data-end="}">
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="classIPPPDFStoreT.html#adc09c5c03f1263282ac2b9b0fab5a218">   65</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classIPPPDFStoreT.html#adc09c5c03f1263282ac2b9b0fab5a218">begin</a>(<a class="code hl_class" href="classIPPServerT.html">Server</a>&amp; server, FS&amp; fileSystem, Mode mode,</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>             <span class="keyword">const</span> <span class="keywordtype">char</span>* folder = <span class="stringliteral">&quot;/&quot;</span>) {</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    server_ = &amp;server;</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    files_.reset(<span class="keyword">new</span> FilesT&lt;FS, Mode&gt;(fileSystem, mode));</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    folder_ = folder;</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    server.<a class="code hl_function" href="classIPPServerT.html#adef998c9b16eec35dc618d2db2b07796">setFormats</a>({<a class="code hl_variable" href="namespaceIPPFormat.html#a359155c68b2e07c38be806de1843bb05">IPPFormat::Pdf</a>, <a class="code hl_variable" href="namespaceIPPFormat.html#a6e154b11f679f4359a50dd5b09d9a5e0">IPPFormat::PwgRaster</a>, <a class="code hl_variable" href="namespaceIPPFormat.html#a7f439d88f8245ea7daac0d063db683d2">IPPFormat::Text</a>});</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    server.<a class="code hl_function" href="classIPPServerT.html#ac5dc50eb77ca5f72d6fbd4461cc17a3c">setAutoComplete</a>(<span class="keyword">false</span>);  <span class="comment">// a job is completed when the file is</span></div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    server.<a class="code hl_function" href="classIPPServerT.html#a4c40a3e2b12c62a7baae5cf9833ead24">onJobStart</a>([<span class="keyword">this</span>](<a class="code hl_typedef" href="classIPPPDFStoreT.html#af20464d9c523a2f864cc559f2b156a4c">Job</a>&amp; job) { <span class="keywordflow">return</span> start(job); });</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    server.<a class="code hl_function" href="classIPPServerT.html#aeb24d128dab0c5ecd7b653d7bb4366ff">onJobData</a>([<span class="keyword">this</span>](<a class="code hl_typedef" href="classIPPPDFStoreT.html#af20464d9c523a2f864cc559f2b156a4c">Job</a>&amp;, <span class="keyword">const</span> uint8_t* data, <span class="keywordtype">size_t</span> len) {</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>      <span class="keywordflow">return</span> write(data, len);</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    });</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    server.<a class="code hl_function" href="classIPPServerT.html#ab3a962e487405ddc4fa7676ed4e18cfa">onJobEnd</a>([<span class="keyword">this</span>](<a class="code hl_typedef" href="classIPPPDFStoreT.html#af20464d9c523a2f864cc559f2b156a4c">Job</a>&amp; job) { end(job); });</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>  }</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="classIPPPDFStoreT.html#ab1d34a3bb14b501feeee9d3adbac995f">   56</a></span>  <a class="code hl_function" href="classIPPPDFStoreT.html#ab1d34a3bb14b501feeee9d3adbac995f">IPPPDFStoreT</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>  <span class="comment">// the callbacks of the server refer to this object</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="classIPPPDFStoreT.html#a6a304fd03b19dce9f77f410c3d97a9d3">   58</a></span>  <a class="code hl_function" href="classIPPPDFStoreT.html#a6a304fd03b19dce9f77f410c3d97a9d3">IPPPDFStoreT</a>(<span class="keyword">const</span> <a class="code hl_class" href="classIPPPDFStoreT.html">IPPPDFStoreT</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="classIPPPDFStoreT.html#ab710110a7b70b3e2d3e3b1b35e1c718c">   59</a></span>  <a class="code hl_class" href="classIPPPDFStoreT.html">IPPPDFStoreT</a>&amp; <a class="code hl_function" href="classIPPPDFStoreT.html#ab710110a7b70b3e2d3e3b1b35e1c718c">operator=</a>(<span class="keyword">const</span> <a class="code hl_class" href="classIPPPDFStoreT.html">IPPPDFStoreT</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>  <span class="keyword">template</span> &lt;<span class="keyword">class</span> FS, <span class="keyword">class</span> Mode&gt;</div>
+<div class="foldopen" id="foldopen00070" data-start="{" data-end="}">
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="classIPPPDFStoreT.html#adc09c5c03f1263282ac2b9b0fab5a218">   70</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classIPPPDFStoreT.html#adc09c5c03f1263282ac2b9b0fab5a218">begin</a>(<a class="code hl_class" href="classIPPServerT.html">Server</a>&amp; server, FS&amp; fileSystem, Mode mode,</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>             <span class="keyword">const</span> <span class="keywordtype">char</span>* folder = <span class="stringliteral">&quot;/&quot;</span>) {</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    server_ = &amp;server;</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    files_.reset(<span class="keyword">new</span> FilesT&lt;FS, Mode&gt;(fileSystem, mode));</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    folder_ = folder;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="comment">// the first one is used if the client does not declare the format</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    server.<a class="code hl_function" href="classIPPServerT.html#adef998c9b16eec35dc618d2db2b07796">setFormats</a>({<a class="code hl_variable" href="namespaceIPPFormat.html#a7f439d88f8245ea7daac0d063db683d2">IPPFormat::Text</a>, <a class="code hl_variable" href="namespaceIPPFormat.html#a359155c68b2e07c38be806de1843bb05">IPPFormat::Pdf</a>, <a class="code hl_variable" href="namespaceIPPFormat.html#a6e154b11f679f4359a50dd5b09d9a5e0">IPPFormat::PwgRaster</a>});</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    server.<a class="code hl_function" href="classIPPServerT.html#ac5dc50eb77ca5f72d6fbd4461cc17a3c">setAutoComplete</a>(<span class="keyword">false</span>);  <span class="comment">// a job is completed when the file is</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    server.<a class="code hl_function" href="classIPPServerT.html#a4c40a3e2b12c62a7baae5cf9833ead24">onJobStart</a>([<span class="keyword">this</span>](<a class="code hl_typedef" href="classIPPPDFStoreT.html#af20464d9c523a2f864cc559f2b156a4c">Job</a>&amp; job) { <span class="keywordflow">return</span> start(job); });</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    server.<a class="code hl_function" href="classIPPServerT.html#aeb24d128dab0c5ecd7b653d7bb4366ff">onJobData</a>([<span class="keyword">this</span>](<a class="code hl_typedef" href="classIPPPDFStoreT.html#af20464d9c523a2f864cc559f2b156a4c">Job</a>&amp; job, <span class="keyword">const</span> uint8_t* data, <span class="keywordtype">size_t</span> len) {</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>      <span class="keywordflow">return</span> write(job, data, len);</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    });</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    server.<a class="code hl_function" href="classIPPServerT.html#ab3a962e487405ddc4fa7676ed4e18cfa">onJobEnd</a>([<span class="keyword">this</span>](<a class="code hl_typedef" href="classIPPPDFStoreT.html#af20464d9c523a2f864cc559f2b156a4c">Job</a>&amp; job) { end(job); });</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>  }</div>
 </div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="classIPPPDFStoreT.html#afda587214ca67710a7f32fb6f2ec798a">   80</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classIPPPDFStoreT.html#afda587214ca67710a7f32fb6f2ec798a">onStored</a>(<a class="code hl_typedef" href="classIPPPDFStoreT.html#a615c5cce4837a30315163563ef63061c">StoredCallback</a> callback) { onStored_ = callback; }</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
-<div class="foldopen" id="foldopen00083" data-start="{" data-end="}">
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="classIPPPDFStoreT.html#af3b1dcf32989d1b70c9a7409fdd2b8e2">   83</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classIPPPDFStoreT.html#af3b1dcf32989d1b70c9a7409fdd2b8e2">setTextFont</a>(PDFFont font, <span class="keywordtype">float</span> size) {</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    font_ = font;</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    fontSize_ = size;</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>  }</div>
-</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno"><a class="line" href="classIPPPDFStoreT.html#afda587214ca67710a7f32fb6f2ec798a">   86</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classIPPPDFStoreT.html#afda587214ca67710a7f32fb6f2ec798a">onStored</a>(<a class="code hl_typedef" href="classIPPPDFStoreT.html#a615c5cce4837a30315163563ef63061c">StoredCallback</a> callback) { onStored_ = callback; }</div>
 <div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
-<div class="foldopen" id="foldopen00090" data-start="{" data-end="}">
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="classIPPPDFStoreT.html#acf46070e3895d886ac1f9230fd575f0b">   90</a></span>  <span class="keyword">static</span> String <a class="code hl_function" href="classIPPPDFStoreT.html#acf46070e3895d886ac1f9230fd575f0b">baseName</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="classIPPPDFStoreT.html#af20464d9c523a2f864cc559f2b156a4c">Job</a>&amp; job) {</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    String text = job.name;</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keywordflow">if</span> (text == <span class="stringliteral">&quot;Untitled&quot;</span> &amp;&amp; job.documentName.length() &gt; 0)</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>      text = job.documentName;</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    text = text.substring(text.lastIndexOf(<span class="charliteral">&#39;/&#39;</span>) + 1);</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <span class="keywordtype">int</span> dot = text.lastIndexOf(<span class="charliteral">&#39;.&#39;</span>);</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <span class="comment">// remove the extension, e.g. .docx</span></div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="keywordflow">if</span> (dot &gt; 0 &amp;&amp; <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(text.length()) - dot &lt;= 5)</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>      text = text.substring(0, dot);</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    String result;</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> j = 0; j &lt; text.length(); j++) {</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>      <span class="keywordflow">if</span> (result.length() &gt;= <a class="code hl_define" href="IPPPDFStore_8h.html#a0048aa9d8f5fc7318bd52ca8e994673d">TINYIPP_MAX_FILE_NAME</a>) <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>      <span class="keywordtype">char</span> c = text[j];</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>      <span class="keywordflow">if</span> ((c &gt;= <span class="charliteral">&#39;a&#39;</span> &amp;&amp; c &lt;= <span class="charliteral">&#39;z&#39;</span>) || (c &gt;= <span class="charliteral">&#39;A&#39;</span> &amp;&amp; c &lt;= <span class="charliteral">&#39;Z&#39;</span>) ||</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>          (c &gt;= <span class="charliteral">&#39;0&#39;</span> &amp;&amp; c &lt;= <span class="charliteral">&#39;9&#39;</span>) || c == <span class="charliteral">&#39;-&#39;</span>) {</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        result += c;</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>      } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (result.length() &gt; 0 &amp;&amp; !result.endsWith(<span class="stringliteral">&quot;_&quot;</span>)) {</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>        result += <span class="charliteral">&#39;_&#39;</span>;</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>      }</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    }</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="keywordflow">return</span> result.length() &gt; 0 ? result : String(<span class="stringliteral">&quot;document&quot;</span>);</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>  }</div>
+<div class="foldopen" id="foldopen00089" data-start="{" data-end="}">
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="classIPPPDFStoreT.html#af3b1dcf32989d1b70c9a7409fdd2b8e2">   89</a></span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classIPPPDFStoreT.html#af3b1dcf32989d1b70c9a7409fdd2b8e2">setTextFont</a>(PDFFont font, <span class="keywordtype">float</span> size) {</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    font_ = font;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    fontSize_ = size;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>  }</div>
 </div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> <span class="keyword">private</span>:</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>  <span class="keyword">class </span>Files {</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>   <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <span class="keyword">virtual</span> ~Files() = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    <span class="keyword">virtual</span> Print* open(<span class="keyword">const</span> <span class="keywordtype">char</span>* name) = 0;</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> close() = 0;</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    <span class="keyword">virtual</span> <span class="keywordtype">bool</span> exists(<span class="keyword">const</span> <span class="keywordtype">char</span>* name) = 0;</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> remove(<span class="keyword">const</span> <span class="keywordtype">char</span>* name) = 0;</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>  };</div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span> </div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>  <span class="keyword">template</span> &lt;<span class="keyword">class</span> FS, <span class="keyword">class</span> Mode&gt;</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>  <span class="keyword">class </span>FilesT : <span class="keyword">public</span> Files {</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>   <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    FilesT(FS&amp; fs, Mode mode) : fs_(fs), mode_(mode) {}</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    Print* open(<span class="keyword">const</span> <span class="keywordtype">char</span>* name)<span class="keyword"> override </span>{</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>      file_ = fs_.open(name, mode_);</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>      <span class="keywordflow">return</span> file_ ? &amp;file_ : <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    }</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    <span class="keywordtype">void</span> close()<span class="keyword"> override </span>{ file_.close(); }</div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <span class="keywordtype">bool</span> exists(<span class="keyword">const</span> <span class="keywordtype">char</span>* name)<span class="keyword"> override </span>{ <span class="keywordflow">return</span> fs_.exists(name); }</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <span class="keywordtype">void</span> remove(<span class="keyword">const</span> <span class="keywordtype">char</span>* name)<span class="keyword"> override </span>{ fs_.remove(name); }</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span> </div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>   <span class="keyword">private</span>:</div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    FS&amp; fs_;</div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    Mode mode_;</div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    <span class="keyword">decltype</span>(std::declval&lt;FS&amp;&gt;().open(<span class="stringliteral">&quot;&quot;</span>, std::declval&lt;Mode&gt;())) file_;</div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>  };</div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span> </div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>  <span class="keyword">enum class</span> Kind : uint8_t { <a class="code hl_variable" href="namespaceIPPFormat.html#a359155c68b2e07c38be806de1843bb05">Pdf</a>, Raster, <a class="code hl_variable" href="namespaceIPPFormat.html#a7f439d88f8245ea7daac0d063db683d2">Text</a> };</div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">int</span> maxFiles = 9999;  <span class="comment">// with the same name</span></div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span> </div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>  <a class="code hl_typedef" href="classIPPPDFStoreT.html#a41d664fd8b03c65c7e19e8f2dd407bae">Server</a>* server_ = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>  std::unique_ptr&lt;Files&gt; files_;</div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>  Print* file_ = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>  String folder_;</div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>  String fileName_;</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>  Kind kind_ = Kind::Pdf;</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>  <a class="code hl_class" href="classIPPRasterToPDFT.html">IPPRasterToPDFT&lt;Allocator&gt;</a> converter_;</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>  PDFFont font_ = PDFFont::Courier;</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>  <span class="keywordtype">float</span> fontSize_ = 10;</div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>  <a class="code hl_typedef" href="classIPPPDFStoreT.html#a615c5cce4837a30315163563ef63061c">StoredCallback</a> onStored_;</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span> </div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>  <span class="keywordtype">bool</span> findFileName(<span class="keyword">const</span> <a class="code hl_typedef" href="classIPPPDFStoreT.html#af20464d9c523a2f864cc559f2b156a4c">Job</a>&amp; job) {</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>    String name = <a class="code hl_function" href="classIPPPDFStoreT.html#acf46070e3895d886ac1f9230fd575f0b">baseName</a>(job);</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    String suffix;</div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> number = 2; number &lt;= maxFiles; number++) {</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>      fileName_ = folder_;</div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>      fileName_ += name.substring(0, <a class="code hl_define" href="IPPPDFStore_8h.html#a0048aa9d8f5fc7318bd52ca8e994673d">TINYIPP_MAX_FILE_NAME</a> - suffix.length());</div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>      fileName_ += suffix;</div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>      fileName_ += <span class="stringliteral">&quot;.pdf&quot;</span>;</div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>      <span class="keywordflow">if</span> (!files_-&gt;exists(fileName_.c_str())) <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>      suffix = <span class="stringliteral">&quot;-&quot;</span>;</div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>      suffix += String(number);</div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    }</div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    <a class="code hl_function" href="IPPLogger_8h.html#ad24e9d50a4d40e6f962fc95b9bd3fff9">ippLogError</a>(<span class="stringliteral">&quot;no free file name for&quot;</span>, job.name.c_str());</div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>  }</div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span> </div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>  <span class="keywordtype">bool</span> start(<span class="keyword">const</span> <a class="code hl_typedef" href="classIPPPDFStoreT.html#af20464d9c523a2f864cc559f2b156a4c">Job</a>&amp; job) {</div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    <span class="keywordflow">if</span> (!findFileName(job)) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    file_ = files_-&gt;open(fileName_.c_str());</div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    <span class="keywordflow">if</span> (file_ == <span class="keyword">nullptr</span>) {</div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>      <a class="code hl_function" href="IPPLogger_8h.html#ad24e9d50a4d40e6f962fc95b9bd3fff9">ippLogError</a>(<span class="stringliteral">&quot;could not create the file&quot;</span>, fileName_.c_str());</div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>      <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span> </div>
+<div class="foldopen" id="foldopen00096" data-start="{" data-end="}">
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno"><a class="line" href="classIPPPDFStoreT.html#acf46070e3895d886ac1f9230fd575f0b">   96</a></span>  <span class="keyword">static</span> String <a class="code hl_function" href="classIPPPDFStoreT.html#acf46070e3895d886ac1f9230fd575f0b">baseName</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="classIPPPDFStoreT.html#af20464d9c523a2f864cc559f2b156a4c">Job</a>&amp; job) {</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    String text = job.name;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <span class="keywordflow">if</span> (text == <span class="stringliteral">&quot;Untitled&quot;</span> &amp;&amp; job.documentName.length() &gt; 0)</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>      text = job.documentName;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    text = text.substring(text.lastIndexOf(<span class="charliteral">&#39;/&#39;</span>) + 1);</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="keywordtype">int</span> dot = text.lastIndexOf(<span class="charliteral">&#39;.&#39;</span>);</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <span class="comment">// remove the extension, e.g. .docx</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <span class="keywordflow">if</span> (dot &gt; 0 &amp;&amp; <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(text.length()) - dot &lt;= 5)</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>      text = text.substring(0, dot);</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    String result;</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> j = 0; j &lt; text.length(); j++) {</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>      <span class="keywordflow">if</span> (result.length() &gt;= <a class="code hl_define" href="IPPPDFStore_8h.html#a0048aa9d8f5fc7318bd52ca8e994673d">TINYIPP_MAX_FILE_NAME</a>) <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>      <span class="keywordtype">char</span> c = text[j];</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>      <span class="keywordflow">if</span> ((c &gt;= <span class="charliteral">&#39;a&#39;</span> &amp;&amp; c &lt;= <span class="charliteral">&#39;z&#39;</span>) || (c &gt;= <span class="charliteral">&#39;A&#39;</span> &amp;&amp; c &lt;= <span class="charliteral">&#39;Z&#39;</span>) ||</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>          (c &gt;= <span class="charliteral">&#39;0&#39;</span> &amp;&amp; c &lt;= <span class="charliteral">&#39;9&#39;</span>) || c == <span class="charliteral">&#39;-&#39;</span>) {</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        result += c;</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>      } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (result.length() &gt; 0 &amp;&amp; !result.endsWith(<span class="stringliteral">&quot;_&quot;</span>)) {</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        result += <span class="charliteral">&#39;_&#39;</span>;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>      }</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    }</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    <span class="keywordflow">return</span> result.length() &gt; 0 ? result : String(<span class="stringliteral">&quot;document&quot;</span>);</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>  }</div>
+</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span> </div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>  <span class="keyword">class </span>Files : <span class="keyword">public</span> Print {</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>   <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    <span class="keyword">virtual</span> ~Files() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    <span class="keyword">virtual</span> <span class="keywordtype">bool</span> open(<span class="keyword">const</span> <span class="keywordtype">char</span>* name) = 0;</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    <span class="keyword">virtual</span> <span class="keywordtype">bool</span> close() = 0;</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    <span class="keyword">virtual</span> <span class="keywordtype">bool</span> exists(<span class="keyword">const</span> <span class="keywordtype">char</span>* name) = 0;</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> remove(<span class="keyword">const</span> <span class="keywordtype">char</span>* name) = 0;</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <span class="keyword">using </span>Print::write;</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>  };</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span> </div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>  <span class="keyword">template</span> &lt;<span class="keyword">class</span> FS, <span class="keyword">class</span> Mode&gt;</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>  <span class="keyword">class </span>FilesT : <span class="keyword">public</span> Files {</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>   <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    FilesT(FS&amp; fs, Mode mode) : fs_(fs), mode_(mode) {}</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <span class="keywordtype">bool</span> open(<span class="keyword">const</span> <span class="keywordtype">char</span>* name)<span class="keyword"> override </span>{</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>      name_ = name;</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>      size_ = 0;</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>      file_ = fs_.open(name, mode_);</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>      <span class="keywordflow">return</span> file_ ? true : <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    }</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    <span class="keywordtype">size_t</span> write(uint8_t value)<span class="keyword"> override </span>{ <span class="keywordflow">return</span> write(&amp;value, 1); }</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    <span class="keywordtype">size_t</span> write(<span class="keyword">const</span> uint8_t* data, <span class="keywordtype">size_t</span> len)<span class="keyword"> override </span>{</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>      <span class="keywordtype">size_t</span> result = file_.write(data, len);</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>      <span class="keywordflow">if</span> (result &lt;= len) size_ += result;</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>      <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    }</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    <span class="keywordtype">bool</span> close()<span class="keyword"> override </span>{</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>      file_.close();</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>      <span class="comment">// The last data is often written by close(), which does not report errors:</span></div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>      <span class="comment">// so we check the size of the file</span></div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>      file_ = openToRead(fs_, 0);</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>      <span class="keywordflow">if</span> (!file_) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>      <span class="keywordtype">bool</span> result = <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(file_.size()) == size_;</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>      file_.close();</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>      <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    }</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>    <span class="keywordtype">bool</span> exists(<span class="keyword">const</span> <span class="keywordtype">char</span>* name)<span class="keyword"> override </span>{ <span class="keywordflow">return</span> fs_.exists(name); }</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    <span class="keywordtype">void</span> remove(<span class="keyword">const</span> <span class="keywordtype">char</span>* name)<span class="keyword"> override </span>{ fs_.remove(name); }</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span> </div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>   <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    <span class="keyword">using </span>FileT = <span class="keyword">decltype</span>(std::declval&lt;FS&amp;&gt;().open(<span class="stringliteral">&quot;&quot;</span>, std::declval&lt;Mode&gt;()));</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    FS&amp; fs_;</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    Mode mode_;</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    String name_;</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    uint64_t size_ = 0;  <span class="comment">// written bytes</span></div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    FileT file_;</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span> </div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    <span class="keyword">template</span> &lt;<span class="keyword">class</span> F&gt;</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>    <span class="keyword">auto</span> openToRead(F&amp; fs, <span class="keywordtype">int</span>)</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>        -&gt; <span class="keyword">decltype</span>(fs.open(std::declval&lt;const char*&gt;())) {</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>      <span class="keywordflow">return</span> fs.open(name_.c_str());</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    }</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    <span class="keyword">template</span> &lt;<span class="keyword">class</span> F&gt;</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    FileT openToRead(F&amp; fs, <span class="keywordtype">long</span>) {</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>      <span class="keywordflow">return</span> fs.open(name_.c_str(), <span class="stringliteral">&quot;r&quot;</span>);</div>
 <div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    }</div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>    kind_ = job.format.equalsIgnoreCase(<a class="code hl_variable" href="namespaceIPPFormat.html#a359155c68b2e07c38be806de1843bb05">IPPFormat::Pdf</a>) ? Kind::Pdf</div>
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>            : job.format.equalsIgnoreCase(<a class="code hl_variable" href="namespaceIPPFormat.html#a6e154b11f679f4359a50dd5b09d9a5e0">IPPFormat::PwgRaster</a>) ||</div>
-<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>                    job.format.equalsIgnoreCase(<a class="code hl_variable" href="namespaceIPPFormat.html#ab13272d16b4cc94fa84d34b93818b2dd">IPPFormat::Urf</a>)</div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>                ? Kind::Raster</div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>                : Kind::Text;</div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>    <span class="keywordflow">if</span> (kind_ == Kind::Pdf) <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    <span class="comment">// the title must stay valid until the end: the job does</span></div>
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>    converter_.<a class="code hl_function" href="classIPPRasterToPDFT.html#a9e8f92ca7237664ccce446508aad143d">pdf</a>().setTitle(job.name.c_str());</div>
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    <span class="comment">// errors are reported by the next write()</span></div>
-<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    converter_.<a class="code hl_function" href="classIPPRasterToPDFT.html#adfecd7017bd0b0f7517ff7de08cf8ed8">begin</a>(*file_);</div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    <span class="keywordflow">if</span> (kind_ == Kind::Text) converter_.<a class="code hl_function" href="classIPPRasterToPDFT.html#a9e8f92ca7237664ccce446508aad143d">pdf</a>().setFont(font_, fontSize_);</div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>  }</div>
-<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span> </div>
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>  <span class="keywordtype">bool</span> write(<span class="keyword">const</span> uint8_t* data, <span class="keywordtype">size_t</span> len) {</div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    <span class="keywordflow">if</span> (writeData(data, len)) <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    <a class="code hl_function" href="IPPLogger_8h.html#ad24e9d50a4d40e6f962fc95b9bd3fff9">ippLogError</a>(<span class="stringliteral">&quot;could not write to the file&quot;</span>, fileName_.c_str());</div>
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>  }</div>
-<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span> </div>
-<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>  <span class="keywordtype">bool</span> writeData(<span class="keyword">const</span> uint8_t* data, <span class="keywordtype">size_t</span> len) {</div>
-<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    <span class="keywordflow">switch</span> (kind_) {</div>
-<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>      <span class="keywordflow">case</span> Kind::Pdf:</div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>        <span class="keywordflow">return</span> file_-&gt;write(data, len) == len;</div>
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>      <span class="keywordflow">case</span> Kind::Raster:</div>
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>        <span class="keywordflow">return</span> converter_.<a class="code hl_function" href="classIPPRasterToPDFT.html#ace96f86a41e327337d3478cf5bf00d1c">write</a>(data, len);</div>
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>      <span class="keywordflow">default</span>:</div>
-<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>        <span class="keywordflow">return</span> converter_.<a class="code hl_function" href="classIPPRasterToPDFT.html#a9e8f92ca7237664ccce446508aad143d">pdf</a>().write(data, len) == len;</div>
-<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>    }</div>
-<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>  }</div>
-<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span> </div>
-<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>  <span class="keywordtype">void</span> end(<a class="code hl_typedef" href="classIPPPDFStoreT.html#af20464d9c523a2f864cc559f2b156a4c">Job</a>&amp; job) {</div>
-<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>    <span class="keywordtype">bool</span> ok = kind_ == Kind::Pdf      ? true</div>
-<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>              : kind_ == Kind::Raster ? converter_.<a class="code hl_function" href="classIPPRasterToPDFT.html#aa9e2f7e91a1158ac8dff5ecea2e2d86b">end</a>()</div>
-<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>                                      : converter_.<a class="code hl_function" href="classIPPRasterToPDFT.html#a9e8f92ca7237664ccce446508aad143d">pdf</a>().end();</div>
-<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>    files_-&gt;close();</div>
-<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>    file_ = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>    <span class="comment">// it is already final if it was canceled or if the connection was lost</span></div>
-<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>    <span class="keywordflow">if</span> (job.isFinal() || !ok) {</div>
-<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>      files_-&gt;remove(fileName_.c_str());</div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>      <a class="code hl_function" href="IPPLogger_8h.html#ad24e9d50a4d40e6f962fc95b9bd3fff9">ippLogError</a>(<span class="stringliteral">&quot;removed the incomplete file&quot;</span>, fileName_.c_str());</div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>      server_-&gt;abortJob(job.id);</div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>      <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>    }</div>
-<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>    server_-&gt;completeJob(job.id);</div>
-<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>    <span class="keywordflow">if</span> (onStored_) onStored_(job, fileName_.c_str());</div>
-<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>  }</div>
-<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>};</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>  };</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span> </div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>  <span class="keyword">enum class</span> Kind : uint8_t { <a class="code hl_enumvalue" href="IPPTypes_8h.html#a3bd8a7021f523e40e93b2f9e98c19b62a88183b946cc5f0e8c96b2e66e1c74a7e">Unknown</a>, <a class="code hl_variable" href="namespaceIPPFormat.html#a359155c68b2e07c38be806de1843bb05">Pdf</a>, Raster, <a class="code hl_variable" href="namespaceIPPFormat.html#a7f439d88f8245ea7daac0d063db683d2">Text</a> };</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>  <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">int</span> maxFiles = 9999;  <span class="comment">// with the same name</span></div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span> </div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>  <a class="code hl_typedef" href="classIPPPDFStoreT.html#a41d664fd8b03c65c7e19e8f2dd407bae">Server</a>* server_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>  std::unique_ptr&lt;Files&gt; files_;</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>  String folder_;</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>  String fileName_;</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>  Kind kind_ = Kind::Unknown;</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>  uint8_t head_[8];  <span class="comment">// start of the document, to detect the kind</span></div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>  <span class="keywordtype">size_t</span> headSize_ = 0;</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>  uint32_t feeds_ = 0;  <span class="comment">// form feeds and new lines which are held back</span></div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>  uint32_t lines_ = 0;</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>  <a class="code hl_class" href="classIPPRasterToPDFT.html">IPPRasterToPDFT&lt;Allocator&gt;</a> converter_;</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>  PDFFont font_ = PDFFont::Courier;</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>  <span class="keywordtype">float</span> fontSize_ = 10;</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>  <a class="code hl_typedef" href="classIPPPDFStoreT.html#a615c5cce4837a30315163563ef63061c">StoredCallback</a> onStored_;</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span> </div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>  <span class="keywordtype">bool</span> findFileName(<span class="keyword">const</span> <a class="code hl_typedef" href="classIPPPDFStoreT.html#af20464d9c523a2f864cc559f2b156a4c">Job</a>&amp; job) {</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    String name = <a class="code hl_function" href="classIPPPDFStoreT.html#acf46070e3895d886ac1f9230fd575f0b">baseName</a>(job);</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>    String suffix;</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> number = 2; number &lt;= maxFiles; number++) {</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>      fileName_ = folder_;</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>      fileName_ += name.substring(0, <a class="code hl_define" href="IPPPDFStore_8h.html#a0048aa9d8f5fc7318bd52ca8e994673d">TINYIPP_MAX_FILE_NAME</a> - suffix.length());</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>      fileName_ += suffix;</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>      fileName_ += <span class="stringliteral">&quot;.pdf&quot;</span>;</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>      <span class="keywordflow">if</span> (!files_-&gt;exists(fileName_.c_str())) <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>      suffix = <span class="stringliteral">&quot;-&quot;</span>;</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>      suffix += String(number);</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>    }</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>    <a class="code hl_function" href="IPPLogger_8h.html#ad24e9d50a4d40e6f962fc95b9bd3fff9">ippLogError</a>(<span class="stringliteral">&quot;no free file name for&quot;</span>, job.name.c_str());</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>  }</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span> </div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>  <span class="keywordtype">bool</span> start(<span class="keyword">const</span> <a class="code hl_typedef" href="classIPPPDFStoreT.html#af20464d9c523a2f864cc559f2b156a4c">Job</a>&amp; job) {</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>    <span class="keywordflow">if</span> (!findFileName(job)) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>    <span class="keywordflow">if</span> (!files_-&gt;open(fileName_.c_str())) {</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>      <a class="code hl_function" href="IPPLogger_8h.html#ad24e9d50a4d40e6f962fc95b9bd3fff9">ippLogError</a>(<span class="stringliteral">&quot;could not create the file&quot;</span>, fileName_.c_str());</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>      <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    }</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    kind_ = Kind::Unknown;</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>    headSize_ = 0;</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>  }</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span> </div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>  <span class="keywordtype">bool</span> write(<span class="keyword">const</span> <a class="code hl_typedef" href="classIPPPDFStoreT.html#af20464d9c523a2f864cc559f2b156a4c">Job</a>&amp; job, <span class="keyword">const</span> uint8_t* data, <span class="keywordtype">size_t</span> len) {</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>    <span class="keywordflow">if</span> (kind_ == Kind::Unknown) {</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>      <span class="comment">// the first part can be very short</span></div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>      <span class="keywordflow">while</span> (len &gt; 0 &amp;&amp; headSize_ &lt; <span class="keyword">sizeof</span>(head_)) {</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>        head_[headSize_++] = *data++;</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>        len--;</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>      }</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>      <span class="keywordflow">if</span> (headSize_ == <span class="keyword">sizeof</span>(head_) &amp;&amp; !beginDocument(job)) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>    }</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>    <span class="keywordflow">return</span> len == 0 || writeData(data, len);</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>  }</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span> </div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>  <span class="keywordtype">bool</span> startsWith(<span class="keyword">const</span> <span class="keywordtype">char</span>* text)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>    <span class="keywordtype">size_t</span> len = strlen(text);</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    <span class="keywordflow">return</span> headSize_ &gt;= len &amp;&amp; memcmp(head_, text, len) == 0;</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>  }</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span> </div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>  Kind findKind(<span class="keyword">const</span> <a class="code hl_typedef" href="classIPPPDFStoreT.html#af20464d9c523a2f864cc559f2b156a4c">Job</a>&amp; job)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    <span class="keywordflow">if</span> (startsWith(<span class="stringliteral">&quot;%PDF-&quot;</span>)) <span class="keywordflow">return</span> Kind::Pdf;</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    <span class="keywordflow">if</span> (startsWith(<span class="stringliteral">&quot;RaS2&quot;</span>) || startsWith(<span class="stringliteral">&quot;UNIRAST&quot;</span>)) <span class="keywordflow">return</span> Kind::Raster;</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    <span class="comment">// the format can have parameters</span></div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>    <span class="keywordtype">int</span> end = job.format.indexOf(<span class="charliteral">&#39;;&#39;</span>);</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>    String format = end &lt; 0 ? job.format : job.format.substring(0, end);</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>    format.trim();</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>    <span class="keywordflow">if</span> (format.equalsIgnoreCase(<a class="code hl_variable" href="namespaceIPPFormat.html#a359155c68b2e07c38be806de1843bb05">IPPFormat::Pdf</a>)) {</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>      <a class="code hl_function" href="IPPLogger_8h.html#a8d2392bf2ed499b09f8db205cb218eda">ippLogWarn</a>(<span class="stringliteral">&quot;no PDF header:&quot;</span>, job.name.c_str());</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>      <span class="keywordflow">return</span> Kind::Pdf;</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>    }</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>    <span class="keywordtype">bool</span> isRaster = format.equalsIgnoreCase(<a class="code hl_variable" href="namespaceIPPFormat.html#a6e154b11f679f4359a50dd5b09d9a5e0">IPPFormat::PwgRaster</a>) ||</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>                    format.equalsIgnoreCase(<a class="code hl_variable" href="namespaceIPPFormat.html#ab13272d16b4cc94fa84d34b93818b2dd">IPPFormat::Urf</a>);</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>    <span class="keywordflow">return</span> isRaster ? Kind::Raster : Kind::Text;</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>  }</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span> </div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>  <span class="keywordtype">bool</span> beginDocument(<span class="keyword">const</span> <a class="code hl_typedef" href="classIPPPDFStoreT.html#af20464d9c523a2f864cc559f2b156a4c">Job</a>&amp; job) {</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>    kind_ = findKind(job);</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>    <span class="keywordflow">if</span> (kind_ != Kind::Pdf) {</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>      <a class="code hl_struct" href="structIPPMediaSize.html">IPPMediaSize</a> media = server_-&gt;mediaSize(job);</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>      PDFPageSize size = PDFPageSize::a4();</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>      <span class="keywordflow">if</span> (media)</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>        size = PDFPageSize::mm(<span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(media.<a class="code hl_variable" href="structIPPMediaSize.html#a2b8f27179a2d27097ba5ab03b1a2fbe7">x</a>) / 100.0f,</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>                               <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(media.<a class="code hl_variable" href="structIPPMediaSize.html#a4056a5773495d922f94938d207b1622d">y</a>) / 100.0f);</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>      <span class="comment">// the title must stay valid until the end: the job does</span></div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>      converter_.<a class="code hl_function" href="classIPPRasterToPDFT.html#a660648f70a5f7f0ee97b9478b3949799">pdf</a>().setTitle(job.name.c_str());</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>      <span class="comment">// errors are reported by the next write</span></div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>      converter_.<a class="code hl_function" href="classIPPRasterToPDFT.html#adff78bb9dbe0a0b3f1459a80012077a6">begin</a>(*files_, size);</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>    }</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>    <span class="keywordflow">if</span> (kind_ == Kind::Text) {</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>      converter_.<a class="code hl_function" href="classIPPRasterToPDFT.html#a660648f70a5f7f0ee97b9478b3949799">pdf</a>().setFont(font_, fontSize_);</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>      feeds_ = lines_ = 0;</div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>    }</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>    <span class="keywordflow">return</span> writeData(head_, headSize_);</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>  }</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span> </div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>  <span class="keywordtype">bool</span> writeData(<span class="keyword">const</span> uint8_t* data, <span class="keywordtype">size_t</span> len) {</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>    <span class="keywordtype">bool</span> ok = kind_ == Kind::Pdf      ? files_-&gt;write(data, len) == len</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>              : kind_ == Kind::Raster ? converter_.<a class="code hl_function" href="classIPPRasterToPDFT.html#ace96f86a41e327337d3478cf5bf00d1c">write</a>(data, len)</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>                                      : writeText(data, len);</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>    <span class="keywordflow">if</span> (!ok) <a class="code hl_function" href="IPPLogger_8h.html#ad24e9d50a4d40e6f962fc95b9bd3fff9">ippLogError</a>(<span class="stringliteral">&quot;could not write to the file&quot;</span>, fileName_.c_str());</div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>    <span class="keywordflow">return</span> ok;</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>  }</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span> </div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>  <span class="keywordtype">bool</span> writeText(<span class="keyword">const</span> uint8_t* data, <span class="keywordtype">size_t</span> len) {</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>    PDFCreator&amp; pdf = converter_.<a class="code hl_function" href="classIPPRasterToPDFT.html#a660648f70a5f7f0ee97b9478b3949799">pdf</a>();</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>    <span class="keywordflow">for</span> (<span class="keywordtype">size_t</span> j = 0; j &lt; len; j++) {</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>      uint8_t c = data[j];</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>      <span class="keywordflow">if</span> (c == <span class="charliteral">&#39;\f&#39;</span>) {</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>        feeds_++;</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>        lines_ = 0;</div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>      } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (feeds_ &gt; 0 &amp;&amp; c == <span class="charliteral">&#39;\r&#39;</span>) {</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>        <span class="comment">// not needed by the PDF</span></div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>      } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (feeds_ &gt; 0 &amp;&amp; c == <span class="charliteral">&#39;\n&#39;</span>) {</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>        lines_++;</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>      } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>        <span class="keywordflow">for</span> (; feeds_ &gt; 0; feeds_--) pdf.write(<span class="keyword">static_cast&lt;</span>uint8_t<span class="keyword">&gt;</span>(<span class="charliteral">&#39;\f&#39;</span>));</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>        <span class="keywordflow">for</span> (; lines_ &gt; 0; lines_--) pdf.write(<span class="keyword">static_cast&lt;</span>uint8_t<span class="keyword">&gt;</span>(<span class="charliteral">&#39;\n&#39;</span>));</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>        <span class="keywordflow">if</span> (pdf.write(c) != 1) <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>      }</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>    }</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>    <span class="keywordflow">return</span> pdf.isOk();</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>  }</div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span> </div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>  <span class="keywordtype">void</span> end(<a class="code hl_typedef" href="classIPPPDFStoreT.html#af20464d9c523a2f864cc559f2b156a4c">Job</a>&amp; job) {</div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>    <span class="comment">// it is already final if it was canceled or if the connection was lost</span></div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>    <span class="keywordtype">bool</span> ok = !job.isFinal();</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>    <span class="comment">// very short documents</span></div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>    <span class="keywordflow">if</span> (ok &amp;&amp; kind_ == Kind::Unknown) ok = beginDocument(job);</div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>    <span class="keywordflow">if</span> (kind_ == Kind::Raster) {</div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>      <span class="keywordflow">if</span> (!converter_.<a class="code hl_function" href="classIPPRasterToPDFT.html#aa9e2f7e91a1158ac8dff5ecea2e2d86b">end</a>()) ok = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (kind_ == Kind::Text) {</div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>      <span class="keywordflow">if</span> (!converter_.<a class="code hl_function" href="classIPPRasterToPDFT.html#a660648f70a5f7f0ee97b9478b3949799">pdf</a>().end()) ok = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>    }</div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>    <span class="keywordflow">if</span> (!files_-&gt;close() &amp;&amp; ok) {</div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>      <a class="code hl_function" href="IPPLogger_8h.html#ad24e9d50a4d40e6f962fc95b9bd3fff9">ippLogError</a>(<span class="stringliteral">&quot;could not write to the file&quot;</span>, fileName_.c_str());</div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>      ok = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>    }</div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>    <span class="keywordflow">if</span> (!ok) {</div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>      files_-&gt;remove(fileName_.c_str());</div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>      <a class="code hl_function" href="IPPLogger_8h.html#ad24e9d50a4d40e6f962fc95b9bd3fff9">ippLogError</a>(<span class="stringliteral">&quot;removed the incomplete file&quot;</span>, fileName_.c_str());</div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>      server_-&gt;abortJob(job.id);</div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>      <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>    }</div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>    server_-&gt;completeJob(job.id);</div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>    <span class="keywordflow">if</span> (onStored_) onStored_(job, fileName_.c_str());</div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>  }</div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>};</div>
 </div>
-<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span> </div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno"><a class="line" href="IPPPDFStore_8h.html#abd51b3c98c914c2c2dd2a3c930493bb8">  229</a></span><span class="keyword">using </span><a class="code hl_class" href="classIPPPDFStoreT.html">IPPPDFStore</a> = <a class="code hl_class" href="classIPPPDFStoreT.html">IPPPDFStoreT&lt;&gt;</a>;</div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span> </div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno"><a class="line" href="IPPPDFStore_8h.html#abd51b3c98c914c2c2dd2a3c930493bb8">  337</a></span><span class="keyword">using </span><a class="code hl_class" href="classIPPPDFStoreT.html">IPPPDFStore</a> = <a class="code hl_class" href="classIPPPDFStoreT.html">IPPPDFStoreT&lt;&gt;</a>;</div>
+<div class="ttc" id="aIPPLogger_8h_html_a8d2392bf2ed499b09f8db205cb218eda"><div class="ttname"><a href="IPPLogger_8h.html#a8d2392bf2ed499b09f8db205cb218eda">ippLogWarn</a></div><div class="ttdeci">void ippLogWarn(const char *msg, const char *detail=nullptr)</div><div class="ttdef"><b>Definition</b> IPPLogger.h:60</div></div>
 <div class="ttc" id="aIPPLogger_8h_html_ad24e9d50a4d40e6f962fc95b9bd3fff9"><div class="ttname"><a href="IPPLogger_8h.html#ad24e9d50a4d40e6f962fc95b9bd3fff9">ippLogError</a></div><div class="ttdeci">void ippLogError(const char *msg, const char *detail=nullptr)</div><div class="ttdef"><b>Definition</b> IPPLogger.h:57</div></div>
-<div class="ttc" id="aIPPPDFStore_8h_html_a0048aa9d8f5fc7318bd52ca8e994673d"><div class="ttname"><a href="IPPPDFStore_8h.html#a0048aa9d8f5fc7318bd52ca8e994673d">TINYIPP_MAX_FILE_NAME</a></div><div class="ttdeci">#define TINYIPP_MAX_FILE_NAME</div><div class="ttdef"><b>Definition</b> IPPPDFStore.h:21</div></div>
+<div class="ttc" id="aIPPPDFStore_8h_html_a0048aa9d8f5fc7318bd52ca8e994673d"><div class="ttname"><a href="IPPPDFStore_8h.html#a0048aa9d8f5fc7318bd52ca8e994673d">TINYIPP_MAX_FILE_NAME</a></div><div class="ttdeci">#define TINYIPP_MAX_FILE_NAME</div><div class="ttdef"><b>Definition</b> IPPPDFStore.h:25</div></div>
 <div class="ttc" id="aIPPRasterToPDF_8h_html"><div class="ttname"><a href="IPPRasterToPDF_8h.html">IPPRasterToPDF.h</a></div><div class="ttdoc">Converts PWG raster and URF documents to PDF.</div></div>
 <div class="ttc" id="aIPPServer_8h_html"><div class="ttname"><a href="IPPServer_8h.html">IPPServer.h</a></div><div class="ttdoc">IPP print server.</div></div>
-<div class="ttc" id="aclassIPPPDFStoreT_html"><div class="ttname"><a href="classIPPPDFStoreT.html">IPPPDFStoreT</a></div><div class="ttdoc">Virtual PDF printer: stores each job of an IPPServer as PDF file, with the name of the job....</div><div class="ttdef"><b>Definition</b> IPPPDFStore.h:45</div></div>
-<div class="ttc" id="aclassIPPPDFStoreT_html_a41d664fd8b03c65c7e19e8f2dd407bae"><div class="ttname"><a href="classIPPPDFStoreT.html#a41d664fd8b03c65c7e19e8f2dd407bae">IPPPDFStoreT::Server</a></div><div class="ttdeci">IPPServerT&lt; Allocator &gt; Server</div><div class="ttdef"><b>Definition</b> IPPPDFStore.h:47</div></div>
-<div class="ttc" id="aclassIPPPDFStoreT_html_a615c5cce4837a30315163563ef63061c"><div class="ttname"><a href="classIPPPDFStoreT.html#a615c5cce4837a30315163563ef63061c">IPPPDFStoreT::StoredCallback</a></div><div class="ttdeci">std::function&lt; void(Job &amp;job, const char *fileName)&gt; StoredCallback</div><div class="ttdef"><b>Definition</b> IPPPDFStore.h:49</div></div>
+<div class="ttc" id="aIPPTypes_8h_html_a3bd8a7021f523e40e93b2f9e98c19b62a88183b946cc5f0e8c96b2e66e1c74a7e"><div class="ttname"><a href="IPPTypes_8h.html#a3bd8a7021f523e40e93b2f9e98c19b62a88183b946cc5f0e8c96b2e66e1c74a7e">IPPTag::Unknown</a></div><div class="ttdeci">@ Unknown</div></div>
+<div class="ttc" id="aclassIPPPDFStoreT_html"><div class="ttname"><a href="classIPPPDFStoreT.html">IPPPDFStoreT</a></div><div class="ttdoc">Virtual PDF printer: stores each job of an IPPServer as PDF file, with the name of the job....</div><div class="ttdef"><b>Definition</b> IPPPDFStore.h:50</div></div>
+<div class="ttc" id="aclassIPPPDFStoreT_html_a41d664fd8b03c65c7e19e8f2dd407bae"><div class="ttname"><a href="classIPPPDFStoreT.html#a41d664fd8b03c65c7e19e8f2dd407bae">IPPPDFStoreT::Server</a></div><div class="ttdeci">IPPServerT&lt; Allocator &gt; Server</div><div class="ttdef"><b>Definition</b> IPPPDFStore.h:52</div></div>
+<div class="ttc" id="aclassIPPPDFStoreT_html_a615c5cce4837a30315163563ef63061c"><div class="ttname"><a href="classIPPPDFStoreT.html#a615c5cce4837a30315163563ef63061c">IPPPDFStoreT::StoredCallback</a></div><div class="ttdeci">std::function&lt; void(Job &amp;job, const char *fileName)&gt; StoredCallback</div><div class="ttdef"><b>Definition</b> IPPPDFStore.h:54</div></div>
 <div class="ttc" id="aclassIPPPDFStoreT_html_a6a304fd03b19dce9f77f410c3d97a9d3"><div class="ttname"><a href="classIPPPDFStoreT.html#a6a304fd03b19dce9f77f410c3d97a9d3">IPPPDFStoreT::IPPPDFStoreT</a></div><div class="ttdeci">IPPPDFStoreT(const IPPPDFStoreT &amp;)=delete</div></div>
 <div class="ttc" id="aclassIPPPDFStoreT_html_ab1d34a3bb14b501feeee9d3adbac995f"><div class="ttname"><a href="classIPPPDFStoreT.html#ab1d34a3bb14b501feeee9d3adbac995f">IPPPDFStoreT::IPPPDFStoreT</a></div><div class="ttdeci">IPPPDFStoreT()=default</div></div>
 <div class="ttc" id="aclassIPPPDFStoreT_html_ab710110a7b70b3e2d3e3b1b35e1c718c"><div class="ttname"><a href="classIPPPDFStoreT.html#ab710110a7b70b3e2d3e3b1b35e1c718c">IPPPDFStoreT::operator=</a></div><div class="ttdeci">IPPPDFStoreT &amp; operator=(const IPPPDFStoreT &amp;)=delete</div></div>
-<div class="ttc" id="aclassIPPPDFStoreT_html_acf46070e3895d886ac1f9230fd575f0b"><div class="ttname"><a href="classIPPPDFStoreT.html#acf46070e3895d886ac1f9230fd575f0b">IPPPDFStoreT::baseName</a></div><div class="ttdeci">static String baseName(const Job &amp;job)</div><div class="ttdef"><b>Definition</b> IPPPDFStore.h:90</div></div>
-<div class="ttc" id="aclassIPPPDFStoreT_html_adc09c5c03f1263282ac2b9b0fab5a218"><div class="ttname"><a href="classIPPPDFStoreT.html#adc09c5c03f1263282ac2b9b0fab5a218">IPPPDFStoreT::begin</a></div><div class="ttdeci">void begin(Server &amp;server, FS &amp;fileSystem, Mode mode, const char *folder=&quot;/&quot;)</div><div class="ttdoc">Defines the formats and the job callbacks of the server. Both the server and the file system must sta...</div><div class="ttdef"><b>Definition</b> IPPPDFStore.h:65</div></div>
-<div class="ttc" id="aclassIPPPDFStoreT_html_af20464d9c523a2f864cc559f2b156a4c"><div class="ttname"><a href="classIPPPDFStoreT.html#af20464d9c523a2f864cc559f2b156a4c">IPPPDFStoreT::Job</a></div><div class="ttdeci">typename Server::Job Job</div><div class="ttdef"><b>Definition</b> IPPPDFStore.h:48</div></div>
-<div class="ttc" id="aclassIPPPDFStoreT_html_af3b1dcf32989d1b70c9a7409fdd2b8e2"><div class="ttname"><a href="classIPPPDFStoreT.html#af3b1dcf32989d1b70c9a7409fdd2b8e2">IPPPDFStoreT::setTextFont</a></div><div class="ttdeci">void setTextFont(PDFFont font, float size)</div><div class="ttdoc">Font for the plain text documents.</div><div class="ttdef"><b>Definition</b> IPPPDFStore.h:83</div></div>
-<div class="ttc" id="aclassIPPPDFStoreT_html_afda587214ca67710a7f32fb6f2ec798a"><div class="ttname"><a href="classIPPPDFStoreT.html#afda587214ca67710a7f32fb6f2ec798a">IPPPDFStoreT::onStored</a></div><div class="ttdeci">void onStored(StoredCallback callback)</div><div class="ttdoc">Called after a file was stored: the name includes the folder.</div><div class="ttdef"><b>Definition</b> IPPPDFStore.h:80</div></div>
+<div class="ttc" id="aclassIPPPDFStoreT_html_acf46070e3895d886ac1f9230fd575f0b"><div class="ttname"><a href="classIPPPDFStoreT.html#acf46070e3895d886ac1f9230fd575f0b">IPPPDFStoreT::baseName</a></div><div class="ttdeci">static String baseName(const Job &amp;job)</div><div class="ttdef"><b>Definition</b> IPPPDFStore.h:96</div></div>
+<div class="ttc" id="aclassIPPPDFStoreT_html_adc09c5c03f1263282ac2b9b0fab5a218"><div class="ttname"><a href="classIPPPDFStoreT.html#adc09c5c03f1263282ac2b9b0fab5a218">IPPPDFStoreT::begin</a></div><div class="ttdeci">void begin(Server &amp;server, FS &amp;fileSystem, Mode mode, const char *folder=&quot;/&quot;)</div><div class="ttdoc">Defines the formats and the job callbacks of the server. Both the server and the file system must sta...</div><div class="ttdef"><b>Definition</b> IPPPDFStore.h:70</div></div>
+<div class="ttc" id="aclassIPPPDFStoreT_html_af20464d9c523a2f864cc559f2b156a4c"><div class="ttname"><a href="classIPPPDFStoreT.html#af20464d9c523a2f864cc559f2b156a4c">IPPPDFStoreT::Job</a></div><div class="ttdeci">typename Server::Job Job</div><div class="ttdef"><b>Definition</b> IPPPDFStore.h:53</div></div>
+<div class="ttc" id="aclassIPPPDFStoreT_html_af3b1dcf32989d1b70c9a7409fdd2b8e2"><div class="ttname"><a href="classIPPPDFStoreT.html#af3b1dcf32989d1b70c9a7409fdd2b8e2">IPPPDFStoreT::setTextFont</a></div><div class="ttdeci">void setTextFont(PDFFont font, float size)</div><div class="ttdoc">Font for the plain text documents.</div><div class="ttdef"><b>Definition</b> IPPPDFStore.h:89</div></div>
+<div class="ttc" id="aclassIPPPDFStoreT_html_afda587214ca67710a7f32fb6f2ec798a"><div class="ttname"><a href="classIPPPDFStoreT.html#afda587214ca67710a7f32fb6f2ec798a">IPPPDFStoreT::onStored</a></div><div class="ttdeci">void onStored(StoredCallback callback)</div><div class="ttdoc">Called after a file was stored: the name includes the folder.</div><div class="ttdef"><b>Definition</b> IPPPDFStore.h:86</div></div>
 <div class="ttc" id="aclassIPPRasterToPDFT_html"><div class="ttname"><a href="classIPPRasterToPDFT.html">IPPRasterToPDFT</a></div><div class="ttdoc">Converts received raster pages to a PDF document, e.g. to store the print jobs in files....</div><div class="ttdef"><b>Definition</b> IPPRasterToPDF.h:29</div></div>
-<div class="ttc" id="aclassIPPRasterToPDFT_html_a9e8f92ca7237664ccce446508aad143d"><div class="ttname"><a href="classIPPRasterToPDFT.html#a9e8f92ca7237664ccce446508aad143d">IPPRasterToPDFT::pdf</a></div><div class="ttdeci">PDFDocument &amp; pdf()</div><div class="ttdoc">To define e.g. the title: before end()</div><div class="ttdef"><b>Definition</b> IPPRasterToPDF.h:64</div></div>
-<div class="ttc" id="aclassIPPRasterToPDFT_html_aa9e2f7e91a1158ac8dff5ecea2e2d86b"><div class="ttname"><a href="classIPPRasterToPDFT.html#aa9e2f7e91a1158ac8dff5ecea2e2d86b">IPPRasterToPDFT::end</a></div><div class="ttdeci">bool end()</div><div class="ttdef"><b>Definition</b> IPPRasterToPDF.h:56</div></div>
-<div class="ttc" id="aclassIPPRasterToPDFT_html_ace96f86a41e327337d3478cf5bf00d1c"><div class="ttname"><a href="classIPPRasterToPDFT.html#ace96f86a41e327337d3478cf5bf00d1c">IPPRasterToPDFT::write</a></div><div class="ttdeci">bool write(const uint8_t *data, size_t len)</div><div class="ttdoc">Converts the next part of the raster document. Returns false on error.</div><div class="ttdef"><b>Definition</b> IPPRasterToPDF.h:50</div></div>
-<div class="ttc" id="aclassIPPRasterToPDFT_html_adfecd7017bd0b0f7517ff7de08cf8ed8"><div class="ttname"><a href="classIPPRasterToPDFT.html#adfecd7017bd0b0f7517ff7de08cf8ed8">IPPRasterToPDFT::begin</a></div><div class="ttdeci">bool begin(Print &amp;out)</div><div class="ttdoc">Starts a new PDF document.</div><div class="ttdef"><b>Definition</b> IPPRasterToPDF.h:43</div></div>
+<div class="ttc" id="aclassIPPRasterToPDFT_html_a660648f70a5f7f0ee97b9478b3949799"><div class="ttname"><a href="classIPPRasterToPDFT.html#a660648f70a5f7f0ee97b9478b3949799">IPPRasterToPDFT::pdf</a></div><div class="ttdeci">PDFCreator &amp; pdf()</div><div class="ttdoc">To define e.g. the title: before end()</div><div class="ttdef"><b>Definition</b> IPPRasterToPDF.h:65</div></div>
+<div class="ttc" id="aclassIPPRasterToPDFT_html_aa9e2f7e91a1158ac8dff5ecea2e2d86b"><div class="ttname"><a href="classIPPRasterToPDFT.html#aa9e2f7e91a1158ac8dff5ecea2e2d86b">IPPRasterToPDFT::end</a></div><div class="ttdeci">bool end()</div><div class="ttdef"><b>Definition</b> IPPRasterToPDF.h:57</div></div>
+<div class="ttc" id="aclassIPPRasterToPDFT_html_ace96f86a41e327337d3478cf5bf00d1c"><div class="ttname"><a href="classIPPRasterToPDFT.html#ace96f86a41e327337d3478cf5bf00d1c">IPPRasterToPDFT::write</a></div><div class="ttdeci">bool write(const uint8_t *data, size_t len)</div><div class="ttdoc">Converts the next part of the raster document. Returns false on error.</div><div class="ttdef"><b>Definition</b> IPPRasterToPDF.h:51</div></div>
+<div class="ttc" id="aclassIPPRasterToPDFT_html_adff78bb9dbe0a0b3f1459a80012077a6"><div class="ttname"><a href="classIPPRasterToPDFT.html#adff78bb9dbe0a0b3f1459a80012077a6">IPPRasterToPDFT::begin</a></div><div class="ttdeci">bool begin(Print &amp;out, PDFPageSize size=PDFPageSize::a4())</div><div class="ttdef"><b>Definition</b> IPPRasterToPDF.h:44</div></div>
 <div class="ttc" id="aclassIPPServerT_html"><div class="ttname"><a href="classIPPServerT.html">IPPServerT</a></div><div class="ttdoc">A network printer: receives print jobs and passes the documents to a Print or to callbacks.</div><div class="ttdef"><b>Definition</b> IPPServer.h:47</div></div>
 <div class="ttc" id="aclassIPPServerT_html_a4c40a3e2b12c62a7baae5cf9833ead24"><div class="ttname"><a href="classIPPServerT.html#a4c40a3e2b12c62a7baae5cf9833ead24">IPPServerT::onJobStart</a></div><div class="ttdeci">void onJobStart(JobStartCallback callback)</div><div class="ttdoc">Called before the first data: return false to reject the job.</div><div class="ttdef"><b>Definition</b> IPPServer.h:137</div></div>
 <div class="ttc" id="aclassIPPServerT_html_a6f3396a2a154c7dad664174224fd24d9"><div class="ttname"><a href="classIPPServerT.html#a6f3396a2a154c7dad664174224fd24d9">IPPServerT::Job</a></div><div class="ttdeci">IPPJobT&lt; Allocator &gt; Job</div><div class="ttdef"><b>Definition</b> IPPServer.h:54</div></div>
@@ -312,6 +413,9 @@ $(document).ready(function() { init_codefold(0); });
 <div class="ttc" id="anamespaceIPPFormat_html_a6e154b11f679f4359a50dd5b09d9a5e0"><div class="ttname"><a href="namespaceIPPFormat.html#a6e154b11f679f4359a50dd5b09d9a5e0">IPPFormat::PwgRaster</a></div><div class="ttdeci">constexpr const char * PwgRaster</div><div class="ttdef"><b>Definition</b> IPPTypes.h:23</div></div>
 <div class="ttc" id="anamespaceIPPFormat_html_a7f439d88f8245ea7daac0d063db683d2"><div class="ttname"><a href="namespaceIPPFormat.html#a7f439d88f8245ea7daac0d063db683d2">IPPFormat::Text</a></div><div class="ttdeci">constexpr const char * Text</div><div class="ttdef"><b>Definition</b> IPPTypes.h:22</div></div>
 <div class="ttc" id="anamespaceIPPFormat_html_ab13272d16b4cc94fa84d34b93818b2dd"><div class="ttname"><a href="namespaceIPPFormat.html#ab13272d16b4cc94fa84d34b93818b2dd">IPPFormat::Urf</a></div><div class="ttdeci">constexpr const char * Urf</div><div class="ttdef"><b>Definition</b> IPPTypes.h:24</div></div>
+<div class="ttc" id="astructIPPMediaSize_html"><div class="ttname"><a href="structIPPMediaSize.html">IPPMediaSize</a></div><div class="ttdoc">Paper size in 1/100 mm.</div><div class="ttdef"><b>Definition</b> IPPJob.h:12</div></div>
+<div class="ttc" id="astructIPPMediaSize_html_a2b8f27179a2d27097ba5ab03b1a2fbe7"><div class="ttname"><a href="structIPPMediaSize.html#a2b8f27179a2d27097ba5ab03b1a2fbe7">IPPMediaSize::x</a></div><div class="ttdeci">int32_t x</div><div class="ttdef"><b>Definition</b> IPPJob.h:13</div></div>
+<div class="ttc" id="astructIPPMediaSize_html_a4056a5773495d922f94938d207b1622d"><div class="ttname"><a href="structIPPMediaSize.html#a4056a5773495d922f94938d207b1622d">IPPMediaSize::y</a></div><div class="ttdeci">int32_t y</div><div class="ttdef"><b>Definition</b> IPPJob.h:14</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

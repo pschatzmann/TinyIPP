@@ -83,42 +83,44 @@ $(function() {
 
 <p>Print job of the server.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="IPPMessage_8h_source.html">IPPMessage.h</a>&quot;</code><br />
+<div class="textblock"><code>#include &lt;stdlib.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="IPPMessage_8h_source.html">IPPMessage.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for IPPJob.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="IPPJob_8h__incl.png" border="0" usemap="#asrc_2TinyIPP_2IPPJob_8h" alt=""/></div>
 <map name="asrc_2TinyIPP_2IPPJob_8h" id="asrc_2TinyIPP_2IPPJob_8h">
-<area shape="rect" title="Print job of the server." alt="" coords="94,5,243,33"/>
-<area shape="rect" href="IPPMessage_8h.html" title="Values, attributes and messages of IPP." alt="" coords="113,81,224,109"/>
-<area shape="poly" title=" " alt="" coords="169,31,171,66,166,65,168,36"/>
-<area shape="rect" title=" " alt="" coords="155,308,238,336"/>
-<area shape="poly" title=" " alt="" coords="111,106,72,116,35,132,21,142,12,154,8,168,11,183,21,204,35,223,69,255,108,281,147,301,142,302,105,285,66,260,31,226,17,207,6,185,3,167,7,152,17,138,32,127,71,111,114,102"/>
-<area shape="rect" title=" " alt="" coords="20,157,90,184"/>
-<area shape="poly" title=" " alt="" coords="147,111,90,150,86,146,150,107"/>
-<area shape="rect" title=" " alt="" coords="114,157,223,184"/>
-<area shape="poly" title=" " alt="" coords="170,107,171,142,166,140,168,112"/>
-<area shape="rect" href="IPPAllocator_8h.html" title="Allocator which uses the PSRAM if it is available." alt="" coords="362,157,471,184"/>
-<area shape="poly" title=" " alt="" coords="213,107,360,151,356,153,213,112"/>
-<area shape="rect" href="IPPTypes_8h.html" title="Constants of the Internet Printing Protocol (RFC 8010, RFC 8011, PWG 5100.x)" alt="" coords="247,157,338,184"/>
-<area shape="poly" title=" " alt="" coords="191,107,260,148,255,149,191,112"/>
-<area shape="poly" title=" " alt="" coords="359,184,282,207,247,220,225,234,208,262,200,294,196,291,203,260,221,230,245,216,280,202,364,182"/>
-<area shape="rect" title=" " alt="" coords="235,232,308,260"/>
-<area shape="poly" title=" " alt="" coords="393,184,312,227,310,223,388,186"/>
-<area shape="rect" title=" " alt="" coords="89,232,160,260"/>
-<area shape="poly" title=" " alt="" coords="363,187,176,235,174,230,365,183"/>
-<area shape="rect" title=" " alt="" coords="333,232,402,260"/>
-<area shape="poly" title=" " alt="" coords="410,183,386,221,383,217,406,186"/>
-<area shape="rect" title=" " alt="" coords="426,232,503,260"/>
-<area shape="poly" title=" " alt="" coords="426,182,450,220,445,219,424,187"/>
-<area shape="rect" title=" " alt="" coords="527,232,575,260"/>
-<area shape="poly" title=" " alt="" coords="441,182,517,225,512,225,440,188"/>
-<area shape="rect" title=" " alt="" coords="600,232,662,260"/>
-<area shape="poly" title=" " alt="" coords="455,182,588,229,582,229,455,188"/>
-<area shape="rect" href="IPPLogger_8h.html" title="Optional logging of the library." alt="" coords="687,232,783,260"/>
-<area shape="poly" title=" " alt="" coords="472,182,675,230,669,231,472,187"/>
-<area shape="poly" title=" " alt="" coords="689,257,674,263,442,296,254,317,254,312,441,290,674,257,684,258"/>
-<area shape="poly" title=" " alt="" coords="260,186,169,228,167,224,265,183"/>
+<area shape="rect" title="Print job of the server." alt="" coords="159,5,308,33"/>
+<area shape="rect" title=" " alt="" coords="5,232,75,260"/>
+<area shape="poly" title=" " alt="" coords="224,35,63,222,59,219,221,31"/>
+<area shape="rect" href="IPPMessage_8h.html" title="Values, attributes and messages of IPP." alt="" coords="426,81,537,109"/>
+<area shape="poly" title=" " alt="" coords="278,31,425,75,420,77,278,36"/>
+<area shape="rect" title=" " alt="" coords="513,308,596,336"/>
+<area shape="poly" title=" " alt="" coords="538,100,645,119,692,135,710,144,722,155,731,176,732,204,726,234,711,262,690,282,665,297,612,315,611,310,663,292,687,278,707,258,721,233,727,204,725,177,718,158,707,149,690,140,644,125,538,105"/>
+<area shape="rect" title=" " alt="" coords="390,157,460,184"/>
+<area shape="poly" title=" " alt="" coords="473,108,446,146,443,142,469,111"/>
+<area shape="rect" title=" " alt="" coords="484,157,593,184"/>
+<area shape="poly" title=" " alt="" coords="492,107,522,145,517,144,491,112"/>
+<area shape="rect" href="IPPAllocator_8h.html" title="Allocator which uses the PSRAM if it is available." alt="" coords="257,157,367,184"/>
+<area shape="poly" title=" " alt="" coords="449,110,357,153,355,148,453,108"/>
+<area shape="rect" href="IPPTypes_8h.html" title="Constants of the Internet Printing Protocol (RFC 8010, RFC 8011, PWG 5100.x)" alt="" coords="618,157,708,184"/>
+<area shape="poly" title=" " alt="" coords="514,107,619,150,614,151,514,112"/>
+<area shape="poly" title=" " alt="" coords="263,188,91,234,89,229,264,182"/>
+<area shape="poly" title=" " alt="" coords="346,182,395,203,445,230,492,263,532,298,527,297,489,267,443,235,392,208,346,187"/>
+<area shape="rect" title=" " alt="" coords="99,232,173,260"/>
+<area shape="poly" title=" " alt="" coords="278,186,182,229,180,224,283,183"/>
+<area shape="rect" title=" " alt="" coords="628,232,698,260"/>
+<area shape="poly" title=" " alt="" coords="367,180,615,231,610,233,367,185"/>
+<area shape="rect" title=" " alt="" coords="196,232,273,260"/>
+<area shape="poly" title=" " alt="" coords="300,183,261,224,258,219,296,186"/>
+<area shape="rect" title=" " alt="" coords="297,232,346,260"/>
+<area shape="poly" title=" " alt="" coords="315,183,320,218,315,216,312,187"/>
+<area shape="rect" title=" " alt="" coords="370,232,432,260"/>
+<area shape="poly" title=" " alt="" coords="329,182,376,222,371,222,327,187"/>
+<area shape="rect" href="IPPLogger_8h.html" title="Optional logging of the library." alt="" coords="506,232,603,260"/>
+<area shape="poly" title=" " alt="" coords="356,182,499,227,494,228,355,188"/>
+<area shape="poly" title=" " alt="" coords="557,259,557,294,553,291,553,262"/>
+<area shape="poly" title=" " alt="" coords="664,183,665,218,661,215,661,187"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
@@ -142,6 +144,9 @@ This graph shows which files directly or indirectly include this file:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structIPPMediaSize.html">IPPMediaSize</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Paper size in 1/100 mm.  <a href="structIPPMediaSize.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structIPPJobT.html">IPPJobT&lt; Allocator &gt;</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A print job which was received by the IPPServer.  <a href="structIPPJobT.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
